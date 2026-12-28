@@ -180,19 +180,16 @@ if (formulario) {
   simples('confere-seu-email', 'Confira seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
 <p>Mandei um e-mail para você. Clique no botão que está nele e o guia abre na hora.</p>
 <p>Não chegou em alguns minutos? Olhe no spam e na aba Promoções. Se estiver lá, marque como “não é spam”, para os próximos chegarem.</p>`)
-  simples('seu-guia', 'Seu guia', 'O guia em PDF e os extras.', `<h1>O guia é seu</h1>
+  simples('seu-guia', 'Seu guia', 'O guia em PDF e o projeto para praticar.', `<h1>O guia é seu</h1>
 <p>Abra na página 2 e toque na frase que mais parece com você. O menu no topo de cada página leva para qualquer etapa.</p>
 <p class="baixar"><a class="botao" href="/trilhas-de-carreira-em-ia.pdf">Abrir o guia (PDF)</a></p>
 <h2>Para o projeto da etapa 3</h2>
 <p>São 50 mensagens de cliente inventadas, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
-<p class="baixar"><a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>
-<h2>Para descansar do estudo</h2>
-<p>Um jogo em PDF. Você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim.</p>
-<p class="baixar"><a class="botao" href="/voce-e-a-ia.pdf">Abrir o jogo (PDF)</a></p>`)
+<p class="baixar"><a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>`)
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreva para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
-<p>O seu e-mail, para mandar o guia, os extras e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
+<p>O seu e-mail, para mandar o guia e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
 <p>Eu só mando porque você pediu e confirmou. Não vendo nem empresto a lista.</p>
 <h2>Onde fica</h2>
 <p>No <a href="https://kit.com/privacy">Kit</a>, o serviço que envia os e-mails. É uma empresa dos Estados Unidos, então os dados ficam fora do Brasil.</p>

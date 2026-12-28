@@ -18,6 +18,58 @@
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
+      "slug": "o-segredo-foi-a-leilao",
+      "titulo": "O segredo foi a leilão",
+      "curto": "O segredo foi a leilão",
+      "titulo_na_busca": "A venda da Character.AI com as conversas: as fontes",
+      "descricao_na_busca": "A Character.AI faliu e as conversas dos usuários entraram no pacote da venda. Veja as fontes e o que ainda dá para fazer.",
+      "tipo": "Reel",
+      "imagem": "o-segredo-foi-a-leilao.webp",
+      "alt": "Capa do vídeo: um diário laranja com cadeado e cara triste em um leilão, com o texto o segredo foi a leilão",
+      "url": "https://www.instagram.com/provavelmente.ia/",
+      "botao": "Assistir no Instagram",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "Tem gente que contou o pior segredo da vida para uma IA. Aí a empresa faliu, e as conversas entraram no pacote da venda. A empresa é a Character.AI, e a política dela dizia que não vendia informação pessoal por dinheiro.",
+        "O comprador só pode reativar conversas antigas se o usuário deixar. Contas identificadas como de menores ficam de fora, e conversas com personagens que se passam por terapeuta, médico ou advogado também. Se você usou o aplicativo, dá para baixar uma cópia dos seus dados e apagar a conta."
+      ],
+      "fontes": [
+        {
+          "o_que": "O juiz assinou a venda em 22/12, por US$ 24,7 milhões em dinheiro",
+          "onde": "PPC Land",
+          "url": "https://ppc.land/judge-clears-character-ais-24-7m-sale-with-51-chaperones-for-the-chats/"
+        },
+        {
+          "o_que": "A política que dizia não vender informação pessoal",
+          "onde": "Procuradoria-Geral da Califórnia, 24/11/2026",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns"
+        },
+        {
+          "o_que": "O acordo dos procuradores-gerais sobre as conversas",
+          "onde": "Procuradoria-Geral da Califórnia, 17/12/2026",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-major-privacy-and-ai-safety-protections"
+        },
+        {
+          "o_que": "Os \"mais de US$ 32 milhões\" que a empresa divulga",
+          "onde": "Character.AI",
+          "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/"
+        },
+        {
+          "o_que": "A linha do tempo da falência e da venda",
+          "onde": "AI Companion Wire",
+          "url": "https://aicompanionwire.com/guides/character-ai-bankruptcy-timeline"
+        },
+        {
+          "o_que": "Como baixar os seus dados e apagar a conta",
+          "onde": "Malwarebytes",
+          "url": "https://www.malwarebytes.com/blog/privacy/2026/12/character-ai-has-a-buyer-and-your-private-chats-could-go-with-it"
+        }
+      ],
+      "observacao": "O valor é do aplicativo inteiro, não só das conversas. Em 28/12/2026, a venda estava aprovada, mas eu não achei notícia de que já tinha sido concluída. O prazo é 31/12.",
+      "fotos": "",
+      "creditos": "Voz minha, animação feita com IA."
+    },
+    {
       "slug": "anitta-contra-a-ia",
       "titulo": "A IA está putrificando o nosso cérebro?",
       "curto": "Anitta contra a IA",
