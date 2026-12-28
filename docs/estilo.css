@@ -43,7 +43,7 @@ img{display:block;max-width:100%;height:auto}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px 12px;border:0;border-radius:12px;background:var(--preto);color:#fff;font:800 18px/1.2 Bricolage,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer}
 .preto .botao{color:var(--preto)}
 .aviso{display:inline-block;background:var(--laranja);padding:6px 14px 8px;border-radius:10px;font-weight:800}
-.texto .botao{margin-bottom:16px}
+.texto .botao,.artigo>.botao{margin-bottom:16px}
 .canais{display:grid;gap:12px;margin-top:28px}
 .canal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:64px;padding:12px 18px;border-radius:14px;background:#fff;text-decoration:none}
 .canal b{font-size:21px;font-weight:800;letter-spacing:-.02em}
