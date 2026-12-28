@@ -7,61 +7,110 @@
     return el
   }
 
-  // Cada resposta leva à próxima pergunta ou à etapa (número). Zero é para quem não quer programar.
-  const perguntas = {
-    codigo: ['Você já escreveu código?', [['Nunca', 1], ['Um pouco', 'sozinho'], ['Trabalho com isso', 'ia'], ['Não quero programar', 0]]],
-    sozinho: ['Você consegue ler um arquivo, mudar os dados e salvar outro, sem copiar pronto?', [['Consigo', 'ia'], ['Ainda não', 1], ['Não entendi a pergunta', 1]]],
-    ia: ['Você já colocou IA dentro de um programa seu?', [['Ainda não', 2], ['Já, uma chamada simples', 3], ['Já, com documentos ou agentes', 5]]],
-    tempo: ['Quanto tempo você tem por semana?', [['Umas 3 horas', 3], ['Umas 5 horas', 5], ['10 horas ou mais', 10]]]
-  }
-  const passos = []   // perguntas já respondidas, para o botão Voltar
-  let etapa = null
+  const TOTAL = etapas.length
+  let feitasTeste = []   // resultado por etapa: acertos de 0 a 2
+  let respondidas = 0, certas = 0
 
   const mostra = (...itens) => {
+    const primeira = !caixa.dataset.pronta
+    caixa.dataset.pronta = 1
     caixa.replaceChildren(...itens)
+    if (primeira) return
     const titulo = caixa.querySelector('h2')
     titulo.tabIndex = -1
-    if (passos.length) {
-      titulo.focus({ preventScroll: true })
-      const alto = caixa.getBoundingClientRect().top
-      if (alto < 0 || alto > innerHeight * .6) caixa.scrollIntoView({ block: 'start' })
-    }
+    titulo.focus({ preventScroll: true })
+    const alto = caixa.getBoundingClientRect().top
+    if (alto < 0 || alto > innerHeight * .6) caixa.scrollIntoView({ block: 'start' })
   }
-  const volta = () => {
-    const anterior = passos.pop()
-    pergunta(anterior)
-  }
-  const botaoVolta = texto => cria('button', { type: 'button', className: 'volta', textContent: texto, onclick: volta })
-
-  const pergunta = nome => {
-    const [texto, opcoes] = perguntas[nome]
-    const lista = cria('div', { className: 'opcoes' }, ...opcoes.map(([rotulo, destino]) => cria('button', {
-      type: 'button', textContent: rotulo, onclick: () => {
-        passos.push(nome)
-        if (nome === 'tempo') return resultado(destino)
-        if (typeof destino === 'string') return pergunta(destino)
-        etapa = destino
-        etapa ? pergunta('tempo') : semCodigo()
-      }
-    })))
-    mostra(cria('h2', { textContent: texto }), lista, ...(passos.length ? [botaoVolta('Voltar')] : []))
-  }
-
+  const botao = (texto, acao, classe = '') => cria('button', { type: 'button', textContent: texto, className: classe, onclick: acao })
   const link = (texto, url) => cria('a', { href: url, className: 'botao', target: '_blank', rel: 'noopener', textContent: texto })
-  const resultado = horas => {
-    const e = etapas[etapa - 1]
-    const semanas = Math.ceil(e.horas / horas)
+  const embaralha = lista => lista.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1])
+
+  const inicio = () => {
+    feitasTeste = []; respondidas = certas = 0
+    document.querySelectorAll('.etapas .sua').forEach(d => d.classList.remove('sua'))
     mostra(
-      cria('p', { className: 'onde', textContent: `Comece na etapa ${etapa} de ${etapas.length}` }),
-      cria('h2', { textContent: e.nome }),
-      cria('h3', { textContent: 'Faça isto primeiro' }), cria('p', { textContent: e.tarefa }),
-      cria('p', {}, cria('b', { textContent: 'Deu certo quando: ' }), e.certo[0].toLowerCase() + e.certo.slice(1)),
-      cria('p', { className: 'sobre', textContent: `${e.fonte}. ${e.sobre}` }),
-      link('Abrir o material grátis', e.url),
-      cria('p', { className: 'prazo', textContent: `No seu ritmo, esta etapa leva cerca de ${semanas} ${semanas === 1 ? 'semana' : 'semanas'}. É uma estimativa.` }),
-      botaoVolta('Mudar a resposta')
+      cria('h2', { textContent: 'Você já escreveu código?' }),
+      cria('div', { className: 'opcoes' },
+        botao('Nunca', () => resultado(0)),
+        botao('Um pouco, ou trabalho com isso', () => questao(0, 0)),
+        botao('Não quero programar', semCodigo)),
+      cria('p', { className: 'prazo', textContent: 'Quem já programa faz um teste de 2 a 14 perguntas. Ele para quando acha o seu ponto de partida.' })
     )
-    document.querySelectorAll('.etapas details').forEach((d, i) => d.classList.toggle('sua', i === etapa - 1))
+  }
+
+  // Duas perguntas por etapa. O teste para na primeira etapa zerada ou na segunda pela metade.
+  const questao = (e, q) => {
+    const { p, codigo, opcoes, porque } = etapas[e].teste[q]
+    if (!q) feitasTeste[e] = 0
+    const barra = cria('div', { className: 'andamento' }, ...etapas.map((_, i) => cria('i', { className: i < e ? 'foi' : i === e ? 'agora' : '' })))
+    barra.setAttribute('aria-hidden', 'true')
+    const lista = cria('div', { className: 'opcoes' })
+    const responde = (escolha, alvo) => {
+      const acertou = escolha === opcoes[0]
+      respondidas++
+      if (acertou) { certas++; feitasTeste[e]++ }
+      for (const b of lista.children) {
+        b.disabled = true
+        if (b.textContent === opcoes[0]) b.className = 'certa'
+        else if (b === alvo && escolha) b.className = 'errada'
+      }
+      const continua = botao('Continuar', () => {
+        if (q === 0) return questao(e, 1)
+        const metade = feitasTeste.filter(n => n === 1).length
+        if (feitasTeste[e] === 0 || metade > 1 || e === TOTAL - 1) {
+          const comeco = feitasTeste.findIndex(n => n < 2)
+          return resultado(comeco < 0 ? TOTAL : comeco)
+        }
+        questao(e + 1, 0)
+      }, 'botao')
+      const aviso = cria('div', { className: 'porque' }, cria('p', {}, cria('b', { textContent: acertou ? 'Certo. ' : escolha ? 'Não é essa. ' : 'Tudo bem. ' }), porque), continua)
+      aviso.setAttribute('role', 'status')
+      caixa.append(aviso)
+      continua.focus({ preventScroll: true })
+      aviso.scrollIntoView({ block: 'nearest' })
+    }
+    lista.append(...embaralha(opcoes).map(o => botao(o, ev => responde(o, ev.currentTarget))), botao('Não sei', ev => responde('', ev.currentTarget)))
+    mostra(
+      barra, cria('p', { className: 'onde', textContent: `Etapa ${e + 1} de ${TOTAL}, pergunta ${q + 1} de 2` }),
+      cria('h2', { textContent: p }),
+      ...(codigo ? [cria('pre', { textContent: codigo })] : []), lista
+    )
+  }
+
+  const plural = n => `${n} ${n === 1 ? 'semana' : 'semanas'}`
+  const resultado = comeco => {
+    const passou = comeco === TOTAL
+    const e = etapas[passou ? TOTAL - 1 : comeco]
+    const testou = feitasTeste.length > 0
+    const situacao = i => !testou ? (i === comeco ? 'comece aqui' : '') : i >= feitasTeste.length ? 'ainda não testada' : ['para estudar', 'para revisar', 'você já sabe'][feitasTeste[i]]
+    const mapa = cria('ol', { className: 'mapa' }, ...etapas.map((x, i) => cria('li', { className: i === comeco ? 'aqui' : feitasTeste[i] === 2 ? 'sabe' : '' },
+      cria('b', { textContent: i + 1 }), cria('span', { textContent: x.nome }), cria('small', { textContent: situacao(i) }))))
+    // Etapa já dominada não entra na conta, e etapa para revisar conta pela metade.
+    const horasFaltando = etapas.reduce((s, x, i) => s + x.horas * (feitasTeste[i] === 2 ? 0 : feitasTeste[i] === 1 ? .5 : 1), 0)
+    const prazo = cria('p', { className: 'prazo' })
+    prazo.setAttribute('role', 'status')
+    const ritmos = [3, 5, 10].map(h => botao(`${h} h`, () => calcula(h)))
+    const calcula = h => {
+      ritmos.forEach((b, i) => b.setAttribute('aria-pressed', [3, 5, 10][i] === h))
+      const desta = e.horas * (feitasTeste[comeco] === 1 ? .5 : 1)
+      prazo.textContent = `Esta etapa leva cerca de ${plural(Math.ceil(desta / h))}. O que falta do caminho inteiro, cerca de ${plural(Math.ceil(horasFaltando / h))}. É uma estimativa.`
+    }
+    calcula(5)
+    mostra(...[
+      cria('p', { className: 'onde', textContent: passou ? 'Você passou pelas sete etapas' : `Comece na etapa ${comeco + 1} de ${TOTAL}` }),
+      cria('h2', { textContent: passou ? 'Hora de colocar um projeto no ar' : e.nome }),
+      testou && cria('p', { textContent: `Você acertou ${certas} de ${respondidas}. O teste é curto, então use como ponto de partida, não como nota.` }),
+      cria('h3', { textContent: 'Faça isto primeiro' }), cria('p', { textContent: passou ? 'Publique o projeto de que você mais gostou e deixe pessoas de fora usarem por duas semanas. Depois conte o que falhou e o que você mudou.' : e.tarefa }),
+      !passou && cria('p', {}, cria('b', { textContent: 'Deu certo quando: ' }), e.certo[0].toLowerCase() + e.certo.slice(1)),
+      !passou && cria('p', { className: 'sobre', textContent: `${e.fonte}. ${e.sobre}` }),
+      !passou && link('Abrir o material grátis', e.url),
+      !passou && cria('h3', { textContent: 'Quanto tempo você tem por semana?' }),
+      !passou && cria('div', { className: 'ritmo' }, ...ritmos), !passou && prazo,
+      cria('h3', { textContent: 'O seu mapa' }), mapa,
+      botao(testou ? 'Fazer o teste de novo' : 'Mudar a resposta', inicio, 'volta')
+    ].filter(Boolean))
+    document.querySelectorAll('.etapas details').forEach((d, i) => d.classList.toggle('sua', i === comeco))
   }
   const semCodigo = () => mostra(
     cria('p', { className: 'onde', textContent: 'Você não precisa programar' }),
@@ -71,9 +120,9 @@
     cria('p', { className: 'sobre', textContent: 'n8n Essentials. Curso em inglês, grátis, sobre uma ferramenta de arrastar e ligar blocos.' }),
     link('Abrir o material grátis', 'https://learn.n8n.io/courses/course-v1:n8n+N8N101+2026H2/about'),
     cria('p', { className: 'prazo', textContent: 'O guia em PDF é para quem quer programar. Ainda não fiz o de automação.' }),
-    botaoVolta('Mudar a resposta')
+    botao('Mudar a resposta', inicio, 'volta')
   )
-  pergunta('codigo')
+  inicio()
 
   // O que a pessoa já sabe fica guardado só no navegador dela.
   const chave = 'etapas-feitas'

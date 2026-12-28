@@ -108,6 +108,13 @@ details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;d
 .opcoes{display:grid;gap:10px;margin-top:22px}
 .opcoes button{min-height:62px;padding:12px 20px 14px;border:2px solid var(--preto);border-radius:12px;background:#fff;color:var(--preto);font:700 19px/1.25 Bricolage,system-ui,sans-serif;text-align:left;cursor:pointer}
 .opcoes button:hover,.opcoes button:active{background:var(--laranja)}
+.opcoes button:disabled{cursor:default;color:inherit;opacity:.6;background:#fff}.opcoes .certa:disabled{opacity:1;background:#CDE8CF}.opcoes .errada:disabled{opacity:1;background:#F6D2C9}
+.comeco pre{margin:18px 0 0;padding:16px;border-radius:12px;background:var(--preto);color:#fff;font:500 16px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.porque{margin-top:18px;scroll-margin-bottom:16px}.porque .botao{border:0;cursor:pointer;font-family:inherit}
+.andamento{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:16px}.andamento i{height:8px;border-radius:4px;background:#0f141820}.andamento .foi{background:var(--preto)}.andamento .agora{background:var(--laranja)}
+.ritmo{display:flex;gap:10px}.ritmo button{min-width:76px;min-height:48px;border:2px solid var(--preto);border-radius:12px;background:#fff;color:var(--preto);font:700 18px/1 Bricolage,system-ui,sans-serif;cursor:pointer}.ritmo [aria-pressed=true]{background:var(--preto);color:#fff}
+.mapa{list-style:none;margin:8px 0 0;padding:0}.mapa li{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #0f141826;font-size:17px;line-height:1.25}.mapa b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#0f141812}.mapa small{font-size:15px}.mapa .aqui b{background:var(--laranja)}.mapa .aqui span{font-weight:800}.mapa .sabe b{background:var(--preto);color:#fff}
+@media(max-width:520px){.mapa li{grid-template-columns:32px 1fr}.mapa small{grid-column:2;margin-top:-10px}.mapa small:empty{display:none}}
 .comeco .onde{color:#A84610;font-weight:800;margin-bottom:6px}
 .comeco .sobre{border-top:1px solid #0f141833;padding-top:14px}
 .comeco .prazo{margin:18px 0 0;font-size:16px}

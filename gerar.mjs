@@ -198,7 +198,7 @@ if (formulario) {
 // ---------- por onde começar ----------
 const guia = JSON.parse(readFileSync(new URL('guia.json', raiz), 'utf8'))
 grava('guia.html', pagina({
-  titulo: 'Por onde começar em IA | provavelmente', desc: 'Responda três perguntas e descubra o que estudar primeiro para trabalhar com IA. Totalmente grátis.', caminho: 'guia', classe: 'guia',
+  titulo: 'Por onde começar em IA | provavelmente', desc: 'Faça o teste grátis e descubra o que estudar primeiro para trabalhar com IA. Totalmente grátis.', caminho: 'guia', classe: 'guia',
   corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
 <main>
 <section class="laranja abre"><div class="largo">
@@ -216,7 +216,7 @@ grava('guia.html', pagina({
 <label hidden><input type="checkbox"> Já sei fazer isso</label></div></details>`).join('')}</div>
 </div></section>
 ${formulario ? `<section class="laranja" id="receber"><div class="largo dupla">
-<div><h2>Leva o caminho completo</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 27 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
+<div><h2>Leva o caminho completo</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 26 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
 <div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
 </div></section>` : secaoNewsletter}
 </main>`,
