@@ -78,12 +78,12 @@ const cadastro = id => `<form class="cadastro" action="https://app.kit.com/forms
 <label for="${id}">Seu e-mail</label>
 <input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
 <button class="botao" type="submit">Quero o guia de graça</button>
-<p class="nota">Junto vem a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
+<p class="nota"><b>Totalmente grátis, sem cartão.</b> Junto vem a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>`
 const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" width="640" height="908" loading="lazy">`
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
 <div><h2>Quer trabalhar com IA e não sabe o que estudar?</h2>
-<p>Eu montei um guia em PDF com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
+<p>Eu montei um guia em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
 <p><a href="/guia">Ver o que tem dentro</a></p></div>
 ${cadastro('email')}
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
@@ -182,11 +182,11 @@ if (formulario) {
 <p>Um jogo em PDF. Você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim.</p>
 <p class="baixar"><a class="botao" href="/voce-e-a-ia.pdf">Abrir o jogo (PDF)</a></p>`)
   grava('guia.html', pagina({
-    titulo: 'O que estudar para trabalhar com IA | provavelmente', desc: 'Guia gratuito em PDF: a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.', caminho: 'guia', classe: 'guia',
+    titulo: 'O que estudar para trabalhar com IA | provavelmente', desc: 'Guia em PDF totalmente grátis: a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.', caminho: 'guia', classe: 'guia',
     corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
 <main>
 <section class="laranja abre"><div class="largo dupla">
-<div><h1>Pare de colecionar curso de IA</h1>
+<div><p class="gratis">Totalmente grátis</p><h1>Pare de colecionar curso de IA</h1>
 <p class="grande">O guia mostra o que estudar, em que ordem, e o que construir para provar que você sabe.</p>
 ${cadastro('email')}</div>
 <div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
@@ -209,6 +209,7 @@ ${cadastro('email')}</div>
 <section class="papel"><div class="largo dupla perguntas">
 <h2>Antes de você decidir</h2>
 <div>
+<details><summary>É grátis mesmo?</summary><p>É. O guia e a newsletter não custam nada, e eu não peço cartão. O guia também indica alguns livros, cursos e provas pagos, mas dá para fazer a trilha inteira só com o material gratuito.</p></details>
 <details><summary>Preciso saber programar?</summary><p>Não para começar. A primeira etapa é a base de programação e leva cerca de 70 horas. Se você já programa, pula para a segunda.</p></details>
 <details><summary>Quanto tempo leva?</summary><p>Estudando 10 horas por semana, umas 21 semanas do zero, ou 14 para quem já programa. É uma estimativa minha.</p></details>
 <details><summary>Vou conseguir emprego com isso?</summary><p>Ninguém pode prometer isso. O guia mostra o que estudar e o que ter para mostrar numa seleção.</p></details>
@@ -216,7 +217,7 @@ ${cadastro('email')}</div>
 <details><summary>O que vai chegar no meu e-mail?</summary><p>Um e-mail para confirmar o cadastro, o guia e depois uma notícia de IA por semana.</p></details>
 </div></div></section>
 <section class="laranja" id="receber"><div class="largo dupla">
-<div><h2>Escolhe a etapa e começa hoje</h2><p>O guia abre assim que você confirmar o cadastro.</p></div>
+<div><h2>Escolhe a etapa e começa hoje</h2><p>O guia é totalmente grátis e abre assim que você confirmar o cadastro.</p></div>
 ${cadastro('email-fim')}
 </div></section>
 </main>`
