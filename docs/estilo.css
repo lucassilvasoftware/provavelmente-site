@@ -23,11 +23,12 @@ img{display:block;max-width:100%;height:auto}
 .preto .ondas{stroke:var(--laranja)}
 
 .capa{overflow:hidden}
-.capa .largo{position:relative;height:clamp(350px,88vw,540px);padding-top:14px}
-.capa h1{position:relative;z-index:2;margin:20px 0 0;font-size:clamp(33px,10.4vw,72px);line-height:1;letter-spacing:-.045em}
+.capa .largo{position:relative;height:clamp(350px,88vw,540px);padding-top:14px;display:grid;grid-template-rows:auto 1fr;justify-items:start}
+.capa h1{position:relative;z-index:2;align-self:center;margin:0;font-size:clamp(33px,10.8vw,64px);line-height:1;letter-spacing:-.045em}
 .tag{display:block;width:max-content;padding:.02em .2em .13em;border-radius:.09em;box-shadow:0 8px 22px #0003}
 .clara{background:var(--claro)}.escura{background:var(--preto);color:var(--claro)}
-.tag:nth-child(1){rotate:-3deg}.tag:nth-child(2){rotate:2deg;margin:.02em 0 0 .06em;font-size:.74em}.tag:nth-child(3){rotate:-2deg;margin:-.02em 0 0 .16em}.tag:nth-child(4){rotate:1.5deg;margin:-.05em 0 0 .04em}
+.tag.clara{rotate:-3deg}.tag.escura{rotate:2deg;margin-left:.06em}
+.liga{display:block;font-size:.5em;letter-spacing:-.03em;margin:.42em 0 .34em .4em}
 .homem{position:absolute;z-index:1;right:-34px;bottom:0;width:clamp(190px,58vw,348px)}
 .homem img{margin-bottom:-14%;filter:drop-shadow(0 8px 14px #0003)}
 .cara{display:block;width:61%;margin:0 auto -7%;position:relative;left:-1%;rotate:-7deg;filter:drop-shadow(0 8px 14px #0003);z-index:1}
@@ -94,7 +95,7 @@ section,main.papel{padding-block:76px}
 .maquina{grid-template-columns:1fr 1.15fr}
 .canais{grid-template-columns:1fr 1fr;margin-top:44px}.canal{display:grid;gap:2px;align-content:center;min-height:92px}
 .lista{grid-template-columns:1fr 1fr}
-.homem{right:6%}.capa h1{margin-top:26px;font-size:clamp(66px,8.6vw,98px)}
+.homem{right:6%}.capa h1{font-size:clamp(56px,7.7vw,92px)}
 .rodape{grid-template-columns:auto 1fr;align-items:center}.rodape nav{justify-content:flex-end}
 }
 @media(min-width:1040px){.canais{grid-template-columns:repeat(4,1fr)}}
@@ -134,4 +135,4 @@ summary:hover{translate:6px 0}
 .rolo path{stroke-dasharray:1 2;stroke-dashoffset:1.1;transition:stroke-dashoffset 0s .3s}
 .copiou .rolo path{stroke-dashoffset:0;transition:stroke-dashoffset .3s .12s cubic-bezier(.6,0,.3,1)}
 .so-leitor{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;rotate:none!important;translate:none!important}.tag:nth-child(1){rotate:-3deg!important}.tag:nth-child(2){rotate:2deg!important}.tag:nth-child(3){rotate:-2deg!important}.tag:nth-child(4){rotate:1.5deg!important}.cara{rotate:-7deg!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;rotate:none!important;translate:none!important}.tag.clara{rotate:-3deg!important}.tag.escura{rotate:2deg!important}.cara{rotate:-7deg!important}}
