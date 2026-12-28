@@ -2,14 +2,23 @@
   "dominio": "provavelmente.com",
   "email": "contato@provavelmente.com",
   "descricao": "IA explicada por um engenheiro de software. Sem hype e sem cara de idiota.",
-  "instagram": { "nome": "@provavelmente.ia", "url": "https://www.instagram.com/provavelmente.ia/" },
-  "youtube": { "nome": "@canalprovavelmente", "url": "https://www.youtube.com/@canalprovavelmente" },
-  "twitter": { "nome": "@provavelmenteIA", "url": "https://x.com/provavelmenteIA" },
+  "instagram": {
+    "nome": "@provavelmente.ia",
+    "url": "https://www.instagram.com/provavelmente.ia/"
+  },
+  "youtube": {
+    "nome": "@canalprovavelmente",
+    "url": "https://www.youtube.com/@canalprovavelmente"
+  },
+  "twitter": {
+    "nome": "@provavelmenteIA",
+    "url": "https://x.com/provavelmenteIA"
+  },
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
       "slug": "do-zero-ao-chatgpt",
-      "titulo": "Como a IA funciona de verdade: do zero ao ChatGPT em 13 minutos",
+      "titulo": "Como a IA funciona de verdade: do zero ao ChatGPT",
       "curto": "Do zero ao ChatGPT",
       "tipo": "Vídeo longo",
       "imagem": "do-zero-ao-chatgpt.webp",
@@ -17,19 +26,232 @@
       "url": "",
       "enquanto_nao_tem": "Estreia segunda à noite, 28/12",
       "resumo": [
-        "Uma IA não tem um cérebro. Tem uma lista enorme de números, que ela ajusta errando. O vídeo mostra como isso vira uma conversa com o ChatGPT, do primeiro exemplo até a resposta na tela, e por que ela às vezes inventa coisa com tanta segurança.",
+        "Uma IA não tem um cérebro. Tem uma lista enorme de números, que ela ajusta errando. O vídeo explica as palavras que todo mundo usa quando fala de IA, uma de cada vez e sempre com um exemplo, até chegar na resposta que aparece na sua tela.",
         "Não precisa saber programar nem lembrar da matemática da escola."
       ],
       "fontes": [
-        { "o_que": "A virada de 2012: a rede AlexNet", "onde": "NeurIPS", "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks" },
-        { "o_que": "O Transformer, o artigo do Google de 2017", "onde": "arXiv", "url": "https://arxiv.org/abs/1706.03762" },
-        { "o_que": "O GPT-3", "onde": "arXiv", "url": "https://arxiv.org/abs/2005.14165" },
-        { "o_que": "O treino com pessoas: InstructGPT", "onde": "arXiv", "url": "https://arxiv.org/abs/2203.02155" },
-        { "o_que": "Por que os modelos inventam coisa", "onde": "OpenAI, 2025", "url": "https://openai.com/index/why-language-models-hallucinate/" },
-        { "o_que": "O advogado multado: decisão do caso Mata v. Avianca, 2023", "onde": "Justiça dos EUA", "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF" }
+        {
+          "o_que": "A virada de 2012: a rede AlexNet",
+          "onde": "NeurIPS",
+          "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"
+        },
+        {
+          "o_que": "O modelo pequeno que ganhou do gigante: InstructGPT",
+          "onde": "arXiv",
+          "url": "https://arxiv.org/abs/2203.02155"
+        },
+        {
+          "o_que": "O advogado multado: decisão do caso Mata v. Avianca, 2023",
+          "onde": "Justiça dos EUA",
+          "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        }
       ],
-      "observacao": "As porcentagens das cenas de \"próxima palavra\" e os números das matrizes são exemplos. Não saíram de um modelo real.",
-      "fotos": "9Bubblé, Adam Jenkins, ahyakal, Alan Turkus, Alisha Vargas, Allie_Caulfield, allisonmseward12, Ann, Anthony Quintano, Archangel12, Audrey, Becker1999, Benazio Putra, Björn Falkevik, Blake Patterson, Bob, Bonio, Camera Eye Photography, Charles Barilleaux, Chrismatos, Cofrin Library, David Berkowitz, David Blackwell, Diogo Rodrigues Gonçalves, Dluogs, Domenico Salvagnin, Dornenwolf, Drew Avery, Du Truong, Enrique Vera, Ettore Balocchi, Fayes4Art, Flying Cloud, Frankzed, freakyman, Frédéric Le Quéré, Gaurav Mishra, Gennaro D'Orio, George Rigato, giant mice kill rabbits, Graham C99, Greg Scales, Ivars Dicpeteris, j_cadmus, Jason Pratt, Jem Stone, jkbeitz, Johan Larsson, JooJoobs.Etsy.com, Joseph SARDIN, JoshBerglund19, Keith McDuffee, Kevin O'Connor, koorosh B, LaClairette, M^K, Manu Praba, McKay Savage, Medisave UK, Michelle Yao, Mitchell Friedman, Moto \"Club4AG\" Miwa, Nikita Kravchuk, Noreen Hirschfeld, Pedro Alonso, PV KS, Rebecca Siegel, Richard Wood, Robert Sheie, Rod Cater, Ronnie Scotch Finger, Rosenbach Museum & Library, Ryan Schmitz, Ryusuke Seto, sally9258, sam.romilly, Saroj Regmi, Saulgrain marcelin Photographie, Sheffield Tiger, Sheila in Moonducks, sighmanb, Steve Childs, terren in Virginia, Thomas Fisher Rare Book Library UofT, Thomas's Pics, Tim Fuller, Tomi Tapio K, Tracey, US Embassy Sweden, vasse nicolas antoine, Viet H. Nguyen, Will Brown, Zappys Technology Solutions, 準建築人手札網站 Forgemind ArchiMedia. Outras imagens: Pexels."
+      "observacao": "As porcentagens das cenas de \"próxima palavra\", o mapa das palavras e os números das matrizes são exemplos. Não saíram de um modelo real.",
+      "fotos": "9Bubblé, Adam Jenkins, ahyakal, Alan Turkus, Alisha Vargas, Allie_Caulfield, allisonmseward12, Ann, Anthony Quintano, Archangel12, Audrey, Becker1999, Benazio Putra, Björn Falkevik, Blake Patterson, Bob, Bonio, Camera Eye Photography, Charles Barilleaux, Chrismatos, Cofrin Library, David Berkowitz, David Blackwell, Diogo Rodrigues Gonçalves, Dluogs, Domenico Salvagnin, Dornenwolf, Drew Avery, Du Truong, Enrique Vera, Ettore Balocchi, Fayes4Art, Flying Cloud, Frankzed, freakyman, Frédéric Le Quéré, Gaurav Mishra, Gennaro D'Orio, George Rigato, giant mice kill rabbits, Graham C99, Greg Scales, Ivars Dicpeteris, j_cadmus, Jason Pratt, Jem Stone, jkbeitz, Johan Larsson, JooJoobs.Etsy.com, Joseph SARDIN, JoshBerglund19, Keith McDuffee, Kevin O'Connor, koorosh B, LaClairette, M^K, Manu Praba, McKay Savage, Medisave UK, Michelle Yao, Mitchell Friedman, Moto \"Club4AG\" Miwa, Nikita Kravchuk, Noreen Hirschfeld, Pedro Alonso, PV KS, Rebecca Siegel, Richard Wood, Robert Sheie, Rod Cater, Ronnie Scotch Finger, Rosenbach Museum & Library, Ryan Schmitz, Ryusuke Seto, sally9258, sam.romilly, Saroj Regmi, Saulgrain marcelin Photographie, Sheffield Tiger, Sheila in Moonducks, sighmanb, Steve Childs, terren in Virginia, Thomas Fisher Rare Book Library UofT, Thomas's Pics, Tim Fuller, Tomi Tapio K, Tracey, US Embassy Sweden, vasse nicolas antoine, Viet H. Nguyen, Will Brown, Zappys Technology Solutions, 準建築人手札網站 Forgemind ArchiMedia. Outras imagens: Pexels.",
+      "termos": [
+        {
+          "termo": "Machine learning",
+          "definicao": "Em vez de seguir regras escritas por alguém, o programa aprende o padrão vendo exemplos.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            }
+          ]
+        },
+        {
+          "termo": "Rede neural",
+          "definicao": "Um monte de contas simples ligadas umas nas outras, em camadas, como vários amigos dando palpite.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            }
+          ]
+        },
+        {
+          "termo": "Neurônio",
+          "definicao": "Cada um desses palpites. Ele multiplica o que recebe pelos pesos e soma tudo.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            }
+          ]
+        },
+        {
+          "termo": "Peso",
+          "definicao": "O quanto cada palpite conta. É um número que a IA ajusta enquanto aprende. O GPT-3 tinha 175 bilhões de parâmetros, que são quase todos pesos.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            },
+            {
+              "nome": "Artigo do GPT-3",
+              "url": "https://arxiv.org/abs/2005.14165"
+            }
+          ]
+        },
+        {
+          "termo": "Retropropagação",
+          "definicao": "A conta que pega o erro no final e volta até o começo, vendo quanto cada peso ajudou a errar.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            }
+          ]
+        },
+        {
+          "termo": "Gradiente descendente",
+          "definicao": "Ajustar os pesos um passo de cada vez, sempre para o lado em que o erro diminui.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            }
+          ]
+        },
+        {
+          "termo": "Deep learning",
+          "definicao": "Rede neural com várias camadas, uma passando o resultado para a outra.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google",
+              "url": "https://developers.google.com/machine-learning/glossary/fundamentals"
+            }
+          ]
+        },
+        {
+          "termo": "LLM",
+          "definicao": "Modelo de linguagem grande. Uma IA treinada com muito texto para calcular o que vem depois.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google, IA generativa",
+              "url": "https://developers.google.com/machine-learning/glossary/generative"
+            }
+          ]
+        },
+        {
+          "termo": "Token",
+          "definicao": "O pedacinho de texto que a IA lê e escreve. Pode ser uma palavra inteira ou só uma parte dela.",
+          "fontes": [
+            {
+              "nome": "OpenAI",
+              "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+            }
+          ]
+        },
+        {
+          "termo": "Embedding",
+          "definicao": "A lista de números que diz onde um token mora no mapa. O que tem sentido parecido fica perto.",
+          "fontes": [
+            {
+              "nome": "Curso do Google",
+              "url": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space"
+            },
+            {
+              "nome": "Artigo do word2vec, Google, 2013",
+              "url": "https://arxiv.org/abs/1301.3781"
+            }
+          ]
+        },
+        {
+          "termo": "Atenção",
+          "definicao": "O cálculo de quais partes do texto importam mais para entender cada pedacinho.",
+          "fontes": [
+            {
+              "nome": "Artigo do Transformer, Google, 2017",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ]
+        },
+        {
+          "termo": "Transformer",
+          "definicao": "O tipo de rede neural, baseado em atenção, que está por trás do ChatGPT. É o T do nome.",
+          "fontes": [
+            {
+              "nome": "Artigo do Transformer, Google, 2017",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ]
+        },
+        {
+          "termo": "Temperatura",
+          "definicao": "O botão do sorteio. Baixa, a IA quase sempre escolhe o token mais provável. Alta, os menos prováveis ganham mais chance.",
+          "fontes": [
+            {
+              "nome": "IBM",
+              "url": "https://www.ibm.com/think/topics/llm-temperature"
+            }
+          ]
+        },
+        {
+          "termo": "Pré-treinamento",
+          "definicao": "A primeira fase: ler uma quantidade enorme de texto e aprender a continuar.",
+          "fontes": [
+            {
+              "nome": "Glossário do Google, IA generativa",
+              "url": "https://developers.google.com/machine-learning/glossary/generative"
+            },
+            {
+              "nome": "Artigo do GPT-3",
+              "url": "https://arxiv.org/abs/2005.14165"
+            }
+          ]
+        },
+        {
+          "termo": "Pós-treinamento",
+          "definicao": "A fase em que pessoas mostram como responder e dizem qual resposta ficou melhor.",
+          "fontes": [
+            {
+              "nome": "Artigo do InstructGPT",
+              "url": "https://arxiv.org/abs/2203.02155"
+            }
+          ]
+        },
+        {
+          "termo": "Cache",
+          "definicao": "Guardar o que a IA já leu e não mudou, para não pagar o preço cheio de novo.",
+          "fontes": [
+            {
+              "nome": "OpenAI",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+            }
+          ]
+        },
+        {
+          "termo": "Engenharia de contexto",
+          "definicao": "Escolher o que a IA precisa ler e o que pode ficar de fora.",
+          "fontes": [
+            {
+              "nome": "Anthropic",
+              "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+            }
+          ]
+        },
+        {
+          "termo": "Janela de contexto",
+          "definicao": "O tamanho da mesa: tudo o que a IA consegue enxergar de uma vez, incluindo a resposta. O que não cabe fica de fora.",
+          "fontes": [
+            {
+              "nome": "Documentação do Claude",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+            }
+          ]
+        },
+        {
+          "termo": "Alucinação",
+          "definicao": "Quando a IA inventa uma coisa e fala com a mesma confiança de sempre.",
+          "fontes": [
+            {
+              "nome": "OpenAI, 2025",
+              "url": "https://openai.com/index/why-language-models-hallucinate/"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "padre-de-ia",
@@ -45,14 +267,46 @@
         "Antes de confirmar o pix, lê o nome de quem recebe. O rosto a IA inventa. A conta tem dono."
       ],
       "fontes": [
-        { "o_que": "A live que viralizou", "onde": "X", "url": "https://x.com/DELAMORESEP/status/2136988443578110228" },
-        { "o_que": "Lives com padres de IA que pedem pix", "onde": "Diário do Pará", "url": "https://diariodopara.com.br/noticias/brasil/missas-com-padres-criados-por-ia-pedem-pix-e-levantam-suspeita-de-golpes-contra-fieis/" },
-        { "o_que": "O caso do \"padre Mateus\"", "onde": "Metrópoles", "url": "https://www.metropoles.com/sao-paulo/golpe-do-falso-padre-usa-ia-para-criar-video-e-pedir-dinheiro-pelas-redes" },
-        { "o_que": "O senhor de 80 anos que desconfiou", "onde": "Poder Goiás", "url": "https://www.podergoias.com.br/materia/27232/golpe-com-falso-padre-criado-por-ia-usa-dados-de-idosa-de-goias-para-arrecadar-pix-de-fieis" },
-        { "o_que": "Quase R$ 10 milhões em falsas campanhas de doação", "onde": "Jornal de Brasília", "url": "https://jornaldebrasilia.com.br/brasilia/pcdf-prende-suspeitos-de-arrecadar-quase-r-10-milhoes-com-falsas-campanhas-de-doacao/" },
-        { "o_que": "A denúncia de dezembro de 2026", "onde": "Sou Brasília", "url": "https://soubrasilia.com/mpdft-denuncia-seis-operacao-caritas-vaquinhas-falsas/" },
-        { "o_que": "O prazo de 80 dias para contestar um pix", "onde": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe" },
-        { "o_que": "Como contestar pelo aplicativo", "onde": "Jornal do Brasil", "url": "https://www.jb.com.br/editorias/2026/10/22/golpe-pix-med-contestar-app-80-dias.html" }
+        {
+          "o_que": "A live que viralizou",
+          "onde": "X",
+          "url": "https://x.com/DELAMORESEP/status/2136988443578110228"
+        },
+        {
+          "o_que": "Lives com padres de IA que pedem pix",
+          "onde": "Diário do Pará",
+          "url": "https://diariodopara.com.br/noticias/brasil/missas-com-padres-criados-por-ia-pedem-pix-e-levantam-suspeita-de-golpes-contra-fieis/"
+        },
+        {
+          "o_que": "O caso do \"padre Mateus\"",
+          "onde": "Metrópoles",
+          "url": "https://www.metropoles.com/sao-paulo/golpe-do-falso-padre-usa-ia-para-criar-video-e-pedir-dinheiro-pelas-redes"
+        },
+        {
+          "o_que": "O senhor de 80 anos que desconfiou",
+          "onde": "Poder Goiás",
+          "url": "https://www.podergoias.com.br/materia/27232/golpe-com-falso-padre-criado-por-ia-usa-dados-de-idosa-de-goias-para-arrecadar-pix-de-fieis"
+        },
+        {
+          "o_que": "Quase R$ 10 milhões em falsas campanhas de doação",
+          "onde": "Jornal de Brasília",
+          "url": "https://jornaldebrasilia.com.br/brasilia/pcdf-prende-suspeitos-de-arrecadar-quase-r-10-milhoes-com-falsas-campanhas-de-doacao/"
+        },
+        {
+          "o_que": "A denúncia de dezembro de 2026",
+          "onde": "Sou Brasília",
+          "url": "https://soubrasilia.com/mpdft-denuncia-seis-operacao-caritas-vaquinhas-falsas/"
+        },
+        {
+          "o_que": "O prazo de 80 dias para contestar um pix",
+          "onde": "Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe"
+        },
+        {
+          "o_que": "Como contestar pelo aplicativo",
+          "onde": "Jornal do Brasil",
+          "url": "https://www.jb.com.br/editorias/2026/10/22/golpe-pix-med-contestar-app-80-dias.html"
+        }
       ],
       "observacao": "",
       "fotos": ""

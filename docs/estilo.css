@@ -65,6 +65,11 @@ a.canal:hover{background:var(--laranja)}
 .refs{padding:0;margin:0 0 24px;list-style:none}
 .refs li{padding:14px 0;border-bottom:1px solid #0f141833}
 .refs a{font-weight:800;display:block}.refs span{font-size:15px}
+.termos{margin:0 0 24px}
+.termos div{padding:18px 0;border-bottom:1px solid #0f141833;scroll-margin-top:12px}
+.termos div:target{background:#fff;box-shadow:0 0 0 12px #fff;border-radius:2px}
+.termos dt{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin-bottom:4px}
+.termos dd{margin:0;max-width:62ch}.termos .fonte{font-size:15px;margin-top:6px}
 details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;display:list-item;align-content:center}details p{font-size:15px;overflow-wrap:anywhere}
 .topo .largo{padding-block:12px}
 .rodape{padding-block:28px;display:grid;gap:12px}

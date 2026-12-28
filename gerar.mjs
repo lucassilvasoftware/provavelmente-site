@@ -43,7 +43,12 @@ const linkVideo = v => v.url
   ? `<a class="botao" href="${e(v.url)}">Assistir agora</a>`
   : `<p class="aviso">${e(v.enquanto_nao_tem)}</p>`
 
-const cartaoFontes = (v, r = '') => `<li><a href="${r}fontes/${v.slug}.html"><img src="${r}img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${v.fontes.length} fontes</span></span></a></li>`
+const totalFontes = v => new Set([...v.fontes, ...(v.termos || []).flatMap(t => t.fontes)].map(f => f.url)).size
+const ancora = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const dicionario = ts => `<h2>As palavras do vídeo</h2>
+<dl class="termos">${ts.map(t => `<div id="${ancora(t.termo)}"><dt>${e(t.termo)}</dt><dd>${e(t.definicao)}</dd><dd class="fonte">Fonte: ${t.fontes.map(f => `<a href="${e(f.url)}">${e(f.nome)}</a>`).join(' e ')}</dd></div>`).join('')}</dl>`
+
+const cartaoFontes = (v, r = '') => `<li><a href="${r}fontes/${v.slug}.html"><img src="${r}img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} fontes</span></span></a></li>`
 
 // ---------- início ----------
 const v = d.videos.find(x => x.slug === d.video_em_destaque)
@@ -58,7 +63,7 @@ grava('index.html', pagina({
 <main>
 <section class="papel"><div class="largo dupla">
 <div class="video">${v.url ? `<a href="${e(v.url)}">${capa}</a>` : capa}</div>
-<div class="texto"><h2>${e(v.titulo)}</h2>${linkVideo(v)}<p><a href="fontes/${v.slug}.html">Ver as fontes do vídeo</a></p></div>
+<div class="texto"><h2>${e(v.titulo)}</h2>${linkVideo(v)}<p><a href="fontes/${v.slug}.html">${v.termos ? 'Ver as palavras e as fontes do vídeo' : 'Ver as fontes do vídeo'}</a></p></div>
 </div>
 <div class="largo canais">
 <a class="canal" href="${d.instagram.url}"><b>Instagram</b><span>${e(d.instagram.nome)}</span></a>
@@ -102,7 +107,8 @@ for (const x of d.videos) grava(`fontes/${x.slug}.html`, pagina({
 <img class="ilustra" src="../img/${x.imagem}" alt="${e(x.alt)}">
 ${linkVideo(x)}
 ${x.resumo.map(p => `<p>${e(p)}</p>`).join('')}
-<h2>Fontes</h2>
+${x.termos ? dicionario(x.termos) : ''}
+<h2>${x.termos ? 'As histórias do vídeo' : 'Fontes'}</h2>
 <ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
 ${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
 ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
