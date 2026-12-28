@@ -43,7 +43,15 @@ img{display:block;max-width:100%;height:auto}
 .canal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:64px;padding:12px 18px;border-radius:14px;background:#fff;text-decoration:none}
 .canal b{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .canal span{font-size:16px}
-a.canal:hover{background:var(--laranja)}
+/* enche como as barras de probabilidade e entorta como as etiquetas da capa */
+.canal{background:linear-gradient(var(--laranja),var(--laranja)) 0 0/0 100% no-repeat #fff;transition:background-size .32s cubic-bezier(.2,.9,.3,1),rotate .25s cubic-bezier(.3,1.6,.5,1),translate .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.canal:focus-visible{background-size:100% 100%}
+.canal:active{background-size:100% 100%;translate:0 0;box-shadow:none}
+@media(hover:hover){
+.canal:hover{background-size:100% 100%;rotate:-1.5deg;translate:0 -4px;box-shadow:0 10px 22px #0003}
+.canal:nth-child(even):hover{rotate:1.5deg}
+.canal:hover:active{translate:0 0;box-shadow:0 3px 8px #0003}
+}
 
 .maquina h2{min-height:3.15em}
 .barras{display:grid;gap:14px;font-weight:800;font-size:clamp(17px,4.6vw,24px);letter-spacing:-.02em}
@@ -85,4 +93,4 @@ section,main.papel{padding-block:76px}
 .rodape{grid-template-columns:auto 1fr;align-items:center}.rodape nav{justify-content:flex-end}
 }
 @media(min-width:1040px){.canais{grid-template-columns:repeat(4,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.canal:hover,.canal:nth-child(even):hover{rotate:none;translate:none}}
