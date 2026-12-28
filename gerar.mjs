@@ -12,7 +12,7 @@ mkdirSync(new URL('docs/fontes/', raiz), { recursive: true })
 const ondas = `<svg viewBox="0 0 48 32" class="ondas" aria-hidden="true"><path d="M3 11C8 7.6 11 6 15 6C23 6 27 16 35 16C39 16 42 14.4 45 11"/><path d="M3 23C8 19.6 11 18 15 18C23 18 27 28 35 28C39 28 42 26.4 45 23"/></svg>`
 const cara = `<svg class="cara" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="#FBFAF6" stroke="#0F1418" stroke-width="4"/><circle cx="-17" cy="-10" r="17" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle cx="19" cy="-12" r="12" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle class="olho" data-x="-17" data-y="-10" data-r="9" r="6" cx="-24" cy="-4" fill="#0F1418"/><circle class="olho" data-x="19" data-y="-12" data-r="5" r="5.5" cx="24" cy="-15" fill="#0F1418"/><path d="M-20 24Q-8 14 2 23T24 19" fill="none" stroke="#0F1418" stroke-width="4.6" stroke-linecap="round"/></svg>`
 
-const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '' }) => `<!doctype html>
+const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '', dados = '' }) => `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -25,13 +25,16 @@ const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '' }) => `
 <meta property="og:title" content="${e(titulo)}">
 <meta property="og:description" content="${e(desc)}">
 <meta property="og:image" content="https://${d.dominio}/img/compartilhar.jpg">
+<meta property="og:site_name" content="provavelmente">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://${d.dominio}/${caminho}">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icone.png">
 <link rel="apple-touch-icon" href="/img/icone.png">
 <link rel="preload" href="/letra.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${versao('estilo.css')}">
-</head>
+${dados}</head>
 <body class="${classe}">
 ${corpo}
 <footer class="preto"><div class="largo rodape">
@@ -56,10 +59,19 @@ const dicionario = ts => `<h2>As palavras do vídeo</h2>
 const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} fontes</span></span></a></li>`
 
 // ---------- início ----------
+// diz ao Google o nome do site e quais perfis são dele
+const quemSomos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'provavelmente', alternateName: ['provavelmente.ia', d.dominio], url: `https://${d.dominio}/`, inLanguage: 'pt-BR' },
+    { '@type': 'Organization', name: 'provavelmente', url: `https://${d.dominio}/`, logo: `https://${d.dominio}/img/icone.png`, description: d.descricao, email: d.email, sameAs: [d.instagram.url, d.youtube.url, d.twitter.url] }
+  ]
+}
 const v = d.videos.find(x => x.slug === d.video_em_destaque)
 const capa = `<img src="/img/${v.imagem}" alt="${e(v.alt)}" width="1280" height="720">`
 grava('index.html', pagina({
-  titulo: 'provavelmente: IA sem cara de idiota', desc: d.descricao, caminho: '', classe: 'inicio',
+  titulo: 'provavelmente: inteligência artificial explicada sem hype', desc: d.descricao, caminho: '', classe: 'inicio',
+  dados: `<script type="application/ld+json">${JSON.stringify(quemSomos).replace(/</g, '\\u003c')}</script>\n`,
   corpo: `<header class="laranja capa"><div class="largo">
 <a class="marca" href="/">${ondas}provavelmente</a>
 <h1><span class="tag clara">IA sem</span> <span class="tag escura">cara de</span> <span class="tag escura">idiota</span></h1>
@@ -107,7 +119,7 @@ const listaFontes = pagina({
 grava('fontes/index.html', listaFontes)
 grava('fontes.html', listaFontes) // endereço antigo
 for (const x of d.videos) grava(`fontes/${x.slug}.html`, pagina({
-  titulo: `Fontes: ${x.curto} | provavelmente`, desc: x.resumo[0], caminho: 'fontes/' + x.slug,
+  titulo: `${x.titulo_na_busca} | provavelmente`, desc: x.descricao_na_busca, caminho: 'fontes/' + x.slug,
   corpo: `${topo}<main class="papel"><article class="largo artigo">
 <p><a href="/fontes/">Todas as fontes</a></p>
 <h1>${e(x.titulo)}</h1>
