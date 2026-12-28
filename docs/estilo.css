@@ -106,8 +106,7 @@ section,main.papel{padding-block:76px}
 .preto .botao{--fundo:var(--laranja);--cheio:var(--claro)}
 .canal:active,.lista a:active,.botao:active,.canal:focus-visible,.lista a:focus-visible{background-size:100% 100%}
 .botao:active{color:var(--preto)}
-.artigo a,.texto p a,.rodape nav a{background:linear-gradient(var(--laranja),var(--laranja)) 0 100%/0 100% no-repeat;border-radius:3px;transition:background-size .28s cubic-bezier(.2,.9,.3,1),color .2s}
-.artigo .botao{border-radius:12px}
+.artigo a:not(.botao),.texto p a,.rodape nav a{background:linear-gradient(var(--laranja),var(--laranja)) 0 100%/0 100% no-repeat;border-radius:3px;transition:background-size .28s cubic-bezier(.2,.9,.3,1),color .2s}
 summary{transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
 .ondas{transition:rotate .3s cubic-bezier(.3,1.6,.5,1)}
 @media(hover:hover){
@@ -116,7 +115,7 @@ summary{transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
 .lista a:hover{rotate:-1deg}.lista li:nth-child(even) a:hover{rotate:1deg}
 .botao:hover{color:var(--preto)}
 .canal:hover:active,.lista a:hover:active,.botao:hover:active{translate:0 0;box-shadow:0 3px 8px #0003}
-.artigo a:hover,.texto p a:hover,.rodape nav a:hover{background-size:100% 100%}
+.artigo a:not(.botao):hover,.texto p a:hover,.rodape nav a:hover{background-size:100% 100%}
 .rodape nav a:hover{color:var(--preto)}
 summary:hover{translate:6px 0}
 .marca:hover .ondas{rotate:-12deg}
