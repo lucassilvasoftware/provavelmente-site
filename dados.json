@@ -17,6 +17,53 @@
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
+      "slug": "anitta-contra-a-ia",
+      "titulo": "A IA está putrificando o nosso cérebro?",
+      "curto": "Anitta contra a IA",
+      "titulo_na_busca": "Anitta e a IA que \"putrifica o cérebro\": as fontes",
+      "descricao_na_busca": "O que a Anitta disse no Prêmio Multishow, o que o estudo do MIT achou de verdade e o teste de Harvard com um professor de IA.",
+      "tipo": "Reel",
+      "imagem": "anitta-contra-a-ia.webp",
+      "alt": "Capa do vídeo: a Anitta em uma TV antiga, com o texto seu cérebro apodreceu?",
+      "url": "https://www.instagram.com/provavelmente.ia/",
+      "botao": "Assistir no Instagram",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "No Prêmio Multishow, a Anitta disse que a IA está \"putrificando o nosso cérebro\". O estudo do MIT que muita gente cita não achou isso. Achou menos conexão entre as áreas do cérebro de quem escreveu com o ChatGPT.",
+        "E dá para usar no sentido contrário. Em Harvard, alunos de física que estudaram com um professor de IA aprenderam, na mediana, mais que o dobro do que na aula presencial."
+      ],
+      "fontes": [
+        {
+          "o_que": "A fala da Anitta, 9/12/2026",
+          "onde": "Metrópoles",
+          "url": "https://www.metropoles.com/colunas/deixa-baixo/premio-multishow-anitta-faz-alerta-sobre-ia-putrificando-nosso-cerebro"
+        },
+        {
+          "o_que": "O discurso no Prêmio Multishow",
+          "onde": "POPline",
+          "url": "https://portalpopline.com.br/anitta-critica-inteligencia-artificial-discurso-premio-multishow/"
+        },
+        {
+          "o_que": "O estudo \"Your Brain on ChatGPT\"",
+          "onde": "MIT, 2025",
+          "url": "https://arxiv.org/abs/2506.08872"
+        },
+        {
+          "o_que": "Os autores pedem para ninguém falar em \"cérebro podre\"",
+          "onde": "MIT Media Lab",
+          "url": "https://www.media.mit.edu/projects/your-brain-on-chatgpt/overview/"
+        },
+        {
+          "o_que": "O professor de IA testado em Harvard",
+          "onde": "Scientific Reports, 2025",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/"
+        }
+      ],
+      "observacao": "O estudo do MIT é pequeno, com 54 pessoas, e foi divulgado antes da revisão por outros cientistas. O de Harvard analisou 194 alunos, com uma IA feita sob medida para o curso e prova logo depois da aula. Não vale para qualquer IA nem para qualquer uso.",
+      "fotos": "",
+      "creditos": "Vídeo: Prêmio Multishow 2026 / Globo. Fotos: Anitta por Jorge Jaramillo (CC BY-SA 4.0), de outro evento. TV por Remko van Dokkum (Flickr, CC BY 2.0). Editadas."
+    },
+    {
       "slug": "padre-de-ia",
       "titulo": "O padre é de IA. O pix é de verdade.",
       "curto": "O padre é de IA",
