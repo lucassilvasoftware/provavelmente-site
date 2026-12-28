@@ -124,12 +124,36 @@
           ]
         },
         {
+          "termo": "Matriz",
+          "definicao": "Uma tabela de números. Cada camada da rede guarda os pesos em uma, e passar pela camada é multiplicar por ela.",
+          "fontes": [
+            {
+              "nome": "Estudo sobre como as redes são calculadas, 2017",
+              "url": "https://arxiv.org/abs/1703.09039"
+            }
+          ]
+        },
+        {
+          "termo": "Placa de vídeo",
+          "definicao": "A peça que faz milhares de contas ao mesmo tempo. Nasceu para rodar jogos e serve para IA porque a conta é parecida.",
+          "fontes": [
+            {
+              "nome": "Estudo sobre como as redes são calculadas, 2017",
+              "url": "https://arxiv.org/abs/1703.09039"
+            }
+          ]
+        },
+        {
           "termo": "LLM",
           "definicao": "Modelo de linguagem grande. Uma IA treinada com muito texto para calcular o que vem depois.",
           "fontes": [
             {
               "nome": "Glossário do Google, IA generativa",
               "url": "https://developers.google.com/machine-learning/glossary/generative"
+            },
+            {
+              "nome": "Glossário do Claude",
+              "url": "https://platform.claude.com/docs/en/resources/glossary"
             }
           ]
         },
@@ -140,6 +164,10 @@
             {
               "nome": "OpenAI",
               "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+            },
+            {
+              "nome": "Glossário do Claude",
+              "url": "https://platform.claude.com/docs/en/resources/glossary"
             }
           ]
         },
