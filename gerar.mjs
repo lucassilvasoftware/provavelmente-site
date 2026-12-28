@@ -36,8 +36,9 @@ const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '' }) => `
 ${corpo}
 <footer class="preto"><div class="largo rodape">
 <a class="marca" href="/">${ondas}provavelmente</a>
-<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a><a href="${e(d.youtube.url)}">YouTube</a><a href="${e(d.twitter.url)}">Twitter</a><a href="/fontes/">Fontes</a><a href="mailto:${d.email}">${d.email}</a></nav>
+<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a><a href="${e(d.youtube.url)}">YouTube</a><a href="${e(d.twitter.url)}">Twitter</a><a href="/fontes/">Fontes</a><a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a></nav>
 </div></footer>
+<script src="${versao('copiar.js')}"></script>
 ${script}
 </body>
 </html>
@@ -73,7 +74,7 @@ grava('index.html', pagina({
 <a class="canal" href="${d.instagram.url}"><b>Instagram</b><span>${e(d.instagram.nome)}</span></a>
 <a class="canal" href="${e(d.youtube.url)}"><b>YouTube</b><span>${e(d.youtube.nome)}</span></a>
 <a class="canal" href="${e(d.twitter.url)}"><b>Twitter</b><span>${e(d.twitter.nome)}</span></a>
-<a class="canal" href="mailto:${d.email}"><b>Contato</b><span>${d.email}</span></a>
+<a class="canal" href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail"><b>Contato</b><span>${d.email}</span></a>
 </div></section>
 <section class="preto"><div class="largo dupla maquina">
 <div><h2 id="pergunta" aria-live="polite">A IA tem certeza do que está falando?</h2><button id="outra" class="botao" type="button">Fazer outra pergunta</button></div>
@@ -118,7 +119,7 @@ ${x.termos ? dicionario(x.termos) : ''}
 <ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
 ${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
 ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
-<p>Achou um erro? <a href="mailto:${d.email}">Me avisa em ${d.email}</a>.</p>
+<p>Achou um erro? <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">Me avisa em ${d.email}</a>.</p>
 </article></main>`
 }))
 

@@ -106,4 +106,9 @@ summary{transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
 summary:hover{translate:6px 0}
 .marca:hover .ondas{rotate:-12deg}
 }
+.copiou{background-size:100% 100%!important}
+.artigo .copiou{display:inline-block}
+.rodape nav .copiou{color:var(--preto);justify-content:center;text-decoration:none}
+.canal.copiou span{font-weight:800}
+.so-leitor{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;rotate:none!important;translate:none!important}.tag:nth-child(1){rotate:-3deg!important}.tag:nth-child(2){rotate:2deg!important}.tag:nth-child(3){rotate:-2deg!important}.cara{rotate:-7deg!important}}
