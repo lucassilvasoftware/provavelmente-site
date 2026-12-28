@@ -3,7 +3,8 @@
   "email": "contato@provavelmente.com",
   "descricao": "IA explicada por um engenheiro de software. Sem hype e sem cara de idiota.",
   "instagram": { "nome": "@provavelmente.ia", "url": "https://www.instagram.com/provavelmente.ia/" },
-  "youtube": { "nome": "YouTube", "url": "", "enquanto_nao_tem": "Estreia segunda, 28/12" },
+  "youtube": { "nome": "@canalprovavelmente", "url": "https://www.youtube.com/@canalprovavelmente" },
+  "twitter": { "nome": "@provavelmenteIA", "url": "https://x.com/provavelmenteIA" },
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {

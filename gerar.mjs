@@ -32,7 +32,7 @@ const pagina = ({ titulo, desc, r = '', caminho, corpo, classe = '', script = ''
 ${corpo}
 <footer class="preto"><div class="largo rodape">
 <a class="marca" href="${r}index.html">${ondas}provavelmente</a>
-<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a>${d.youtube.url ? `<a href="${e(d.youtube.url)}">YouTube</a>` : ''}<a href="${r}fontes.html">Fontes</a><a href="mailto:${d.email}">${d.email}</a></nav>
+<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a><a href="${e(d.youtube.url)}">YouTube</a><a href="${e(d.twitter.url)}">Twitter</a><a href="${r}fontes.html">Fontes</a><a href="mailto:${d.email}">${d.email}</a></nav>
 </div></footer>
 ${script}
 </body>
@@ -62,7 +62,8 @@ grava('index.html', pagina({
 </div>
 <div class="largo canais">
 <a class="canal" href="${d.instagram.url}"><b>Instagram</b><span>${e(d.instagram.nome)}</span></a>
-${d.youtube.url ? `<a class="canal" href="${e(d.youtube.url)}"><b>YouTube</b><span>${e(d.youtube.nome)}</span></a>` : `<div class="canal parado"><b>YouTube</b><span>${e(d.youtube.enquanto_nao_tem)}</span></div>`}
+<a class="canal" href="${e(d.youtube.url)}"><b>YouTube</b><span>${e(d.youtube.nome)}</span></a>
+<a class="canal" href="${e(d.twitter.url)}"><b>Twitter</b><span>${e(d.twitter.nome)}</span></a>
 <a class="canal" href="mailto:${d.email}"><b>Contato</b><span>${d.email}</span></a>
 </div></section>
 <section class="preto"><div class="largo dupla maquina">

@@ -44,7 +44,6 @@ img{display:block;max-width:100%;height:auto}
 .canal b{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .canal span{font-size:16px}
 a.canal:hover{background:var(--laranja)}
-.parado{background:none;border:2px dashed #0f141855}
 
 .maquina h2{min-height:3.15em}
 .barras{display:grid;gap:14px;font-weight:800;font-size:clamp(17px,4.6vw,24px);letter-spacing:-.02em}
@@ -75,9 +74,10 @@ details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;d
 section,main.papel{padding-block:76px}
 .dupla{grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
 .maquina{grid-template-columns:1fr 1.15fr}
-.canais{grid-template-columns:repeat(3,1fr);margin-top:44px}.canal{display:grid;gap:2px;align-content:center;min-height:92px}
+.canais{grid-template-columns:1fr 1fr;margin-top:44px}.canal{display:grid;gap:2px;align-content:center;min-height:92px}
 .lista{grid-template-columns:1fr 1fr}
 .homem{right:6%}.capa h1{margin-top:26px}
 .rodape{grid-template-columns:auto 1fr;align-items:center}.rodape nav{justify-content:flex-end}
 }
+@media(min-width:1040px){.canais{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
