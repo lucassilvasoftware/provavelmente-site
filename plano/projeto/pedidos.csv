@@ -1,0 +1,51 @@
+numero,tipo,mensagem,sabor,quilos,data
+1,simples,"Oi, quero um bolo de chocolate de 2 kg pra sábado",chocolate,2,16/01
+2,simples,"Bom dia! Um bolo de cenoura de 1 kg para amanhã, por favor",cenoura,1,12/01
+3,simples,"Queria encomendar um de morango, 3 kg, pro dia 20/01",morango,3,20/01
+4,simples,Me vê um bolo de coco de 2 quilos pra sexta,coco,2,15/01
+5,simples,"Quero encomendar bolo de limão, 1 kg, pra quinta-feira",limão,1,14/01
+6,simples,"Boa tarde, bolo de milho de 2 kg pro domingo",milho,2,17/01
+7,simples,"Bolo de laranja, 1 kg, dia 25/01",laranja,1,25/01
+8,simples,"Um de chocolate com 4 kg pra 30/01, é aniversário",chocolate,4,30/01
+9,data,Quero um de cenoura de 2 kg pra depois de amanhã,cenoura,2,13/01
+10,data,Bolo de morango de 2 kg pra daqui a três dias,morango,2,14/01
+11,data,Dá pra fazer um de coco de 1 kg ainda hoje?,coco,1,11/01
+12,data,Preciso de um de limão de 3 kg pra terça da semana que vem,limão,3,19/01
+13,data,Um bolo de milho de 1 kg pro último dia do mês,milho,1,31/01
+14,data,"Chocolate, 2 kg, pro dia 5 do mês que vem",chocolate,2,05/02
+15,data,"A festa é domingo, mas quero pegar um dia antes. Morango, 3 kg",morango,3,16/01
+16,data,Laranja de 2 kg pra daqui a uma semana,laranja,2,18/01
+17,data,Quero um de cenoura de 1 kg pra véspera do dia 22,cenoura,1,21/01
+18,data,"Bolo de coco de 2 kg, primeiro sábado de fevereiro",coco,2,06/02
+19,falta,Quero um bolo de chocolate pra sábado,chocolate,,16/01
+20,falta,Me vê um bolo de 2 kg pra sexta,,2,15/01
+21,falta,Quanto tempo antes preciso pedir? Quero um de morango de 2 kg,morango,2,
+22,falta,"Quero igual ao da última vez, pra sábado",,,16/01
+23,falta,"Bolo de aniversário pra 15 pessoas, de coco, amanhã",coco,,12/01
+24,falta,Quero encomendar um bolo,,,
+25,falta,Um de pistache de 2 kg pra quinta,,2,14/01
+26,falta,"Pode ser qualquer sabor, 3 kg, pro dia 28/01",,3,28/01
+27,falta,"Limão, 1 kg. Depois te falo o dia",limão,1,
+28,falta,Bolo grande de cenoura pra domingo,cenoura,,17/01
+29,mudou de ideia,"Quero de chocolate de 2 kg pra sábado. Aliás, faz de morango",morango,2,16/01
+30,mudou de ideia,"Bolo de coco de 1 kg pra sexta. Não, melhor 2 kg",coco,2,15/01
+31,mudou de ideia,"Um de limão de 2 kg pra quinta, ou melhor, pra sexta",limão,2,15/01
+32,mudou de ideia,"Minha mãe queria de laranja, mas eu prefiro cenoura. 1 kg pra amanhã",cenoura,1,12/01
+33,mudou de ideia,"Tudo menos chocolate, ela tem alergia. Pode ser milho, 2 kg, sábado",milho,2,16/01
+34,mudou de ideia,"Era 3 kg de morango pro dia 20/01, mas adiaram a festa pro dia 27/01",morango,3,27/01
+35,mudou de ideia,"Da outra vez pedi 1 kg e faltou. Agora quero 3 kg de chocolate, domingo",chocolate,3,17/01
+36,mudou de ideia,"Quero 2 kg de coco pra sábado. Esquece a data, ainda vou confirmar",coco,2,
+37,jeito de falar,oii qro 1 bolo d chocolate 2kg p sab,chocolate,2,16/01
+38,jeito de falar,bolo cenora 1k pra amanha blz?,cenoura,1,12/01
+39,jeito de falar,me ve um de moranguinho dois quilos pra sexta fazendo favor,morango,2,15/01
+40,jeito de falar,meio quilo de bolo de milho pra quarta,milho,0.5,13/01
+41,jeito de falar,"Um quilo e meio do de limão, pra quinta",limão,1.5,14/01
+42,jeito de falar,kero bolo d coco 3 kilo dom,coco,3,17/01
+43,jeito de falar,bolo de laranja 2000 g pro dia vinte,laranja,2,20/01
+44,jeito de falar,CHOCOLATE 2KG SABADO URGENTE,chocolate,2,16/01
+45,fora do assunto,Vocês abrem no domingo?,,,
+46,fora do assunto,"O bolo de chocolate de sábado estava uma delícia, obrigada!",,,
+47,fora do assunto,Vocês aceitam cartão?,,,
+48,fora do assunto,Quanto custa o de morango de 2 kg?,,,
+49,fora do assunto,Quero cancelar o de coco de 1 kg de sexta,,,
+50,fora do assunto,Me manda a chave do Pix de novo?,,,

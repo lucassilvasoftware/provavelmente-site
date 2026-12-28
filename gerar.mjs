@@ -39,7 +39,7 @@ ${dados}</head>
 ${corpo}
 <footer class="preto"><div class="largo rodape">
 <a class="marca" href="/">${ondas}provavelmente</a>
-<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a><a href="${e(d.youtube.url)}">YouTube</a><a href="${e(d.twitter.url)}">Twitter</a><a href="/fontes/">Fontes</a><a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a></nav>
+<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a><a href="${e(d.youtube.url)}">YouTube</a><a href="${e(d.twitter.url)}">Twitter</a><a href="/fontes/">Fontes</a>${d.newsletter.formulario_kit ? '<a href="/privacidade">Privacidade</a>' : ''}<a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a></nav>
 </div></footer>
 <script src="${versao('copiar.js')}"></script>
 ${script}
@@ -57,6 +57,25 @@ const dicionario = ts => `<h2>As palavras do vídeo</h2>
 <dl class="termos">${ts.map(t => `<div id="${ancora(t.termo)}"><dt>${e(t.termo)}</dt><dd>${e(t.definicao)}</dd><dd class="fonte">Fonte: ${t.fontes.map(f => `<a href="${e(f.url)}">${e(f.nome)}</a>`).join(' e ')}</dd></div>`).join('')}</dl>`
 
 const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} fontes</span></span></a></li>`
+
+// ---------- newsletter ----------
+// Sem o número do formulário do Kit em dados.json, o cadastro não aparece e as páginas dele não existem.
+const formulario = d.newsletter.formulario_kit
+const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
+<div><h2>30 dias para ter um projeto de IA para mostrar</h2>
+<p>Um guia em PDF e um projeto de verdade: código, 50 mensagens de teste e a resposta certa de cada uma. Você roda, vê onde a IA erra e melhora.</p></div>
+<form class="cadastro" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
+<label for="email">Seu e-mail</label>
+<input id="email" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+<button class="botao" type="submit">Quero o projeto</button>
+<p class="nota">É de graça. Você também passa a receber a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
+</form>
+</div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
+<h2>A newsletter ainda não existe</h2>
+<p>A ideia é uma notícia de IA por semana, explicada sem hype. Se quiser receber a primeira, me manda um e-mail e eu te aviso quando sair.</p>
+<a class="botao" href="mailto:${d.email}?subject=${encodeURIComponent('Quero receber a newsletter')}">Quero receber</a>
+<p class="nota">Abre o seu e-mail. Se não abrir, escreve para ${d.email}.</p>
+</div></section>`
 
 // ---------- início ----------
 // diz ao Google o nome do site e quais perfis são dele
@@ -100,12 +119,7 @@ grava('index.html', pagina({
 <h2>De onde eu tirei isso</h2><p>Cada vídeo tem uma página com as fontes. Pode conferir.</p>
 <ul class="lista">${d.videos.map(cartaoFontes).join('')}</ul>
 </div></section>
-<section class="laranja" id="newsletter"><div class="largo">
-<h2>A newsletter ainda não existe</h2>
-<p>A ideia é uma notícia de IA por semana, explicada sem hype. Se quiser receber a primeira, me manda um e-mail e eu te aviso quando sair.</p>
-<a class="botao" href="mailto:${d.email}?subject=${encodeURIComponent('Quero receber a newsletter')}">Quero receber</a>
-<p class="nota">Abre o seu e-mail. Se não abrir, escreve para ${d.email}.</p>
-</div></section>
+${secaoNewsletter}
 </main>`,
   script: `<script src="${versao('inicio.js')}"></script>`
 }))
@@ -135,6 +149,31 @@ ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença 
 </article></main>`
 }))
 
+if (formulario) {
+  const simples = (caminho, titulo, desc, corpo) => grava(caminho + '.html', pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: caminho === 'privacidade' ? '' : '<meta name="robots" content="noindex">\n' }))
+  simples('confere-seu-email', 'Confere seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
+<p>Mandei um e-mail para você. Clica no botão que está nele e o projeto abre na hora.</p>
+<p>Não chegou em alguns minutos? Olha no spam e na aba Promoções. Se estiver lá, marca como “não é spam”, para os próximos chegarem.</p>`)
+  simples('plano', 'Seu projeto de IA', 'O guia em PDF e os arquivos do projeto.', `<h1>Pronto, é seu</h1>
+<p>Baixa os dois. O guia explica o caminho, e o projeto tem os arquivos que você vai rodar.</p>
+<p class="baixar"><a class="botao" href="/plano-30-dias.pdf" download>Baixar o guia (PDF)</a> <a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>
+<h2>Comece por aqui</h2>
+<p>Abre no computador, extrai o ZIP e roda o teste sem IA. Não precisa de conta nem de chave. Ele acerta 22 de 50, e o seu trabalho é passar disso.</p>
+<p>No celular dá para ler o guia, mas o projeto precisa de um computador.</p>`)
+  simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
+<p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreve para <a href="mailto:${d.email}">${d.email}</a>.</p>
+<h2>O que eu guardo e para quê</h2>
+<p>O seu e-mail, para mandar o projeto e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
+<p>Eu só mando porque você pediu e confirmou. Não vendo nem empresto a lista.</p>
+<h2>Onde fica</h2>
+<p>No <a href="https://kit.com/privacy">Kit</a>, o serviço que envia os e-mails. É uma empresa dos Estados Unidos, então os dados ficam fora do Brasil.</p>
+<h2>Por quanto tempo</h2>
+<p>Enquanto você estiver na lista. Todo e-mail tem um link para sair.</p>
+<h2>Seus direitos</h2>
+<p>Você pode pedir para ver, corrigir ou apagar os seus dados e desistir quando quiser, de graça. Se achar que eu não resolvi, pode reclamar com a <a href="https://www.gov.br/anpd/">ANPD</a>.</p>
+<p>O cadastro não é para crianças.</p>`)
+}
+
 grava('404.html', pagina({
   titulo: 'Página não encontrada | provavelmente', desc: d.descricao, caminho: '404',
   corpo: `${topo}<main class="papel"><div class="largo"><h1>Essa página provavelmente não existe</h1><p><a class="botao" href="/">Voltar para o início</a></p></div></main>`
@@ -142,5 +181,5 @@ grava('404.html', pagina({
 grava('CNAME', d.dominio + '\n')
 grava('.nojekyll', '')
 grava('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${d.dominio}/sitemap.xml\n`)
-grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', ...d.videos.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
+grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', ...(formulario ? ['privacidade'] : []), ...d.videos.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('Site gerado:', d.videos.length, 'páginas de fontes')

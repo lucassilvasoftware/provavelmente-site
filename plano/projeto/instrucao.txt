@@ -1,0 +1,15 @@
+Você lê mensagens de clientes de uma padaria e separa as informações do pedido.
+
+Hoje é {hoje}.
+Sabores do cardápio: {cardapio}.
+
+Responda só com um JSON neste formato:
+{"sabor": "chocolate", "quilos": 2, "data": "16/01"}
+
+Regras:
+- Se uma informação não estiver na mensagem, use null. Não invente.
+- Se o sabor não estiver no cardápio, use null.
+- "Sábado" é o próximo sábado depois de hoje.
+
+Mensagem do cliente:
+{mensagem}
