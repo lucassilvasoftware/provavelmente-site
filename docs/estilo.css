@@ -1,5 +1,5 @@
 @font-face{font-family:Bricolage;src:url(letra.woff2) format('woff2');font-weight:400 800;font-display:swap}
-:root{color-scheme:light;--laranja:#E0793A;--preto:#0F1418;--papel:#F1EFE9;--claro:#FBFAF6;--grade:#0f14180f}
+:root{color-scheme:only light;--laranja:#E0793A;--preto:#0F1418;--papel:#F1EFE9;--claro:#FBFAF6;--grade:#0f14180f}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--preto);font:500 17px/1.5 Bricolage,system-ui,sans-serif;overflow-x:clip}
@@ -93,23 +93,48 @@ details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;d
 .redes a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px}
 .redes .logo{width:23px;height:23px}
 
-/* no celular, o botão do vídeo vem logo depois da capa, para aparecer sem rolar */
+/* ---------- celular ---------- */
 @media(max-width:759px){
-.capa .largo{height:clamp(300px,80vw,540px)}
-.homem{width:clamp(150px,48vw,320px);right:-22px}
-section,main.papel{padding-block:40px}
-.inicio main>section:first-child{padding-top:20px}
+.laranja{--grade:#ffffff1f}.papel{--grade:#0f141809}
+section,main.papel{padding-block:44px}
 main.papel{padding-top:20px}
-.maquina h2{min-height:0}
+.inicio main>section:first-child{padding-top:20px}
+.botao{min-height:54px}
+.estreia .texto .botao,.artigo>.botao,.maquina .botao,#newsletter .botao,.todas .botao{display:flex;width:100%;font-size:19px}
+/* capa: a frase ocupa a largura e o homem fica embaixo, no centro */
+.capa .largo{height:clamp(370px,118vw,640px);padding-top:10px;align-content:start;grid-template-rows:auto auto}
+.capa h1{align-self:start;margin-top:clamp(12px,4vw,26px);font-size:clamp(40px,13.7vw,88px)}
+.capa .liga{margin:.36em 0 .3em .3em}
+.homem{left:50%;right:auto;translate:-50% 0!important;width:clamp(190px,61vw,400px)}
+.homem img{margin-bottom:-57%}
+/* vídeo: capa, título, botão */
+.estreia{gap:18px}
+.texto h2{font-size:clamp(26px,7.4vw,40px);margin-bottom:16px}
+.texto p:last-child{margin:0}
+/* redes lado a lado e o e-mail em uma linha só */
+.canais{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
+.canal{grid-template-columns:1fr;justify-items:center;row-gap:8px;padding:16px 6px 14px}
+.canal .logo{grid-row:auto}.canal b{font-size:clamp(15px,4.4vw,19px)}
+.canal:not(:last-child)>span{display:none}
+.canal:last-child{grid-column:1/-1;grid-template-columns:28px auto;justify-content:center;column-gap:12px;min-height:58px;padding:10px}
+.canal:last-child b{display:none}.canal:last-child>span{align-self:center;font-size:clamp(15px,4.4vw,18px);font-weight:700}
+/* pergunta, resposta e só depois o botão */
+.maquina{gap:20px}.maquina>div:first-child{display:contents}
+.maquina h2{min-height:0;margin:0}.maquina .botao{order:3}
+/* capas inteiras, sem cortar o texto delas */
+.lista a{grid-template-columns:100px 1fr}
+.lista img{height:auto;min-height:0;aspect-ratio:4/5;object-position:50% 0}
+.deitada img{object-position:86% 50%}
+.fila{display:flex;gap:12px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.fila li{flex:0 0 min(60vw,280px);scroll-snap-align:start}.fila .destaque{display:none}
+.fila a{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;height:100%;align-items:start}
+.fila a>span{padding:12px 14px 16px}
 .fonte a,.refs a,.artigo>p>a{padding-block:7px}.termos .fonte{line-height:2}
 .artigo>p:first-child{margin-bottom:8px}
 .ilustra{margin:18px auto;max-height:440px}
-.estreia{gap:14px}.estreia .texto{display:contents}
-.estreia .texto>.botao{order:1;margin:0;min-height:56px;font-size:20px}
-.estreia .texto>h2{order:2;margin:8px 0 0}.estreia .texto>p:last-child{order:3;margin:0}
-.estreia .texto>.aviso{order:1;margin:0;justify-self:start}
+.rodape{column-gap:8px}.rodape .marca{font-size:20px}.redes{gap:0;margin-right:-10px}.rodape .redes a{width:44px;--fundo:transparent}
 }
-@media(min-width:640px) and (max-width:759px){.canais{grid-template-columns:1fr 1fr}}
 @media(min-width:760px){
 section,main.papel{padding-block:76px}
 .dupla{grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}

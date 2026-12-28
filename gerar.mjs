@@ -69,18 +69,18 @@ const ancora = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 const dicionario = ts => `<h2>As palavras do vídeo</h2>
 <dl class="termos">${ts.map(t => `<div id="${ancora(t.termo)}"><dt>${e(t.termo)}</dt><dd>${e(t.definicao)}</dd><dd class="fonte">Fonte: ${t.fontes.map(f => `<a href="${e(f.url)}">${e(f.nome)}</a>`).join(' e ')}</dd></div>`).join('')}</dl>`
 
-const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
+const cartaoFontes = v => `<li class="${[v.termos && !v.usa_termos ? 'deitada' : '', v.slug === d.video_em_destaque ? 'destaque' : ''].join(' ').trim()}"><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
 
 // ---------- newsletter ----------
 // Sem o número do formulário do Kit em dados.json, o cadastro não aparece e as páginas dele não existem.
 const formulario = d.newsletter.formulario_kit
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
-<div><h2>Você dura um turno sendo a IA?</h2>
-<p>Um jogo em PDF: você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim. Vem junto o projeto para testar uma IA de verdade.</p></div>
+<div><h2>O que estudar para trabalhar com IA?</h2>
+<p>Depende de onde você está hoje. O mapa em PDF tem 4 caminhos, com o que aprender, o que pular e o que ter para mostrar em cada etapa.</p></div>
 <form class="cadastro" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
 <label for="email">Seu e-mail</label>
 <input id="email" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
-<button class="botao" type="submit">Quero jogar</button>
+<button class="botao" type="submit">Quero o mapa</button>
 <p class="nota">É de graça. Você também passa a receber a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
@@ -130,7 +130,7 @@ grava('index.html', pagina({
 </div></section>
 <section class="papel"><div class="largo">
 <h2>De onde eu tirei isso</h2><p>Cada vídeo tem uma página com as fontes. Pode conferir.</p>
-<ul class="lista">${d.videos.slice(0, 4).map(cartaoFontes).join('')}</ul>
+<ul class="lista fila">${d.videos.slice(0, 4).map(cartaoFontes).join('')}</ul>
 ${d.videos.length > 4 ? '<p class="todas"><a class="botao" href="/fontes/">Ver todas as fontes</a></p>' : ''}
 </div></section>
 ${secaoNewsletter}
@@ -167,18 +167,21 @@ ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença 
 if (formulario) {
   const simples = (caminho, titulo, desc, corpo) => grava(caminho + '.html', pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: caminho === 'privacidade' ? '' : '<meta name="robots" content="noindex">\n' }))
   simples('confere-seu-email', 'Confere seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
-<p>Mandei um e-mail para você. Clica no botão que está nele e o jogo abre na hora.</p>
+<p>Mandei um e-mail para você. Clica no botão que está nele e o mapa abre na hora.</p>
 <p>Não chegou em alguns minutos? Olha no spam e na aba Promoções. Se estiver lá, marca como “não é spam”, para os próximos chegarem.</p>`)
-  simples('jogo', 'Você é a IA', 'O jogo em PDF e os arquivos do projeto.', `<h1>Seu turno começa agora</h1>
-<p>Toca nas respostas e o PDF pula de página. Se o seu leitor não pular, vai pelo número.</p>
+  simples('mapa', 'Mapa da carreira em IA', 'O mapa em PDF e os extras.', `<h1>Pode embarcar</h1>
+<p>Começa pela página 3, que mostra qual é a sua linha. A página 2 é o mapa inteiro, boa para imprimir ou tirar print.</p>
+<p class="baixar"><a class="botao" href="/mapa-da-carreira-em-ia.pdf">Abrir o mapa (PDF)</a></p>
+<h2>Extra: um turno sendo a IA</h2>
+<p>Um jogo em PDF. Você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim.</p>
 <p class="baixar"><a class="botao" href="/voce-e-a-ia.pdf">Abrir o jogo (PDF)</a></p>
-<h2>Depois, troca de lugar</h2>
-<p>No projeto, quem dá as instruções é você. São 50 mensagens de cliente, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
+<h2>Para a estação do teste</h2>
+<p>São 50 mensagens de cliente inventadas, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
 <p class="baixar"><a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>`)
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreve para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
-<p>O seu e-mail, para mandar o jogo, o projeto e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
+<p>O seu e-mail, para mandar o mapa, os extras e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
 <p>Eu só mando porque você pediu e confirmou. Não vendo nem empresto a lista.</p>
 <h2>Onde fica</h2>
 <p>No <a href="https://kit.com/privacy">Kit</a>, o serviço que envia os e-mails. É uma empresa dos Estados Unidos, então os dados ficam fora do Brasil.</p>
