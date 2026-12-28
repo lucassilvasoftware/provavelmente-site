@@ -18,6 +18,67 @@
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
+      "slug": "padre-de-ia",
+      "titulo": "O padre é de IA. O pix é de verdade.",
+      "curto": "O padre é de IA",
+      "titulo_na_busca": "O padre é de IA: as fontes da notícia",
+      "descricao_na_busca": "As fontes da notícia sobre a live de missa que seria feita por inteligência artificial, para você conferir.",
+      "tipo": "Notícia",
+      "imagem": "padre-de-ia.webp",
+      "alt": "Capa da notícia: um padre com o rosto feito de números e o texto o padre é de IA",
+      "url": "https://x.com/provavelmenteIA/status/2137624633784598633",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "Viralizou no fim de semana uma live de missa que seria toda feita por IA. Quem está por trás dela eu não achei confirmado, e usar IA não é golpe por si só. Mas golpe com padre de IA já aconteceu este ano.",
+        "Antes de confirmar o pix, lê o nome de quem recebe. O rosto a IA inventa. A conta tem dono."
+      ],
+      "fontes": [
+        {
+          "o_que": "A live que viralizou",
+          "onde": "X",
+          "url": "https://x.com/DELAMORESEP/status/2136988443578110228"
+        },
+        {
+          "o_que": "Lives com padres de IA que pedem pix",
+          "onde": "Diário do Pará",
+          "url": "https://diariodopara.com.br/noticias/brasil/missas-com-padres-criados-por-ia-pedem-pix-e-levantam-suspeita-de-golpes-contra-fieis/"
+        },
+        {
+          "o_que": "O caso do \"padre Mateus\"",
+          "onde": "Metrópoles",
+          "url": "https://www.metropoles.com/sao-paulo/golpe-do-falso-padre-usa-ia-para-criar-video-e-pedir-dinheiro-pelas-redes"
+        },
+        {
+          "o_que": "O senhor de 80 anos que desconfiou",
+          "onde": "Poder Goiás",
+          "url": "https://www.podergoias.com.br/materia/27232/golpe-com-falso-padre-criado-por-ia-usa-dados-de-idosa-de-goias-para-arrecadar-pix-de-fieis"
+        },
+        {
+          "o_que": "Quase R$ 10 milhões em falsas campanhas de doação",
+          "onde": "Jornal de Brasília",
+          "url": "https://jornaldebrasilia.com.br/brasilia/pcdf-prende-suspeitos-de-arrecadar-quase-r-10-milhoes-com-falsas-campanhas-de-doacao/"
+        },
+        {
+          "o_que": "A denúncia de dezembro de 2026",
+          "onde": "Sou Brasília",
+          "url": "https://soubrasilia.com/mpdft-denuncia-seis-operacao-caritas-vaquinhas-falsas/"
+        },
+        {
+          "o_que": "O prazo de 80 dias para contestar um pix",
+          "onde": "Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe"
+        },
+        {
+          "o_que": "Como contestar pelo aplicativo",
+          "onde": "Jornal do Brasil",
+          "url": "https://www.jb.com.br/editorias/2026/10/22/golpe-pix-med-contestar-app-80-dias.html"
+        }
+      ],
+      "observacao": "",
+      "fotos": "",
+      "botao": "Ver o post no Twitter"
+    },
+    {
       "slug": "do-zero-ao-chatgpt",
       "titulo": "Como a IA funciona de verdade: do zero ao ChatGPT",
       "curto": "Do zero ao ChatGPT",
@@ -285,64 +346,38 @@
       ]
     },
     {
-      "slug": "padre-de-ia",
-      "titulo": "O padre é de IA. O pix é de verdade.",
-      "curto": "O padre é de IA",
-      "titulo_na_busca": "O padre é de IA: as fontes da notícia",
-      "descricao_na_busca": "As fontes da notícia sobre a live de missa que seria feita por inteligência artificial, para você conferir.",
-      "tipo": "Notícia",
-      "imagem": "padre-de-ia.webp",
-      "alt": "Capa da notícia: um padre com o rosto feito de números e o texto o padre é de IA",
-      "url": "",
-      "enquanto_nao_tem": "Sai segunda, 28/12",
+      "slug": "o-que-e-ia",
+      "titulo": "O que é IA?",
+      "curto": "O que é IA?",
+      "titulo_na_busca": "O que é IA? As fontes do vídeo",
+      "descricao_na_busca": "Por que ninguém consegue escrever a regra do que é um gato, e como o computador aprende mesmo assim. Com as fontes, para você conferir.",
+      "tipo": "Reel",
+      "imagem": "o-que-e-ia.webp",
+      "alt": "Capa do vídeo: um gato preto e branco sentado, com o texto o que é IA?",
+      "url": "https://www.instagram.com/provavelmente.ia/",
+      "botao": "Assistir no Instagram",
+      "enquanto_nao_tem": "",
       "resumo": [
-        "Viralizou no fim de semana uma live de missa que seria toda feita por IA. Quem está por trás dela eu não achei confirmado, e usar IA não é golpe por si só. Mas golpe com padre de IA já aconteceu este ano.",
-        "Antes de confirmar o pix, lê o nome de quem recebe. O rosto a IA inventa. A conta tem dono."
+        "Ninguém consegue escrever a regra do que é um gato. Orelha pontuda, a raposa também tem. Bigode, o seu tio também tem.",
+        "Então o computador aprende de outro jeito: vendo muitas fotos com a resposta certa e se ajustando um pouquinho a cada erro."
+      ],
+      "usa_termos": [
+        "Machine learning"
       ],
       "fontes": [
         {
-          "o_que": "A live que viralizou",
-          "onde": "X",
-          "url": "https://x.com/DELAMORESEP/status/2136988443578110228"
+          "o_que": "Por que não dá para escrever a regra de um gato",
+          "onde": "Universidade Stanford, curso CS231n",
+          "url": "https://cs231n.github.io/classification/"
         },
         {
-          "o_que": "Lives com padres de IA que pedem pix",
-          "onde": "Diário do Pará",
-          "url": "https://diariodopara.com.br/noticias/brasil/missas-com-padres-criados-por-ia-pedem-pix-e-levantam-suspeita-de-golpes-contra-fieis/"
-        },
-        {
-          "o_que": "O caso do \"padre Mateus\"",
-          "onde": "Metrópoles",
-          "url": "https://www.metropoles.com/sao-paulo/golpe-do-falso-padre-usa-ia-para-criar-video-e-pedir-dinheiro-pelas-redes"
-        },
-        {
-          "o_que": "O senhor de 80 anos que desconfiou",
-          "onde": "Poder Goiás",
-          "url": "https://www.podergoias.com.br/materia/27232/golpe-com-falso-padre-criado-por-ia-usa-dados-de-idosa-de-goias-para-arrecadar-pix-de-fieis"
-        },
-        {
-          "o_que": "Quase R$ 10 milhões em falsas campanhas de doação",
-          "onde": "Jornal de Brasília",
-          "url": "https://jornaldebrasilia.com.br/brasilia/pcdf-prende-suspeitos-de-arrecadar-quase-r-10-milhoes-com-falsas-campanhas-de-doacao/"
-        },
-        {
-          "o_que": "A denúncia de dezembro de 2026",
-          "onde": "Sou Brasília",
-          "url": "https://soubrasilia.com/mpdft-denuncia-seis-operacao-caritas-vaquinhas-falsas/"
-        },
-        {
-          "o_que": "O prazo de 80 dias para contestar um pix",
-          "onde": "Agência Brasil",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe"
-        },
-        {
-          "o_que": "Como contestar pelo aplicativo",
-          "onde": "Jornal do Brasil",
-          "url": "https://www.jb.com.br/editorias/2026/10/22/golpe-pix-med-contestar-app-80-dias.html"
+          "o_que": "Como a IA aprende com exemplos e se ajusta quando erra",
+          "onde": "Google",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/supervised"
         }
       ],
       "observacao": "",
-      "fotos": ""
+      "fotos": "9Bubblé, Adam Jenkins, Alan Turkus, Alisha Vargas, Ann, Anthony Quintano, Bonio, Chrismatos, David Blackwell, Dluogs, Domenico Salvagnin, Enrique Vera, Frankzed, Jem Stone, Keith McDuffee, koorosh B, LaClairette, M^K, Manu Praba, Michelle Yao, Nikita Kravchuk, Richard Wood, Rod Cater, Ronnie Scotch Finger, sam.romilly, sighmanb, Steve Childs, Thomas's Pics, Tomi Tapio K, Viet H. Nguyen, Will Brown. Bigode: Pexels."
     }
   ]
 }

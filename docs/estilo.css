@@ -73,6 +73,7 @@ img{display:block;max-width:100%;height:auto}
 .laranja .cadastro .botao{--cheio:var(--laranja)}
 .cadastro .nota{margin:4px 0 0}
 .baixar{display:flex;flex-wrap:wrap;gap:12px;margin-block:24px}
+.todas{margin:22px 0 0}
 .artigo{max-width:760px}
 .ilustra{border-radius:14px;margin:24px 0;max-height:520px;width:auto}
 .artigo h2{margin-top:36px}
