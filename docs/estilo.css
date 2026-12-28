@@ -225,3 +225,26 @@ summary:hover{translate:6px 0}
 
 @media(min-width:760px){.opcoes{grid-template-columns:1fr 1fr}.guia .abre{padding-top:20px}}
 @media(max-width:759px){.comeco .botao{display:flex}.etapas details>div{padding-left:4px}}
+
+/* ---------- cadastro na primeira tela ---------- */
+.curto{padding:14px;gap:8px;box-shadow:0 10px 26px #0003}
+.curto label{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+.curto .nota{margin:0;line-height:1.35}
+.campos{display:grid;gap:8px}.campos .botao{min-height:52px;padding-inline:20px}
+.guia .curto{margin-bottom:16px}
+@media(max-width:759px){
+.com-cadastro .largo{height:auto!important;grid-template-rows:auto auto auto!important;padding-bottom:20px}
+.com-cadastro h1{margin-top:clamp(4px,2vw,10px)!important;font-size:clamp(36px,12.4vw,80px)!important}
+.com-cadastro .homem{position:relative;left:auto;translate:none!important;justify-self:center;width:clamp(150px,49vw,330px);height:clamp(98px,32vw,215px);margin-top:-10px}
+.com-cadastro .curto{position:relative;z-index:2;width:100%}
+.guia .chamada h1{font-size:clamp(29px,8.4vw,48px)}
+.guia .chamada .cara{bottom:-20px;width:clamp(76px,21vw,150px)}
+.guia .abre{padding-top:4px}
+}
+@media(min-width:480px){.campos{grid-template-columns:1fr auto}}
+@media(min-width:760px){
+.com-cadastro .largo{height:auto;min-height:600px;padding-bottom:44px;grid-template-rows:auto 1fr auto}
+.com-cadastro h1{margin-block:20px 28px}
+.com-cadastro .curto{position:relative;z-index:2;width:min(540px,56%);padding:20px}
+.guia .curto{padding:20px 40px}
+}

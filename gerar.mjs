@@ -74,6 +74,13 @@ const cartaoFontes = v => `<li class="${[v.termos && !v.usa_termos ? 'deitada' :
 // ---------- newsletter ----------
 // Sem o número do formulário do Kit em dados.json, o cadastro não aparece e as páginas dele não existem.
 const formulario = d.newsletter.formulario_kit
+// versão curta, para a primeira tela
+const cadastroCurto = (id, titulo) => formulario ? `<form class="cadastro curto" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
+<label for="${id}">${titulo}</label>
+<div class="campos"><input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="Seu e-mail">
+<button class="botao" type="submit">Quero o guia</button></div>
+<p class="nota"><b>Totalmente grátis.</b> Junto vem uma notícia de IA por semana. <a href="/privacidade">Privacidade</a></p>
+</form>` : ''
 const cadastro = id => `<form class="cadastro" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
 <label for="${id}">Seu e-mail</label>
 <input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
@@ -88,9 +95,9 @@ const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><
 ${cadastro('email')}
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
 <h2>A newsletter ainda não existe</h2>
-<p>A ideia é uma notícia de IA por semana, explicada sem hype. Se quiser receber a primeira, me manda um e-mail e eu te aviso quando sair.</p>
+<p>A ideia é uma notícia de IA por semana, explicada sem hype. Se quiser receber a primeira, me mande um e-mail e eu te aviso quando sair.</p>
 <a class="botao" href="mailto:${d.email}?subject=${encodeURIComponent('Quero receber a newsletter')}">Quero receber</a>
-<p class="nota">Abre o seu e-mail. Se não abrir, escreve para ${d.email}.</p>
+<p class="nota">Abre o seu e-mail. Se não abrir, escreva para ${d.email}.</p>
 </div></section>`
 
 // ---------- início ----------
@@ -107,10 +114,11 @@ const capa = `<img src="/img/${v.imagem}" alt="${e(v.alt)}" width="1280" height=
 grava('index.html', pagina({
   titulo: 'provavelmente: inteligência artificial explicada sem hype', desc: d.descricao, caminho: '', classe: 'inicio',
   dados: `<script type="application/ld+json">${JSON.stringify(quemSomos).replace(/</g, '\\u003c')}</script>\n`,
-  corpo: `<header class="laranja capa"><div class="largo">
+  corpo: `<header class="laranja capa${formulario ? ' com-cadastro' : ''}"><div class="largo">
 <a class="marca" href="/">${ondas}provavelmente</a>
-<h1><span class="tag clara">Aprende IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
+<h1><span class="tag clara">Aprenda IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
+${cadastroCurto('email-topo', 'Guia grátis: o que estudar para trabalhar com IA')}
 </div></header>
 <main>
 <section class="papel"><div class="largo dupla estreia">
@@ -163,17 +171,17 @@ ${x.termos ? dicionario(x.termos) : ''}
 ${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
 ${x.creditos ? `<p class="creditos">${e(x.creditos)}</p>` : ''}
 ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
-<p>Achou um erro? Me avisa em <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a>.</p>
+<p>Achou um erro? Me avise em <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a>.</p>
 </article></main>`
 }))
 
 if (formulario) {
   const simples = (caminho, titulo, desc, corpo) => grava(caminho + '.html', pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: caminho === 'privacidade' ? '' : '<meta name="robots" content="noindex">\n' }))
-  simples('confere-seu-email', 'Confere seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
-<p>Mandei um e-mail para você. Clica no botão que está nele e o guia abre na hora.</p>
-<p>Não chegou em alguns minutos? Olha no spam e na aba Promoções. Se estiver lá, marca como “não é spam”, para os próximos chegarem.</p>`)
+  simples('confere-seu-email', 'Confira seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
+<p>Mandei um e-mail para você. Clique no botão que está nele e o guia abre na hora.</p>
+<p>Não chegou em alguns minutos? Olhe no spam e na aba Promoções. Se estiver lá, marque como “não é spam”, para os próximos chegarem.</p>`)
   simples('seu-guia', 'Seu guia', 'O guia em PDF e os extras.', `<h1>O guia é seu</h1>
-<p>Abre na página 2 e toca na frase que mais parece com você. O menu no topo de cada página leva para qualquer etapa.</p>
+<p>Abra na página 2 e toque na frase que mais parece com você. O menu no topo de cada página leva para qualquer etapa.</p>
 <p class="baixar"><a class="botao" href="/trilhas-de-carreira-em-ia.pdf">Abrir o guia (PDF)</a></p>
 <h2>Para o projeto da etapa 3</h2>
 <p>São 50 mensagens de cliente inventadas, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
@@ -182,7 +190,7 @@ if (formulario) {
 <p>Um jogo em PDF. Você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim.</p>
 <p class="baixar"><a class="botao" href="/voce-e-a-ia.pdf">Abrir o jogo (PDF)</a></p>`)
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
-<p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreve para <a href="mailto:${d.email}">${d.email}</a>.</p>
+<p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreva para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
 <p>O seu e-mail, para mandar o guia, os extras e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
 <p>Eu só mando porque você pediu e confirmou. Não vendo nem empresto a lista.</p>
@@ -202,7 +210,8 @@ grava('guia.html', pagina({
   corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
 <main>
 <section class="laranja abre"><div class="largo">
-<div class="chamada"><h1>Quer trabalhar com IA? Descobre por onde começar.</h1><p class="gratis">Totalmente grátis</p>${cara}</div>
+<div class="chamada"><h1>Quer trabalhar com IA? Descubra por onde começar.</h1>${formulario ? '' : '<p class="gratis">Totalmente grátis</p>'}${cara}</div>
+${cadastroCurto('email-topo', 'Receba o guia completo em PDF')}
 <div class="comeco" id="comeco"><h2>As sete etapas estão logo abaixo</h2><p>Nunca programou? Comece pela primeira. Já programa? Vá para a segunda.</p></div>
 </div></section>
 <section class="papel"><div class="largo">
@@ -216,7 +225,7 @@ grava('guia.html', pagina({
 <label hidden><input type="checkbox"> Já sei fazer isso</label></div></details>`).join('')}</div>
 </div></section>
 ${formulario ? `<section class="laranja" id="receber"><div class="largo dupla">
-<div><h2>Leva o caminho completo</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 26 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
+<div><h2>Leve o caminho completo</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 26 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
 <div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
 </div></section>` : secaoNewsletter}
 </main>`,

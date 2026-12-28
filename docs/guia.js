@@ -108,6 +108,7 @@
       !passou && cria('h3', { textContent: 'Quanto tempo você tem por semana?' }),
       !passou && cria('div', { className: 'ritmo' }, ...ritmos), !passou && prazo,
       cria('h3', { textContent: 'O seu mapa' }), mapa,
+      document.getElementById('receber') && cria('a', { href: '#receber', className: 'botao', textContent: 'Receber o guia completo' }),
       botao(testou ? 'Fazer o teste de novo' : 'Mudar a resposta', inicio, 'volta')
     ].filter(Boolean))
     document.querySelectorAll('.etapas details').forEach((d, i) => d.classList.toggle('sua', i === comeco))
