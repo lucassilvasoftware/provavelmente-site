@@ -72,12 +72,12 @@ const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.im
 // Sem o número do formulário do Kit em dados.json, o cadastro não aparece e as páginas dele não existem.
 const formulario = d.newsletter.formulario_kit
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
-<div><h2>30 dias para ter um projeto de IA para mostrar</h2>
-<p>Um guia em PDF e um projeto de verdade: código, 50 mensagens de teste e a resposta certa de cada uma. Você roda, vê onde a IA erra e melhora.</p></div>
+<div><h2>Você dura um turno sendo a IA?</h2>
+<p>Um jogo em PDF: você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim. Vem junto o projeto para testar uma IA de verdade.</p></div>
 <form class="cadastro" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
 <label for="email">Seu e-mail</label>
 <input id="email" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
-<button class="botao" type="submit">Quero o projeto</button>
+<button class="botao" type="submit">Quero jogar</button>
 <p class="nota">É de graça. Você também passa a receber a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
@@ -162,18 +162,18 @@ ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença 
 if (formulario) {
   const simples = (caminho, titulo, desc, corpo) => grava(caminho + '.html', pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: caminho === 'privacidade' ? '' : '<meta name="robots" content="noindex">\n' }))
   simples('confere-seu-email', 'Confere seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
-<p>Mandei um e-mail para você. Clica no botão que está nele e o projeto abre na hora.</p>
+<p>Mandei um e-mail para você. Clica no botão que está nele e o jogo abre na hora.</p>
 <p>Não chegou em alguns minutos? Olha no spam e na aba Promoções. Se estiver lá, marca como “não é spam”, para os próximos chegarem.</p>`)
-  simples('plano', 'Seu projeto de IA', 'O guia em PDF e os arquivos do projeto.', `<h1>Pronto, é seu</h1>
-<p>Baixa os dois. O guia explica o caminho, e o projeto tem os arquivos que você vai rodar.</p>
-<p class="baixar"><a class="botao" href="/plano-30-dias.pdf" download>Baixar o guia (PDF)</a> <a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>
-<h2>Comece por aqui</h2>
-<p>Abre no computador, extrai o ZIP e roda o teste sem IA. Não precisa de conta nem de chave. Ele acerta 22 de 50, e o seu trabalho é passar disso.</p>
-<p>No celular dá para ler o guia, mas o projeto precisa de um computador.</p>`)
+  simples('jogo', 'Você é a IA', 'O jogo em PDF e os arquivos do projeto.', `<h1>Seu turno começa agora</h1>
+<p>Toca nas respostas e o PDF pula de página. Se o seu leitor não pular, vai pelo número.</p>
+<p class="baixar"><a class="botao" href="/voce-e-a-ia.pdf">Abrir o jogo (PDF)</a></p>
+<h2>Depois, troca de lugar</h2>
+<p>No projeto, quem dá as instruções é você. São 50 mensagens de cliente, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
+<p class="baixar"><a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>`)
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreve para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
-<p>O seu e-mail, para mandar o projeto e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
+<p>O seu e-mail, para mandar o jogo, o projeto e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
 <p>Eu só mando porque você pediu e confirmou. Não vendo nem empresto a lista.</p>
 <h2>Onde fica</h2>
 <p>No <a href="https://kit.com/privacy">Kit</a>, o serviço que envia os e-mails. É uma empresa dos Estados Unidos, então os dados ficam fora do Brasil.</p>
