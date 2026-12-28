@@ -84,7 +84,7 @@ const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" wid
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
 <div><h2>Quer trabalhar com IA e não sabe o que estudar?</h2>
 <p>Eu montei um guia em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
-<p><a href="/guia">Ver o que tem dentro</a></p></div>
+<p><a href="/guia">Descobrir por onde começar</a></p></div>
 ${cadastro('email')}
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
 <h2>A newsletter ainda não existe</h2>
@@ -173,7 +173,7 @@ if (formulario) {
 <p>Mandei um e-mail para você. Clica no botão que está nele e o guia abre na hora.</p>
 <p>Não chegou em alguns minutos? Olha no spam e na aba Promoções. Se estiver lá, marca como “não é spam”, para os próximos chegarem.</p>`)
   simples('seu-guia', 'Seu guia', 'O guia em PDF e os extras.', `<h1>O guia é seu</h1>
-<p>Já programa? Começa pela página 8. Está começando do zero? Vai para a página 6. A página 5 é o diagrama inteiro, e dá para tocar em cada assunto.</p>
+<p>Abre na página 2 e toca na frase que mais parece com você. O menu no topo de cada página leva para qualquer etapa.</p>
 <p class="baixar"><a class="botao" href="/trilhas-de-carreira-em-ia.pdf">Abrir o guia (PDF)</a></p>
 <h2>Para o projeto da etapa 3</h2>
 <p>São 50 mensagens de cliente inventadas, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
@@ -181,47 +181,6 @@ if (formulario) {
 <h2>Para descansar do estudo</h2>
 <p>Um jogo em PDF. Você é a IA de uma padaria e decide o que fazer com cada mensagem. São 8 finais, e em 7 deles dá ruim.</p>
 <p class="baixar"><a class="botao" href="/voce-e-a-ia.pdf">Abrir o jogo (PDF)</a></p>`)
-  grava('guia.html', pagina({
-    titulo: 'O que estudar para trabalhar com IA | provavelmente', desc: 'Guia em PDF totalmente grátis: a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.', caminho: 'guia', classe: 'guia',
-    corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
-<main>
-<section class="laranja abre"><div class="largo dupla">
-<div><p class="gratis">Totalmente grátis</p><h1>Pare de colecionar curso de IA</h1>
-<p class="grande">O guia mostra o que estudar, em que ordem, e o que construir para provar que você sabe.</p>
-${cadastro('email')}</div>
-<div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
-</div></section>
-<section class="papel"><div class="largo">
-<h2>O que tem nas 26 páginas</h2>
-<ul class="dentro">
-<li>${folha('diagrama', 'Diagrama da trilha com as etapas ligadas aos assuntos')}<div><h3>A ordem</h3><p>27 assuntos em 7 etapas, do primeiro programa ao sistema no ar. Cada etapa termina num projeto.</p></div></li>
-<li>${folha('assunto', 'Página com dois assuntos, fontes grátis e fonte paga')}<div><h3>Onde estudar de graça</h3><p>Cada assunto tem o que aprender e o link do material, com o idioma marcado.</p></div></li>
-<li>${folha('pagos', 'Página que compara gastos de zero a um ano de assinatura')}<div><h3>O que vale pagar</h3><p>Livros e cursos com preço, e quando não gastar nada. Nenhum link paga comissão.</p></div></li>
-<li>${folha('certificados', 'Página com os certificados recomendados')}<div><h3>Quais certificados fazer</h3><p>Preço, idioma da prova e para quem serve. E quais evitar.</p></div></li>
-</ul></div></section>
-<section class="preto"><div class="largo dupla">
-<h2>Três coisas que você já leva sem dar o e-mail</h2>
-<ol class="leva">
-<li><b>Tem prova que não existe mais.</b> As certificações AI-102 e AI-900, da Microsoft, saíram de linha em 30 de junho de 2026. Não compre curso para elas.</li>
-<li><b>Dá para fazer a trilha inteira de graça.</b> Se for pagar uma coisa só, eu iria no livro Engenharia de IA, de Chip Huyen. Custava R$ 163 em dezembro.</li>
-<li><b>Um certificado não substitui um projeto.</b> Faça um só, depois de ter dois projetos publicados.</li>
-</ol></div></section>
-<section class="papel"><div class="largo dupla perguntas">
-<h2>Antes de você decidir</h2>
-<div>
-<details><summary>É grátis mesmo?</summary><p>É. O guia e a newsletter não custam nada, e eu não peço cartão. O guia também indica alguns livros, cursos e provas pagos, mas dá para fazer a trilha inteira só com o material gratuito.</p></details>
-<details><summary>Preciso saber programar?</summary><p>Não para começar. A primeira etapa é a base de programação e leva cerca de 70 horas. Se você já programa, pula para a segunda.</p></details>
-<details><summary>Quanto tempo leva?</summary><p>Estudando 10 horas por semana, umas 21 semanas do zero, ou 14 para quem já programa. É uma estimativa minha.</p></details>
-<details><summary>Vou conseguir emprego com isso?</summary><p>Ninguém pode prometer isso. O guia mostra o que estudar e o que ter para mostrar numa seleção.</p></details>
-<details><summary>Serve para quem não quer programar?</summary><p>Pouco, por enquanto. O guia compara seis trilhas, mas só a de Engenharia de IA está completa.</p></details>
-<details><summary>O que vai chegar no meu e-mail?</summary><p>Um e-mail para confirmar o cadastro, o guia e depois uma notícia de IA por semana.</p></details>
-</div></div></section>
-<section class="laranja" id="receber"><div class="largo dupla">
-<div><h2>Escolhe a etapa e começa hoje</h2><p>O guia é totalmente grátis e abre assim que você confirmar o cadastro.</p></div>
-${cadastro('email-fim')}
-</div></section>
-</main>`
-  }))
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreve para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
@@ -236,6 +195,35 @@ ${cadastro('email-fim')}
 <p>O cadastro não é para crianças.</p>`)
 }
 
+// ---------- por onde começar ----------
+const guia = JSON.parse(readFileSync(new URL('guia.json', raiz), 'utf8'))
+grava('guia.html', pagina({
+  titulo: 'Por onde começar em IA | provavelmente', desc: 'Responda três perguntas e descubra o que estudar primeiro para trabalhar com IA. Totalmente grátis.', caminho: 'guia', classe: 'guia',
+  corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
+<main>
+<section class="laranja abre"><div class="largo">
+<div class="chamada"><h1>Quer trabalhar com IA? Descobre por onde começar.</h1><p class="gratis">Totalmente grátis</p>${cara}</div>
+<div class="comeco" id="comeco"><h2>As sete etapas estão logo abaixo</h2><p>Nunca programou? Comece pela primeira. Já programa? Vá para a segunda.</p></div>
+</div></section>
+<section class="papel"><div class="largo">
+<h2>O caminho inteiro</h2><p id="conta">Toque numa etapa para ver o que fazer.</p>
+<div class="etapas">${guia.etapas.map((x, i) => `<details id="etapa-${i + 1}"><summary><b>${i + 1}</b><span>${e(x.nome)}<small>${e(x.tema)}</small></span></summary><div>
+<p><b>Você vai conseguir:</b> ${e(x.sabe[0].toLowerCase() + x.sabe.slice(1))}</p>
+<p><b>Primeira tarefa:</b> ${e(x.tarefa)}</p>
+<p><b>Deu certo quando:</b> ${e(x.certo[0].toLowerCase() + x.certo.slice(1))}</p>
+<p><b>Projeto do fim da etapa:</b> ${e(x.projeto[0].toLowerCase() + x.projeto.slice(1))}</p>
+<p><a href="${e(x.url)}" target="_blank" rel="noopener">${e(x.fonte)}</a><br><small>${e(x.sobre)}</small></p>
+<label hidden><input type="checkbox"> Já sei fazer isso</label></div></details>`).join('')}</div>
+</div></section>
+${formulario ? `<section class="laranja" id="receber"><div class="largo dupla">
+<div><h2>Leva o caminho completo</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 27 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
+<div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
+</div></section>` : secaoNewsletter}
+</main>`,
+  script: `<script type="application/json" id="dados-guia">${JSON.stringify(guia).replace(/</g, '\\u003c')}</script>
+<script src="${versao('inicio.js')}"></script><script src="${versao('guia.js')}"></script>`
+}))
+
 grava('404.html', pagina({
   titulo: 'Página não encontrada | provavelmente', desc: d.descricao, caminho: '404',
   corpo: `${topo}<main class="papel"><div class="largo"><h1>Essa página provavelmente não existe</h1><p><a class="botao" href="/">Voltar para o início</a></p></div></main>`
@@ -243,5 +231,5 @@ grava('404.html', pagina({
 grava('CNAME', d.dominio + '\n')
 grava('.nojekyll', '')
 grava('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${d.dominio}/sitemap.xml\n`)
-grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', ...(formulario ? ['guia', 'privacidade'] : []), ...d.videos.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
+grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', 'guia', ...(formulario ? ['privacidade'] : []), ...d.videos.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('Site gerado:', d.videos.length, 'páginas de fontes')

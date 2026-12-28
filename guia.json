@@ -1,0 +1,88 @@
+{
+  "etapas": [
+    {
+      "nome": "Escrever os seus primeiros programas",
+      "tema": "Python, Git, APIs e SQL",
+      "horas": 70,
+      "sabe": "Fazer um programa pequeno sem copiar de um tutorial.",
+      "tarefa": "Faça um programa que pergunta o nome e a idade da pessoa e responde em que ano ela faz 100 anos.",
+      "certo": "Ele responde certo para duas pessoas de idades diferentes.",
+      "fonte": "Curso em Vídeo: Python Mundo 1",
+      "sobre": "Em português. As primeiras aulas bastam para esta tarefa.",
+      "url": "https://www.cursoemvideo.com/curso/python-3-mundo-1/",
+      "projeto": "Um programa que consulta CEPs e guarda o histórico."
+    },
+    {
+      "nome": "Entender por que a IA erra e quanto custa",
+      "tema": "Tokens, contexto e escolha do modelo",
+      "horas": 12,
+      "sabe": "Explicar por que ela inventa coisas e calcular o preço de usar.",
+      "tarefa": "Faça a mesma pergunta para uma IA em três conversas novas. Anote o que mudou de uma resposta para outra. Depois leia o material e tente explicar.",
+      "certo": "Você consegue contar para um amigo, em um minuto, por que as respostas mudaram.",
+      "fonte": "Google: introdução aos modelos de linguagem",
+      "sobre": "Em português, 45 minutos.",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm?hl=pt-br",
+      "projeto": "Uma comparação de três modelos, com acerto, custo e tempo."
+    },
+    {
+      "nome": "Colocar IA dentro de um programa seu",
+      "tema": "API, prompt e resposta em campos",
+      "horas": 30,
+      "sabe": "Mandar um texto para a IA e receber de volta dados que o seu programa entende.",
+      "tarefa": "Rode o exemplo do Google. Depois troque a pergunta por um pedido de pizza inventado e peça só três campos: sabor, tamanho e endereço.",
+      "certo": "Os três campos voltam certos em cinco pedidos escritos de jeitos diferentes.",
+      "fonte": "Google: primeira chamada à API do Gemini",
+      "sobre": "Em português. No plano grátis o Google pode usar o que você envia, então invente os dados.",
+      "url": "https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br",
+      "projeto": "Um leitor que transforma mensagem de cliente em pedido."
+    },
+    {
+      "nome": "Fazer a IA responder com os seus documentos",
+      "tema": "Busca em documentos, ou RAG",
+      "horas": 25,
+      "sabe": "Montar um assistente que responde e mostra de onde tirou.",
+      "tarefa": "Copie duas páginas de um edital público, cole na chamada junto com uma pergunta e peça a frase exata que responde.",
+      "certo": "A frase existe no texto. Quando a resposta não está lá, a IA diz que não encontrou.",
+      "fonte": "Microsoft: como dividir documentos em trechos",
+      "sobre": "Em português. É o passo seguinte, quando o documento não cabe na chamada.",
+      "url": "https://learn.microsoft.com/pt-br/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+      "projeto": "Um assistente que responde sobre um edital e cita a página."
+    },
+    {
+      "nome": "Medir se a IA está acertando",
+      "tema": "Testes e avaliação",
+      "horas": 15,
+      "sabe": "Trocar “parece bom” por um número.",
+      "tarefa": "Escreva dez perguntas para o seu sistema, com a resposta certa de cada uma. Rode todas e conte os acertos.",
+      "certo": "Você sabe dizer quantas ele acertou e qual é o erro mais comum.",
+      "fonte": "Hamel Husain: por que avaliar",
+      "sobre": "Em inglês. O tradutor do navegador resolve.",
+      "url": "https://hamel.dev/blog/posts/evals/",
+      "projeto": "Um relatório de antes e depois, com 50 perguntas."
+    },
+    {
+      "nome": "Deixar a IA escolher os próximos passos",
+      "tema": "Agentes, ferramentas e MCP",
+      "horas": 25,
+      "sabe": "Criar um agente que usa ferramentas e pede permissão antes de agir.",
+      "tarefa": "Escolha uma tarefa sua e escreva os passos no papel. Marque onde alguém precisa decidir. Se não houver decisão, você não precisa de agente.",
+      "certo": "Você consegue justificar, em uma frase, por que usar ou não um agente.",
+      "fonte": "Microsoft: agentes de IA para iniciantes",
+      "sobre": "Em português.",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/pt-BR/README.md",
+      "projeto": "Um agente que monta uma proposta e só envia com aprovação."
+    },
+    {
+      "nome": "Colocar no ar sem susto",
+      "tema": "Nuvem, custo e segurança",
+      "horas": 30,
+      "sabe": "Publicar o que você fez e saber quando algo dá errado.",
+      "tarefa": "Peça para alguém tentar enganar o seu sistema com cinco mensagens maliciosas. Anote quais funcionaram.",
+      "certo": "Você corrigiu pelo menos uma falha e testou de novo.",
+      "fonte": "OWASP: os dez maiores riscos",
+      "sobre": "Em inglês, com versão em português na página.",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "projeto": "Um serviço no ar, usado por pessoas de fora por duas semanas."
+    }
+  ]
+}

@@ -24,7 +24,7 @@
   ]
   let n = 0
   const linhas = [...document.querySelectorAll('.barra')]
-  document.getElementById('outra').addEventListener('click', () => {
+  document.getElementById('outra')?.addEventListener('click', () => {
     n = (n + 1) % perguntas.length
     const [p, ...v] = perguntas[n]
     document.getElementById('pergunta').textContent = p
