@@ -12,49 +12,48 @@ NIVEL = {"E": ("Essencial", "ess"), "I": ("Importante", "imp"), "O": ("Opcional"
 LOGO = '<svg class="ondas" viewBox="0 0 48 32"><path d="M3 11C8 7.6 11 6 15 6C23 6 27 16 35 16C39 16 42 14.4 45 11"/><path d="M3 23C8 19.6 11 18 15 18C23 18 27 28 35 28C39 28 42 26.4 45 23"/></svg>'
 
 TRILHAS = [
- ("Engenharia de IA", "Cria aplicações com modelos prontos: assistentes, buscas e agentes ligados aos sistemas da empresa.", "Sim, todo dia", "Pouca", "Engenharia de IA, desenvolvimento com LLM", "Já programa ou quer aprender a construir software"),
- ("Automação com IA", "Liga ferramentas como planilha, e-mail e CRM a modelos de IA, com pouco código.", "Um pouco", "Não", "Análise de automação, analista de IA júnior", "Conhece bem um processo e quer entrar por uma empresa menor"),
- ("Análise de dados", "Responde perguntas do negócio com SQL, planilhas e painéis.", "SQL, depois Python", "Estatística básica", "Análise de dados, BI", "Vive em planilha e gosta de explicar números"),
- ("Engenharia de dados", "Leva dados de vários sistemas até um lugar confiável, na hora certa.", "Sim, todo dia", "Pouca", "Engenharia de dados", "Gosta de infraestrutura e de organizar sistemas"),
- ("Ciência de dados e machine learning", "Cria modelos que preveem ou classificam, e mede se funcionam.", "Sim, todo dia", "Bastante", "Ciência de dados, engenharia de ML", "Gosta de matemática e de experimento"),
- ("IA na sua profissão", "Usa IA para melhorar o trabalho que você já faz, com conferência e regras de uso.", "Não", "Não", "O seu cargo atual, com IA", "Tem uma profissão e não quer trocar de área"),
+ ("Engenharia de IA", "Cria aplicações com modelos prontos: assistentes, buscas e agentes.", "Todo dia", "Pouca", "Já programa ou quer construir software"),
+ ("Automação com IA", "Liga planilha, e-mail e CRM a modelos de IA.", "Um pouco", "Não", "Conhece bem um processo de trabalho"),
+ ("Análise de dados", "Responde perguntas do negócio com dados.", "SQL, depois Python", "Básica", "Vive em planilha e gosta de explicar números"),
+ ("Engenharia de dados", "Leva dados de vários sistemas a um lugar confiável.", "Todo dia", "Pouca", "Gosta de infraestrutura e organização"),
+ ("Ciência de dados e machine learning", "Cria modelos que preveem ou classificam.", "Todo dia", "Bastante", "Gosta de matemática e de experimento"),
+ ("IA na sua profissão", "Usa IA no trabalho que você já faz, com conferência.", "Não", "Não", "Não quer trocar de área"),
 ]
 
 paginas = []
 def pag(corpo, cls="", topo="", id=""):
     n = len(paginas) + 1
-    paginas.append(f'<section class="{cls}" id="{id or f"p{n}"}"><header><span>{topo}</span></header>{corpo}<footer><a href="#diagrama">Ver o diagrama</a><span>provavelmente.com</span><b>{n}</b></footer></section>')
+    paginas.append(f'<section class="{cls}" id="{id or f"p{n}"}"><header><span>{topo}</span></header>{corpo}<footer><a href="#sumario">Sumário</a><span>provavelmente.com</span><b>{n}</b></footer></section>')
     return n
 
 nivel = lambda k: f'<span class="nv {NIVEL[k][1]}">{NIVEL[k][0]}</span>'
+F = lambda t, u: f'<a href="{u}">{t}</a>'
+fonte = lambda l, t, u: f'<a class="lk" href="{u}"><i>{l}</i><span>{t}</span></a>'
+def pago(x):
+    if isinstance(x, str): return f'<div class="pago"><b>Pago</b><span>{x}</span></div>'
+    nome, link, idioma, preco, *_ = T.PAGOS[x[0]]
+    if len(x) == 3: nome, link = f"{nome.split(',')[0]}: {x[1]}", x[2]
+    return f'<div class="pago"><b>Pago</b><span><a href="{link}">{nome}</a></span><i>{idioma}</i><a class="vl" href="#pagos">{preco}</a></div>'
 
-# ---------- numeração das páginas da trilha ----------
-P_INICIO = 8                       # primeira etapa
-pg_etapa, pg_assunto, p = {}, {}, P_INICIO
-for i, e in enumerate(T.ETAPAS):
-    pg_etapa[i] = p; p += 1
-    for j in range(len(e["assuntos"])): pg_assunto[i, j] = p + j // 2
-    p += math.ceil(len(e["assuntos"]) / 2)
-P_PLANO, P_ENTREVISTA, P_LISTA, P_FONTES = p, p + 1, p + 2, p + 3
+# ---------- numeração: cada etapa ocupa duas páginas ----------
+P_INICIO, N = 6, len(T.ETAPAS)
+pg_etapa = {i: P_INICIO + 2 * i for i in range(N)}
+P_PAGOS = P_INICIO + 2 * N
+P_CERT, P_PLANO, P_LISTA, P_FONTES = P_PAGOS + 2, P_PAGOS + 4, P_PAGOS + 5, P_PAGOS + 6
 TOTAL = sum(len(e["assuntos"]) for e in T.ETAPAS)
 HORAS = sum(e["horas"] for e in T.ETAPAS)
+TR = "Trilha 1 · Engenharia de IA"
 
 # ---------- abertura ----------
-paginas.append(f'''<section class="capa" id="p1"><div class="marca">{LOGO}provavelmente</div><h1>Trilhas de carreira em IA</h1><p class="sub">O que estudar, em que ordem e o que construir em cada etapa.</p>
+paginas.append(f'''<section class="capa" id="p1"><div class="marca">{LOGO}provavelmente</div><h1>Trilhas de carreira em IA</h1><p class="sub">O que estudar, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
 <div class="indice">{"".join(f'<div class="{"on" if k == 0 else ""}"><b>{k+1}</b><span>{t[0]}</span><i>{"trilha completa" if k == 0 else ""}</i></div>' for k, t in enumerate(TRILHAS))}</div><p class="ed">Edição de dezembro de 2026</p></section>''')
-pag(f'''<h1>Como usar este guia</h1><p class="lead">Escolha uma trilha, siga as etapas na ordem e faça o projeto de cada uma antes de avançar. O projeto mostra se você aprendeu.</p>
-<h2>Os três níveis</h2><div class="niveis"><div>{nivel("E")}<p>Sem isso, a etapa seguinte trava.</p></div><div>{nivel("I")}<p>Faz diferença no trabalho. Dá para voltar depois do projeto.</p></div><div>{nivel("O")}<p>Estude quando um projeto ou uma vaga pedir.</p></div></div>
-<h2>O que há em cada assunto</h2><dl class="def"><dt>O que é</dt><dd>Uma explicação curta, sem supor que você já conhece os termos.</dd><dt>Por que importa</dt><dd>Onde isso aparece no trabalho.</dd><dt>Você sabe quando</dt><dd>Tarefas para conferir se dá para seguir. Se já faz todas, pule o assunto.</dd><dt>Onde estudar</dt><dd>Material gratuito, com o idioma marcado. {"<b>PT</b>"} é português, <b>EN</b> é inglês.</dd><dt>Vagas</dt><dd>Em quantas das 12 vagas analisadas o assunto aparece. A lista está na página {P_FONTES}.</dd></dl>
-<p class="nota">As horas são estimativas nossas e mudam conforme a sua experiência. Os níveis combinam o que as vagas pedem com o que cada etapa exige.</p>''', topo="Guia")
-pag('<h1>As seis trilhas</h1><p class="lead">Elas dividem assuntos, então dá para mudar no caminho sem perder o que estudou.</p><div class="cards">' + "".join(f'<div class="{"on" if k == 0 else ""}"><b>{k+1}. {t[0]}</b><p>{t[1]}</p><small>Nomes nas vagas: {t[4]}</small></div>' for k, t in enumerate(TRILHAS)) + '</div>', topo="Guia")
-pag('<h1>Qual combina com você</h1><p class="lead">Comece pelo que você já sabe. A trilha mais curta costuma ser a que aproveita a sua experiência.</p><table class="comp"><tr><th style="width:32mm">Trilha</th><th style="width:22mm">Programa?</th><th>Matemática?</th><th>Combina com quem</th></tr>' + "".join(f'<tr><td><b>{t[0]}</b></td><td>{t[2]}</td><td>{t[3]}</td><td>{t[5]}</td></tr>' for t in TRILHAS) + '''</table>
-<div class="dado"><b>7 em cada 8</b><p>anúncios que pediam IA no Brasil em 2025 eram para usar a tecnologia em outra função. Só um em cada oito era para desenvolver. Por isso, a trilha 6 merece ser considerada antes de uma mudança de carreira.</p></div>''', topo="Guia")
+sm = [("As seis trilhas", 3, "p3"), ("Engenharia de IA, por dentro", 4, "p4"), ("Diagrama da trilha", 5, "diagrama")] + [(f'Etapa {i+1}: {e["nome"]}', pg_etapa[i], f"e{i+1}") for i, e in enumerate(T.ETAPAS)] + [("Cursos e livros pagos", P_PAGOS, "pagos"), ("Certificados", P_CERT, "cert"), ("Ritmo, portfólio e entrevista", P_PLANO, "plano"), ("Lista de progresso", P_LISTA, "lista"), ("Fontes e método", P_FONTES, "fontes")]
+pag('<h1>Sumário</h1><div class="lista sum">' + "".join(f'<a href="#{h}"><span>{t}</span><i>{n}</i></a>' for t, n, h in sm) + f'''</div><h2>Como usar</h2><p>Siga as etapas na ordem e faça o projeto de cada uma antes de avançar. Marque um assunto quando conseguir fazer, não quando terminar o curso.</p><div class="niveis"><div>{nivel("E")}<p>Sem isso, a etapa seguinte trava.</p></div><div>{nivel("I")}<p>Dá para voltar depois do projeto.</p></div><div>{nivel("O")}<p>Estude quando um projeto pedir.</p></div></div>''', topo="Guia", id="sumario")
+pag('<h1>As seis trilhas</h1><p class="lead">Comece pelo que você já sabe. Esta edição traz a trilha 1 completa. As outras cinco estão aqui para você comparar.</p><table class="comp"><tr><th style="width:50mm">Trilha</th><th style="width:20mm">Programa?</th><th style="width:19mm">Matemática?</th><th>Para quem</th></tr>' + "".join(f'<tr class="{"on" if k == 0 else ""}"><td><b>{k+1}. {t[0]}</b><br>{t[1]}</td><td>{t[2]}</td><td>{t[3]}</td><td>{t[4]}</td></tr>' for k, t in enumerate(TRILHAS)) + '</table>', topo="Guia")
 pag(f'''<div class="num">Trilha 1</div><h1 class="g">Engenharia de IA</h1><p class="lead">Quem trabalha nessa área pega modelos prontos e constrói produtos com eles. O trabalho é de software: integrar, testar, publicar e acompanhar.</p>
-<div class="stats"><div><b>{TOTAL}</b><span>assuntos em {len(T.ETAPAS)} etapas</span></div><div><b>{len(T.ETAPAS)}</b><span>projetos para mostrar</span></div><div><b>{HORAS} h</b><span>estimadas, a partir do zero</span></div></div>
+<div class="stats"><div><b>{TOTAL}</b><span>assuntos em {N} etapas</span></div><div><b>{N}</b><span>projetos para mostrar</span></div><div><b>{HORAS} h</b><span>estimadas, a partir do zero</span></div></div>
 <h2>O que muda em relação às outras</h2><dl class="def"><dt>Ciência de dados</dt><dd>Cria e avalia modelos com os dados da empresa. Exige mais estatística.</dd><dt>Engenharia de dados</dt><dd>Prepara os dados que todas as outras áreas usam.</dd><dt>Automação</dt><dd>Resolve com ferramentas prontas o que não precisa de um sistema próprio.</dd></dl>
-<h2>O que esperar do mercado</h2><p>O cargo liderou a lista de empregos em alta do LinkedIn no Brasil em 2026. Quem chegou a ele tinha, em média, 3,6 anos de experiência, vindo principalmente de software e dados.</p><p>No guia salarial de 2027 da Robert Half, a faixa vai de R$ 20.300 a R$ 28.200 por mês. São contratações de uma consultoria, não uma referência para o primeiro emprego.</p><p>Existem vagas júnior, e cinco delas estão na nossa análise. Estágio em desenvolvimento ou em dados também é um caminho.</p>''', topo="Trilha 1 · Engenharia de IA")
-mx = 12
-pag('<h1>O que 12 vagas pedem</h1><p class="lead">Lemos 12 anúncios brasileiros de 2026, de júnior a sênior, e contamos cada assunto citado como requisito ou diferencial.</p><div class="graf">' + "".join(f'<div><span>{a}</span><i><u style="width:{v/mx*100}%"></u></i><b>{v}</b></div>' for a, v in T.VAGAS_ITENS) + f'</div><p class="nota">É uma amostra pequena e não representa todo o mercado. Para a sua cidade ou área, repita a contagem com dez vagas que você queria. Links na página {P_FONTES}.</p>', topo="Trilha 1 · Engenharia de IA")
+<h2>O que esperar</h2><p>O cargo liderou a lista de empregos em alta do LinkedIn no Brasil em 2026. Quem chegou a ele tinha, em média, 3,6 anos de experiência, vindo principalmente de software e dados.</p><p>No guia salarial de 2027 da Robert Half, a faixa vai de R$ 20.300 a R$ 28.200 por mês. É a referência de uma consultoria, não a do primeiro emprego. Estágio em desenvolvimento ou em dados também é um caminho.</p>''', topo=TR)
 
 # ---------- diagrama: uma página comprida ----------
 def diagrama():
@@ -85,7 +84,7 @@ def diagrama():
         ls = quebra(e["nome"], 17)
         s.append(caixa(CX, cy - 33 , 66, "etapa", [f'Etapa {i+1}'] + ls, f"e{i+1}", 17 if len(ls) < 3 else 15, 168))
         py = y + bloco + 8
-        s.append(caixa(CX, py, 42, "proj", [f'Projeto: {e["projeto"][0]}'], f"e{i+1}", 17, 310))
+        s.append(caixa(CX, py, 42, "proj", [f'Projeto: {e["projeto"][0]}'], f"e{i+1}p", 17, 310))
         y = py + 42 + 34
     fim = y - 34
     alt_total = y + 22
@@ -96,34 +95,40 @@ svg, ALT = diagrama()
 paginas.append(f'<section class="diag" id="diagrama" style="height:{ALT}mm">{svg}</section>')
 
 # ---------- etapas ----------
+def assunto(i, j, a):
+    nm, nv, texto, estudar, gratis, pg = a
+    return f'<article id="e{i+1}a{j+1}"><div class="cab"><b>{i+1}.{j+1}</b><h2>{nm}</h2>{nivel(nv)}</div><p>{texto}</p><div class="duas"><div><h3>O que estudar</h3><ul class="ck">{"".join(f"<li>{x}</li>" for x in estudar)}</ul></div><div><h3>Grátis</h3>{"".join(fonte(l.upper(), t, u) for l, t, u in gratis)}</div></div>{pago(pg)}</article>'
 for i, e in enumerate(T.ETAPAS):
     nome, desc, reqs = e["projeto"]
     assert len(paginas) + 1 == pg_etapa[i]
-    lis = "".join(f'<a href="#e{i+1}a{j+1}"><b>{i+1}.{j+1}</b><span>{a[0]}</span>{nivel(a[1])}<i>{pg_assunto[i, j]}</i></a>' for j, a in enumerate(e["assuntos"]))
-    pag(f'<div class="num">Etapa {i+1} de {len(T.ETAPAS)} · cerca de {e["horas"]} horas</div><h1>{e["nome"]}</h1><p class="lead">{e["objetivo"]}</p><div class="lista">{lis}</div><div class="projeto"><small>Projeto da etapa</small><h2>{nome}</h2><p>{desc}</p><ul class="ck">{"".join(f"<li>{r}</li>" for r in reqs)}</ul></div>', topo="Trilha 1 · Engenharia de IA", id=f"e{i+1}")
-    blocos = []
-    for j, (nm, nv, vg, oq, pq, sabe, links) in enumerate(e["assuntos"]):
-        selo = f'<span class="vg">{vg} de 12 vagas</span>' if vg is not None else ""
-        blocos.append(f'<article id="e{i+1}a{j+1}"><div class="cab"><b>{i+1}.{j+1}</b><h2>{nm}</h2></div><div class="tags">{nivel(nv)}{selo}</div><p>{oq}</p><p><strong>Por que importa.</strong> {pq}</p><div class="duas"><div><h3>Você sabe quando consegue</h3><ul class="ck">{"".join(f"<li>{x}</li>" for x in sabe)}</ul></div><div><h3>Onde estudar</h3>{"".join(f"""<a class="lk" href="{u}"><i>{l.upper()}</i><span>{t}</span></a>""" for l, t, u in links)}</div></div></article>')
-    for k in range(0, len(blocos), 2):
-        pag("".join(blocos[k:k+2]), cls="assuntos", topo=f'Etapa {i+1} · {e["nome"]}')
+    b = [assunto(i, j, a) for j, a in enumerate(e["assuntos"])]
+    corte = (len(b) + 1) // 2
+    pag(f'<div class="num">Etapa {i+1} de {N} · cerca de {e["horas"]} horas</div><h1>{e["nome"]}</h1><p class="lead">{e["objetivo"]}</p>' + "".join(b[:corte]), cls="assuntos", topo=TR, id=f"e{i+1}")
+    pag("".join(b[corte:]) + e.get("extra", "") + f'<div class="projeto" id="e{i+1}p"><small>Projeto da etapa {i+1}</small><h2>{nome}</h2><p>{desc}</p><ul class="ck">{"".join(f"<li>{r}</li>" for r in reqs)}</ul></div>', cls="assuntos", topo=f'Etapa {i+1} · {e["nome"]}')
+
+# ---------- pagos ----------
+assert len(paginas) + 1 == P_PAGOS
+def linhas_pagos(ks): return "".join(f'<div><div class="tp"><a href="{p[1]}">{p[0]}</a><b>{p[3]}</b></div><p>{p[4]}</p><p><strong>Quando vale.</strong> {p[5]}</p></div>' for p in (T.PAGOS[k] for k in ks))
+pag('<h1>O que vale pagar</h1><p class="lead">Dá para fazer a trilha inteira de graça. Pague por organização, correção ou tempo, uma coisa de cada vez.</p><h2>Escolha pelo seu bolso</h2><dl class="def bolso"><dt>R$ 0</dt><dd>As fontes gratuitas de cada assunto e os sete projetos.</dd><dt>R$ 163</dt><dd>O livro Engenharia de IA. É a nossa recomendação para quase todo mundo.</dd><dt>R$ 387</dt><dd>Os três livros: Python, SQL e Engenharia de IA. Bom para quem começa do zero.</dd><dt>R$ 1.464 por ano</dt><dd>Alura, se você só mantém o ritmo com aulas em português.</dd></dl><h2>Livros</h2><div class="pagos">' + linhas_pagos(["livro", "python", "sql"]) + '</div>', topo="Cursos e livros pagos", id="pagos")
+pag('<h1>Cursos e assinaturas</h1><div class="pagos">' + linhas_pagos(["alura", "asimov", "dlai", "coursera", "datacamp", "evals"]) + '</div><p class="nota">Preços consultados entre novembro e 28 de dezembro de 2026. Mudam com promoção e câmbio, então confira antes de comprar. Nenhum link daqui paga comissão.</p>', topo="Cursos e livros pagos")
+
+# ---------- certificados ----------
+cert = lambda c: f'<div><div class="tp"><a href="{c[1]}">{c[0]}</a><b>{c[2]}</b></div><p><strong>Prova em {c[3].lower()}.</strong> {c[4]}</p>' + (f'<p><strong>Nossa opinião.</strong> {c[5]}</p>' if len(c) > 5 else "") + '</div>'
+pag('<h1>Os melhores certificados</h1><p class="lead">Certificado ajuda a passar por um filtro, mas não substitui projeto. Faça um só, depois da etapa 4, na ferramenta que a empresa que você quer usa.</p><h2>Para quem já constrói</h2><div class="pagos">' + "".join(map(cert, T.CERT_VALE)) + '</div>', topo="Certificados", id="cert")
+pag('<h1>Começo, grátis e o que evitar</h1><h2>Para quem está começando</h2><div class="pagos">' + "".join(map(cert, T.CERT_INICIO)) + '</div><h2>Certificados gratuitos</h2><div class="esp">' + "".join(f'<p><b>{F(a, b)}.</b> {c}</p>' for a, b, c in T.CERT_GRATIS) + '</div><h2>Espere ou evite</h2><div class="esp ap">' + "".join(f'<p><b>{F(a, c)}.</b> {b}</p>' for a, b, c in T.CERT_ESPERE) + '</div>', topo="Certificados")
 
 # ---------- fechamento ----------
 assert len(paginas) + 1 == P_PLANO
 def semanas(h, desde): return math.ceil(sum(e["horas"] for e in T.ETAPAS[desde:]) / h)
-pag('<h1>Quanto tempo leva</h1><p class="lead">Escolha um ritmo que você consiga manter. A conta usa as horas estimadas de cada etapa, com os projetos.</p><table class="comp tempo"><tr><th>Ritmo</th><th>Do zero</th><th>Já programo (da etapa 2)</th></tr>' + "".join(f'<tr><td><b>{h} horas por semana</b></td><td>{semanas(h,0)} semanas</td><td>{semanas(h,1)} semanas</td></tr>' for h in (5, 10, 15)) + '''</table>
-<h2>Uma semana que funciona</h2><dl class="def"><dt>Metade do tempo</dt><dd>Um assunto novo, com o material indicado.</dd><dt>A outra metade</dt><dd>O projeto da etapa, desde o primeiro dia.</dd><dt>No fim da semana</dt><dd>Publique o que fez e anote o que travou.</dd></dl>
-<h2>Quando começar a se candidatar</h2><p>Para estágio e júnior, depois da etapa 4, com dois projetos publicados. Continue as etapas 5 a 7 durante o processo, porque elas rendem boas conversas de entrevista.</p>
-<h2>O que pode ficar para depois</h2><p>Os cinco assuntos opcionais e uma segunda nuvem. Se o tempo estiver curto, faça só os essenciais e os sete projetos.</p>''', topo="Trilha 1 · Engenharia de IA")
-pag('<h1>Portfólio e entrevista</h1><h2>A página de cada projeto</h2><p>Quem avalia tem poucos minutos. Responda nesta ordem:</p><ol class="ord"><li>Qual problema resolve, e para quem</li><li>Como testar, com link ou vídeo curto</li><li>Qual foi o resultado, em número</li><li>O que ainda falha e o que você faria em seguida</li></ol><h2>Perguntas para treinar</h2><div class="perg">' + "".join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in T.ENTREVISTA) + '</div>', topo="Trilha 1 · Engenharia de IA")
-pag(f'<h1>Acompanhe o seu progresso</h1><p class="lead">Marque o assunto quando conseguir fazer as tarefas dele, não quando terminar o curso. O asterisco indica assunto opcional.</p><div class="prog">' + "".join(f'<div><h3>{i+1}. {e["nome"]}</h3>{"".join(f"""<a href="#e{i+1}a{j+1}"><i></i>{a[0]}{" *" if a[1] == "O" else ""}</a>""" for j, a in enumerate(e["assuntos"]))}<a href="#e{i+1}" class="pj"><i></i>Projeto: {e["projeto"][0]}</a></div>' for i, e in enumerate(T.ETAPAS)) + '</div>', topo="Trilha 1 · Engenharia de IA")
-F = lambda t, u: f'<a href="{u}">{t}</a>'
-pag(f'''<h1>Fontes e método</h1><h2>As 12 vagas</h2><p class="vagas">{" · ".join(F(a, b) for a, b in T.VAGAS)}</p><p>Anúncios lidos em 28 de dezembro de 2026. Alguns já estão encerrados. Um assunto conta quando aparece como requisito, diferencial ou no título. A escolha dependeu do que estava aberto para leitura, então não é uma amostra aleatória.</p>
-<h2>Os números</h2><p><b>7 em cada 8 anúncios são para usar IA.</b> 159.561 de 182.256 anúncios de 2025. {F("PwC Brasil, Barômetro de Empregos de IA 2026", "https://www.pwc.com.br/pt/estudos/servicos/consultoria-negocios/2026/barometro-empregos-ia-2026.pdf")}</p>
+pag('<h1>Ritmo, portfólio e entrevista</h1><table class="comp tempo"><tr><th>Ritmo</th><th>Do zero</th><th>Já programo (da etapa 2)</th></tr>' + "".join(f'<tr><td><b>{h} horas por semana</b></td><td>{semanas(h,0)} semanas</td><td>{semanas(h,1)} semanas</td></tr>' for h in (5, 10, 15)) + '''</table><p style="margin-top:2.5mm">Divida a semana entre o assunto novo e o projeto. Candidate-se depois da etapa 4, com dois projetos publicados.</p>
+<h2>A página de cada projeto</h2><ol class="ord"><li>Qual problema resolve, e para quem</li><li>Como testar, com link ou vídeo curto</li><li>Qual foi o resultado, em número</li><li>O que ainda falha e o que você faria em seguida</li></ol><h2>No currículo</h2><p>Conte o que você fez, com o seu número real: “Criei um assistente que responde sobre um edital e cita a página. Acertou 41 de 50 perguntas”.</p><h2>Na entrevista</h2>''' + "".join(f'<p><b>{a}</b> {b}</p>' for a, b in T.ENTREVISTA), topo=TR, id="plano")
+pag(f'<h1>Lista de progresso</h1><p class="lead">Marque quando conseguir fazer. O asterisco indica assunto opcional.</p><div class="prog">' + "".join(f'<div><h3>{i+1}. {e["nome"]}</h3>{"".join(f"""<a href="#e{i+1}a{j+1}"><i></i>{a[0]}{" *" if a[1] == "O" else ""}</a>""" for j, a in enumerate(e["assuntos"]))}<a href="#e{i+1}p" class="pj"><i></i>Projeto: {e["projeto"][0]}</a></div>' for i, e in enumerate(T.ETAPAS)) + '</div>', topo=TR, id="lista")
+pag(f'''<h1>Fontes e método</h1><h2>Os números</h2>
 <p><b>3,6 anos de experiência.</b> {F("Lista Empregos em Alta do LinkedIn, na Forbes", "https://forbes.com.br/carreira/2026/01/empregos-em-alta-para-2026-linkedin-lista-as-profissoes-que-mais-crescem-no-brasil/")}</p>
 <p><b>R$ 20.300 a R$ 28.200.</b> Salário-base mensal, sem bônus. {F("Robert Half, Guia Salarial 2027", "https://www.roberthalf.com/br/pt/sobre-robert-half/imprensa/guiasalarial2027roberthalf")}</p>
-<p>Os números técnicos têm o link no próprio assunto.</p>
-<h2>O que é opinião nossa</h2><p>A ordem das etapas, os níveis, as horas, os projetos e as perguntas de entrevista.</p><h2>Encontrou um erro?</h2><p>Links e ferramentas mudam. Escreva para contato@provavelmente.com.</p>''', cls="fontes", topo="Trilha 1 · Engenharia de IA")
+<p><b>Falhas de busca e tokens de agentes.</b> Os links da Anthropic estão nos assuntos 4.2 e 6.4.</p>
+<h2>Os preços</h2><p>Preço, idioma e regras das provas vieram das páginas oficiais, com duas exceções. O preço da Alura não abriu na página dela, então usamos {F("esta consulta de 3 de novembro", "https://www.sitesdetecnologia.com.br/alura-vale-a-pena/")}. O da AI-103 também não aparece na página da Microsoft. Os US$ 165 são {F("deste levantamento", "https://howtoai.com/ai-103-exam-cost/")}, que indica US$ 99 para o Brasil. Confirme ao agendar.</p><p>Os livros têm o preço da Martins Fontes Paulista. Impostos e câmbio podem aumentar os valores em dólar.</p>
+<h2>O que é opinião nossa</h2><p>A ordem das etapas, os níveis, as horas, os projetos e as recomendações de curso e de certificado. Não fizemos todos os cursos pagos: a escolha usa o conteúdo publicado, o preço e o idioma.</p><h2>Encontrou um erro?</h2><p>Links e preços mudam. Escreva para contato@provavelmente.com.</p>''', cls="fontes", topo="Guia", id="fontes")
 assert len(paginas) == P_FONTES
 
 CSS = f'''@font-face{{font-family:B;src:url(../docs/letra.woff2);font-weight:400 800}}@page{{size:148mm 210mm;margin:0}}@page diag{{size:148mm {ALT}mm;margin:0}}''' + '''*{box-sizing:border-box;margin:0}html{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{color:inherit}ul,ol{list-style:none;padding:0}
@@ -141,11 +146,15 @@ h1{font-size:25pt;line-height:1.04;letter-spacing:-.035em;font-weight:800;margin
 .graf{display:grid;gap:1.5mm;margin-top:1mm}.graf div{display:grid;grid-template-columns:46mm 1fr 7mm;align-items:center;gap:3mm;font-size:10.4pt;line-height:1.1}.graf i{height:5.6mm;background:#0f14180d}.graf u{display:block;height:100%;background:#E0793A}.graf b{text-align:right}
 .lista{border-top:.5mm solid #0F1418;margin-top:1mm}.lista a{display:grid;grid-template-columns:9mm 1fr auto 8mm;gap:2mm;align-items:center;text-decoration:none;border-bottom:.25mm solid #0f141833;padding:1.45mm 0 1.65mm;font-size:11pt;line-height:1.2}.lista i{font-style:normal;text-align:right;color:#5b646b}
 .projeto{background:#0F1418;color:#fff;border-radius:3mm;padding:5mm 6mm;margin-top:auto}.projeto h2{margin:.5mm 0 1.5mm;font-size:16pt}.projeto small{color:#F3A775;font-weight:800;font-size:9.6pt}.projeto .ck{margin-top:2.4mm}.ck{display:grid;gap:1.1mm}.ck li{position:relative;padding-left:5.4mm;line-height:1.34}.ck li:before{content:"";position:absolute;left:0;top:.75mm;width:3mm;height:3mm;border:.4mm solid currentColor;border-radius:.6mm}
-.assuntos{padding-bottom:15mm}.assuntos header{margin-bottom:4.5mm}article{flex:1 1 50%;min-height:0;display:flex;flex-direction:column}article+article{border-top:.5mm solid #0F1418;padding-top:4mm}.cab{display:flex;gap:3mm;align-items:baseline}.cab b{font-size:12pt;color:#A84610}.cab h2{margin:0;font-size:18pt;letter-spacing:-.03em}.tags{display:flex;gap:2mm;margin:2mm 0 2.4mm}article p{font-size:10.3pt;line-height:1.38;text-wrap:pretty}article p+p{margin-top:1.6mm}.duas{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3mm;font-size:9.7pt;line-height:1.32}
+.assuntos{padding-top:7mm;padding-bottom:14.5mm;justify-content:space-between}.assuntos header{margin-bottom:4mm}article{flex:0 0 auto;display:flex;flex-direction:column}article+article{margin-top:2mm;border-top:.5mm solid #0F1418;padding-top:2.6mm}.cab{display:flex;gap:3mm;align-items:baseline}.cab b{font-size:12pt;color:#A84610}.cab h2{margin:0;font-size:18pt;letter-spacing:-.03em}.tags{display:flex;gap:2mm;margin:2mm 0 2.4mm}article p{font-size:10.3pt;line-height:1.38;text-wrap:pretty}article p+p{margin-top:1.6mm}.duas{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3mm;font-size:9.7pt;line-height:1.32}
 .lk{display:grid;grid-template-columns:7.5mm 1fr;align-items:start;gap:1.5mm;margin-bottom:1.7mm;line-height:1.3}.lk span{text-decoration:underline;text-decoration-thickness:.25mm;text-underline-offset:.6mm}.lk i{font-style:normal;font-weight:800;font-size:8pt;line-height:1;text-align:center;background:#0f141812;border-radius:.9mm;padding:1mm 0 1.2mm}
 .ord{counter-reset:o;display:grid;gap:1.4mm;margin-top:2mm}.ord li{counter-increment:o;padding-left:7mm;position:relative}.ord li:before{content:counter(o);position:absolute;left:0;font-weight:800;color:#A84610}.perg{display:grid;gap:1.5mm;flex:1;min-height:0;align-content:space-between}.perg div{border-top:.25mm solid #0f141833;padding-top:1.4mm;line-height:1.34}.perg b{font-size:11.4pt}.perg p{margin:.4mm 0 0}
-.prog{columns:3;column-gap:5mm;font-size:9pt;line-height:1.2;margin-top:1mm}.prog div{break-inside:avoid;margin-bottom:3mm}.prog h3{font-size:10.4pt;margin-bottom:1.2mm}.prog a{display:grid;grid-template-columns:5.2mm 1fr;text-decoration:none;padding:.2mm 0}.prog i{width:3mm;height:3mm;border:.35mm solid #0F1418;border-radius:.6mm;margin-top:.5mm}.pj{font-weight:800}
-.fontes{font-size:10.2pt}.vagas{line-height:1.6}
+.prog{columns:2;column-gap:8mm;font-size:10pt;line-height:1.25;margin-top:1mm}.prog div{break-inside:avoid;margin-bottom:3mm}.prog h3{font-size:11.4pt;margin-bottom:1.2mm}.prog a{display:grid;grid-template-columns:5.2mm 1fr;text-decoration:none;padding:.2mm 0}.prog i{width:3mm;height:3mm;border:.35mm solid #0F1418;border-radius:.6mm;margin-top:.5mm}.pj{font-weight:800}
+.fontes{font-size:10.2pt}
+.assuntos h1{margin-bottom:2.5mm}.assuntos .lead{font-size:11.2pt;margin-bottom:3.5mm}.assuntos .num+h1+.lead+article{border-top:.5mm solid #0F1418;padding-top:3.4mm}.cab .nv{margin-left:auto;align-self:center}.cab+p{margin-top:1.4mm}.assuntos .projeto{padding:3.4mm 5mm 3.8mm;margin-top:2.5mm}.assuntos .projeto h2{font-size:14pt}.assuntos .projeto p{font-size:10.3pt;line-height:1.36}.assuntos .duas{grid-template-columns:57mm 1fr;gap:4mm;margin-top:2mm}.assuntos .lk{margin-bottom:1.2mm}.assuntos .ck{gap:.9mm}.pago{display:grid;grid-template-columns:auto 1fr auto auto;gap:2mm;align-items:center;background:#F1EFE9;border-radius:1.2mm;padding:1.1mm 2.2mm 1.3mm;margin-top:2mm;font-size:9.7pt;line-height:1.25}.pago i{font-style:normal;font-weight:800;font-size:8pt}.pago .vl{font-weight:800;text-decoration:none;color:#A84610;white-space:nowrap}.pago span a{text-decoration-thickness:.25mm;text-underline-offset:.6mm}
+.sum a{grid-template-columns:1fr 8mm;padding:1.05mm 0 1.25mm}.sum+h2{margin-top:4.5mm}.niveis{margin-top:3mm}.comp .on td{background:#E0793A33}.bolso dt{color:#A84610}
+.pagos{display:grid;gap:2.6mm;margin-top:1mm}.pagos>div{border-top:.25mm solid #0f141833;padding-top:2mm;font-size:10.3pt;line-height:1.36}.pagos p+p{margin-top:.6mm}.tp{display:grid;grid-template-columns:1fr auto;gap:5mm;font-size:11.6pt;line-height:1.2;font-weight:800;margin-bottom:.8mm}.tp a{text-decoration-thickness:.25mm;text-underline-offset:.6mm}.tp b{color:#A84610}.esp p{font-size:10.3pt;line-height:1.36}.esp p+p{margin-top:1mm}
+.ex{border-top:.5mm solid #0F1418;padding-top:2.6mm}.ex h2{margin:0 0 1mm}.ex p{font-size:10.3pt;line-height:1.36}
 .diag{page:diag;padding:0;background:#F1EFE9}.diag svg{display:block;width:100%;height:100%;font-family:B}.diag a{text-decoration:none}.diag text{font-size:14.6px;font-weight:800;letter-spacing:-.015em}.diag .tit{font-size:43px;letter-spacing:-.04em}.diag .st{font-size:16px;font-weight:500}.spine{stroke:#0F1418;stroke-width:5;fill:none}.lig path{stroke:#0F1418;stroke-width:2.2;fill:none}.lig .tr{stroke-dasharray:5 5;stroke:#5b646b}
 .dess rect{fill:#E0793A}.dimp rect{fill:#FBFAF6;stroke:#0F1418;stroke-width:2.2}.dopc rect{fill:#F1EFE9;stroke:#5b646b;stroke-width:2;stroke-dasharray:6 4}.etapa rect{fill:#0F1418}.etapa text{fill:#fff}.etapa text:first-of-type{fill:#F3A775}.proj rect{fill:#F6C453;stroke:none}'''
 html = f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Trilhas de carreira em IA</title><style>{CSS}</style></head><body>{"".join(paginas)}</body></html>'
