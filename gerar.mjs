@@ -69,7 +69,7 @@ const ancora = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 const dicionario = ts => `<h2>As palavras do vídeo</h2>
 <dl class="termos">${ts.map(t => `<div id="${ancora(t.termo)}"><dt>${e(t.termo)}</dt><dd>${e(t.definicao)}</dd><dd class="fonte">Fonte: ${t.fontes.map(f => `<a href="${e(f.url)}">${e(f.nome)}</a>`).join(' e ')}</dd></div>`).join('')}</dl>`
 
-const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
+const cartaoFontes = v => `<li class="${[v.termos && !v.usa_termos ? 'deitada' : '', v.slug === d.video_em_destaque ? 'destaque' : ''].join(' ').trim()}"><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
 
 // ---------- início ----------
 // diz ao Google o nome do site e quais perfis são dele
@@ -111,7 +111,7 @@ grava('index.html', pagina({
 </div></section>
 <section class="papel"><div class="largo">
 <h2>De onde eu tirei isso</h2><p>Cada vídeo tem uma página com as fontes. Pode conferir.</p>
-<ul class="lista">${d.videos.slice(0, 4).map(cartaoFontes).join('')}</ul>
+<ul class="lista fila">${d.videos.slice(0, 4).map(cartaoFontes).join('')}</ul>
 ${d.videos.length > 4 ? '<p class="todas"><a class="botao" href="/fontes/">Ver todas as fontes</a></p>' : ''}
 </div></section>
 <section class="laranja" id="newsletter"><div class="largo">
