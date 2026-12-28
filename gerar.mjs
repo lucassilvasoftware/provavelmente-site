@@ -45,7 +45,7 @@ ${script}
 `
 
 const linkVideo = v => v.url
-  ? `<a class="botao" href="${e(v.url)}">Assistir agora</a>`
+  ? `<a class="botao" href="${e(v.url)}">Assistir ao vídeo</a>`
   : `<p class="aviso">${e(v.enquanto_nao_tem)}</p>`
 
 const totalFontes = v => new Set([...v.fontes, ...(v.termos || []).flatMap(t => t.fontes)].map(f => f.url)).size
@@ -66,8 +66,8 @@ grava('index.html', pagina({
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
 </div></header>
 <main>
-<section class="papel"><div class="largo dupla">
-<div class="video">${v.url ? `<a href="${e(v.url)}">${capa}</a>` : capa}</div>
+<section class="papel"><div class="largo dupla estreia">
+<div class="video">${v.url ? `<a href="${e(v.url)}">${capa}<svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 20l20 12-20 12z"/></svg></a>` : capa}</div>
 <div class="texto"><h2>${e(v.titulo)}</h2>${linkVideo(v)}<p><a href="/fontes/${v.slug}">${v.termos ? 'Ver as palavras e as fontes do vídeo' : 'Ver as fontes do vídeo'}</a></p></div>
 </div>
 <div class="largo canais">
