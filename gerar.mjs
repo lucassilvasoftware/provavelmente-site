@@ -3,6 +3,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 const raiz = new URL('.', import.meta.url)
 const d = JSON.parse(readFileSync(new URL('dados.json', raiz), 'utf8'))
+// um vídeo curto pode usar as palavras já explicadas no dicionário do vídeo longo
+const palavras = d.videos.flatMap(x => x.termos || [])
+for (const x of d.videos) if (x.usa_termos) x.termos = x.usa_termos.map(n => palavras.find(t => t.termo === n) ?? (() => { throw new Error('palavra sem definição: ' + n) })())
 const e = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 // o endereço muda quando o arquivo muda, para o navegador não usar a cópia antiga
 const versao = nome => `/${nome}?v=${createHash('sha256').update(readFileSync(new URL('docs/' + nome, raiz))).digest('hex').slice(0, 8)}`
@@ -58,7 +61,7 @@ ${script}
 `
 
 const linkVideo = v => v.url
-  ? `<a class="botao" href="${e(v.url)}">Assistir ao vídeo</a>`
+  ? `<a class="botao" href="${e(v.url)}">${e(v.botao || 'Assistir ao vídeo')}</a>`
   : `<p class="aviso">${e(v.enquanto_nao_tem)}</p>`
 
 const totalFontes = v => new Set([...v.fontes, ...(v.termos || []).flatMap(t => t.fontes)].map(f => f.url)).size
@@ -66,7 +69,7 @@ const ancora = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 const dicionario = ts => `<h2>As palavras do vídeo</h2>
 <dl class="termos">${ts.map(t => `<div id="${ancora(t.termo)}"><dt>${e(t.termo)}</dt><dd>${e(t.definicao)}</dd><dd class="fonte">Fonte: ${t.fontes.map(f => `<a href="${e(f.url)}">${e(f.nome)}</a>`).join(' e ')}</dd></div>`).join('')}</dl>`
 
-const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} fontes</span></span></a></li>`
+const cartaoFontes = v => `<li><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
 
 // ---------- início ----------
 // diz ao Google o nome do site e quais perfis são dele
@@ -108,7 +111,8 @@ grava('index.html', pagina({
 </div></section>
 <section class="papel"><div class="largo">
 <h2>De onde eu tirei isso</h2><p>Cada vídeo tem uma página com as fontes. Pode conferir.</p>
-<ul class="lista">${d.videos.map(cartaoFontes).join('')}</ul>
+<ul class="lista">${d.videos.slice(0, 4).map(cartaoFontes).join('')}</ul>
+${d.videos.length > 4 ? '<p class="todas"><a class="botao" href="/fontes/">Ver todas as fontes</a></p>' : ''}
 </div></section>
 <section class="laranja" id="newsletter"><div class="largo">
 <h2>A newsletter ainda não existe</h2>
@@ -137,9 +141,10 @@ for (const x of d.videos) grava(`fontes/${x.slug}.html`, pagina({
 ${linkVideo(x)}
 ${x.resumo.map(p => `<p>${e(p)}</p>`).join('')}
 ${x.termos ? dicionario(x.termos) : ''}
-<h2>${x.termos ? 'As histórias do vídeo' : 'Fontes'}</h2>
+<h2>${x.termos && !x.usa_termos ? 'As histórias do vídeo' : 'Fontes'}</h2>
 <ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
 ${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
+${x.creditos ? `<p class="creditos">${e(x.creditos)}</p>` : ''}
 ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
 <p>Achou um erro? Me avisa em <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a>.</p>
 </article></main>`
