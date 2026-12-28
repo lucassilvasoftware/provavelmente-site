@@ -107,8 +107,17 @@ summary:hover{translate:6px 0}
 .marca:hover .ondas{rotate:-12deg}
 }
 .copiou{background-size:100% 100%!important}
-.artigo .copiou{display:inline-block}
-.rodape nav .copiou{color:var(--preto);justify-content:center;text-decoration:none}
-.canal.copiou span{font-weight:800}
+.artigo [data-copia],.rodape [data-copia]{text-decoration:none}
+.artigo .rolo>:last-child,.rodape .rolo>:last-child{justify-content:center}
+.rodape nav .copiou{color:var(--preto)}
+.rolo{display:inline-grid;overflow:clip;vertical-align:bottom}
+.rolo>span{grid-area:1/1;display:flex;align-items:center;gap:.35em;white-space:nowrap;transition:translate .38s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+.artigo .rolo>:first-child,.rodape .rolo>:first-child{text-decoration:underline;text-underline-offset:3px}
+.rolo>:last-child{font-weight:800;translate:0 105%;opacity:0}
+.copiou .rolo>:first-child{translate:0 -105%;opacity:0}
+.copiou .rolo>:last-child{translate:0 0;opacity:1}
+.rolo svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.rolo path{stroke-dasharray:1 2;stroke-dashoffset:1.1;transition:stroke-dashoffset 0s .3s}
+.copiou .rolo path{stroke-dashoffset:0;transition:stroke-dashoffset .3s .12s cubic-bezier(.6,0,.3,1)}
 .so-leitor{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;rotate:none!important;translate:none!important}.tag:nth-child(1){rotate:-3deg!important}.tag:nth-child(2){rotate:2deg!important}.tag:nth-child(3){rotate:-2deg!important}.cara{rotate:-7deg!important}}

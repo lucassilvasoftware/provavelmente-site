@@ -119,7 +119,7 @@ ${x.termos ? dicionario(x.termos) : ''}
 <ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
 ${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
 ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
-<p>Achou um erro? <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">Me avisa em ${d.email}</a>.</p>
+<p>Achou um erro? Me avisa em <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a>.</p>
 </article></main>`
 }))
 
