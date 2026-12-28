@@ -24,7 +24,7 @@ const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '', dados 
 <link rel="canonical" href="https://${d.dominio}/${caminho}">
 <meta property="og:title" content="${e(titulo)}">
 <meta property="og:description" content="${e(desc)}">
-<meta property="og:image" content="https://${d.dominio}/img/compartilhar.jpg">
+<meta property="og:image" content="https://${d.dominio}${versao('img/compartilhar.jpg')}">
 <meta property="og:site_name" content="provavelmente">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://${d.dominio}/${caminho}">
@@ -48,7 +48,7 @@ ${script}
 `
 
 const linkVideo = v => v.url
-  ? `<a class="botao" href="${e(v.url)}">Assistir agora</a>`
+  ? `<a class="botao" href="${e(v.url)}">Assistir ao vídeo</a>`
   : `<p class="aviso">${e(v.enquanto_nao_tem)}</p>`
 
 const totalFontes = v => new Set([...v.fontes, ...(v.termos || []).flatMap(t => t.fontes)].map(f => f.url)).size
@@ -74,12 +74,12 @@ grava('index.html', pagina({
   dados: `<script type="application/ld+json">${JSON.stringify(quemSomos).replace(/</g, '\\u003c')}</script>\n`,
   corpo: `<header class="laranja capa"><div class="largo">
 <a class="marca" href="/">${ondas}provavelmente</a>
-<h1><span class="tag clara">IA sem</span> <span class="tag escura">cara de</span> <span class="tag escura">idiota</span></h1>
+<h1><span class="tag clara">Aprende IA</span> <span class="tag escura">pra não ficar</span> <span class="tag escura">com cara</span> <span class="tag escura">de idiota</span></h1>
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
 </div></header>
 <main>
-<section class="papel"><div class="largo dupla">
-<div class="video">${v.url ? `<a href="${e(v.url)}">${capa}</a>` : capa}</div>
+<section class="papel"><div class="largo dupla estreia">
+<div class="video">${v.url ? `<a href="${e(v.url)}">${capa}<svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 20l20 12-20 12z"/></svg></a>` : capa}</div>
 <div class="texto"><h2>${e(v.titulo)}</h2>${linkVideo(v)}<p><a href="/fontes/${v.slug}">${v.termos ? 'Ver as palavras e as fontes do vídeo' : 'Ver as fontes do vídeo'}</a></p></div>
 </div>
 <div class="largo canais">
