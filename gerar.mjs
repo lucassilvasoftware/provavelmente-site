@@ -1,0 +1,120 @@
+// Gera o site em docs/ a partir de dados.json. Uso: node gerar.mjs
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+const raiz = new URL('.', import.meta.url)
+const d = JSON.parse(readFileSync(new URL('dados.json', raiz), 'utf8'))
+const e = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const grava = (nome, txt) => writeFileSync(new URL('docs/' + nome, raiz), txt)
+mkdirSync(new URL('docs/fontes/', raiz), { recursive: true })
+
+const ondas = `<svg viewBox="0 0 48 32" class="ondas" aria-hidden="true"><path d="M3 11C8 7.6 11 6 15 6C23 6 27 16 35 16C39 16 42 14.4 45 11"/><path d="M3 23C8 19.6 11 18 15 18C23 18 27 28 35 28C39 28 42 26.4 45 23"/></svg>`
+const cara = `<svg class="cara" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="#FBFAF6" stroke="#0F1418" stroke-width="4"/><circle cx="-17" cy="-10" r="17" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle cx="19" cy="-12" r="12" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle class="olho" data-x="-17" data-y="-10" data-r="9" r="6" cx="-24" cy="-4" fill="#0F1418"/><circle class="olho" data-x="19" data-y="-12" data-r="5" r="5.5" cx="24" cy="-15" fill="#0F1418"/><path d="M-20 24Q-8 14 2 23T24 19" fill="none" stroke="#0F1418" stroke-width="4.6" stroke-linecap="round"/></svg>`
+
+const pagina = ({ titulo, desc, r = '', caminho, corpo, classe = '', script = '' }) => `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(titulo)}</title>
+<meta name="description" content="${e(desc)}">
+<meta name="theme-color" content="#E0793A">
+<link rel="canonical" href="https://${d.dominio}/${caminho}">
+<meta property="og:title" content="${e(titulo)}">
+<meta property="og:description" content="${e(desc)}">
+<meta property="og:image" content="https://${d.dominio}/img/compartilhar.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${r}img/icone.png">
+<link rel="apple-touch-icon" href="${r}img/icone.png">
+<link rel="preload" href="${r}letra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${r}estilo.css">
+</head>
+<body class="${classe}">
+${corpo}
+<footer class="preto"><div class="largo rodape">
+<a class="marca" href="${r}index.html">${ondas}provavelmente</a>
+<nav aria-label="Rodapé"><a href="${d.instagram.url}">Instagram</a>${d.youtube.url ? `<a href="${e(d.youtube.url)}">YouTube</a>` : ''}<a href="${r}fontes.html">Fontes</a><a href="mailto:${d.email}">${d.email}</a></nav>
+</div></footer>
+${script}
+</body>
+</html>
+`
+
+const linkVideo = v => v.url
+  ? `<a class="botao" href="${e(v.url)}">Assistir agora</a>`
+  : `<p class="aviso">${e(v.enquanto_nao_tem)}</p>`
+
+const cartaoFontes = (v, r = '') => `<li><a href="${r}fontes/${v.slug}.html"><img src="${r}img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${v.fontes.length} fontes</span></span></a></li>`
+
+// ---------- início ----------
+const v = d.videos.find(x => x.slug === d.video_em_destaque)
+const capa = `<img src="img/${v.imagem}" alt="${e(v.alt)}" width="1280" height="720">`
+grava('index.html', pagina({
+  titulo: 'provavelmente: IA sem cara de idiota', desc: d.descricao, caminho: '', classe: 'inicio',
+  corpo: `<header class="laranja capa"><div class="largo">
+<a class="marca" href="index.html">${ondas}provavelmente</a>
+<h1><span class="tag clara">IA sem</span> <span class="tag escura">cara de</span> <span class="tag escura">idiota</span></h1>
+<div class="homem">${cara}<img src="img/terno.webp" alt="" width="845" height="900"></div>
+</div></header>
+<main>
+<section class="papel"><div class="largo dupla">
+<div class="video">${v.url ? `<a href="${e(v.url)}">${capa}</a>` : capa}</div>
+<div class="texto"><h2>${e(v.titulo)}</h2>${linkVideo(v)}<p><a href="fontes/${v.slug}.html">Ver as fontes do vídeo</a></p></div>
+</div>
+<div class="largo canais">
+<a class="canal" href="${d.instagram.url}"><b>Instagram</b><span>${e(d.instagram.nome)}</span></a>
+${d.youtube.url ? `<a class="canal" href="${e(d.youtube.url)}"><b>YouTube</b><span>${e(d.youtube.nome)}</span></a>` : `<div class="canal parado"><b>YouTube</b><span>${e(d.youtube.enquanto_nao_tem)}</span></div>`}
+<a class="canal" href="mailto:${d.email}"><b>Contato</b><span>${d.email}</span></a>
+</div></section>
+<section class="preto"><div class="largo dupla maquina">
+<div><h2 id="pergunta" aria-live="polite">A IA tem certeza do que está falando?</h2><button id="outra" class="botao" type="button">Fazer outra pergunta</button></div>
+<div><div id="barras" class="barras">
+<div class="barra ganhou"><span>provavelmente</span><i style="--p:91"></i><span>91%</span></div>
+<div class="barra"><span>sim</span><i style="--p:9"></i><span>9%</span></div>
+<div class="barra"><span>não</span><i style="--p:0"></i><span>0%</span></div>
+</div><p class="nota">Porcentagens de brincadeira. As de verdade estão nos vídeos.</p></div>
+</div></section>
+<section class="papel"><div class="largo">
+<h2>De onde eu tirei isso</h2><p>Cada vídeo tem uma página com as fontes. Pode conferir.</p>
+<ul class="lista">${d.videos.map(x => cartaoFontes(x)).join('')}</ul>
+</div></section>
+<section class="laranja" id="newsletter"><div class="largo">
+<h2>A newsletter ainda não existe</h2>
+<p>A ideia é uma notícia de IA por semana, explicada sem hype. Se quiser receber a primeira, me manda um e-mail e eu te aviso quando sair.</p>
+<a class="botao" href="mailto:${d.email}?subject=${encodeURIComponent('Quero receber a newsletter')}">Quero receber</a>
+<p class="nota">Abre o seu e-mail. Se não abrir, escreve para ${d.email}.</p>
+</div></section>
+</main>`,
+  script: '<script src="inicio.js"></script>'
+}))
+
+// ---------- fontes ----------
+const topo = r => `<header class="laranja topo"><div class="largo"><a class="marca" href="${r}index.html">${ondas}provavelmente</a></div></header>`
+grava('fontes.html', pagina({
+  titulo: 'Fontes dos vídeos | provavelmente', desc: 'As fontes e os créditos de cada vídeo da provavelmente.', caminho: 'fontes',
+  corpo: `${topo('')}<main class="papel"><div class="largo"><h1>Fontes dos vídeos</h1><ul class="lista">${d.videos.map(x => cartaoFontes(x)).join('')}</ul></div></main>`
+}))
+for (const x of d.videos) grava(`fontes/${x.slug}.html`, pagina({
+  titulo: `Fontes: ${x.curto} | provavelmente`, desc: x.resumo[0], r: '../', caminho: 'fontes/' + x.slug,
+  corpo: `${topo('../')}<main class="papel"><article class="largo artigo">
+<p><a href="../fontes.html">Todas as fontes</a></p>
+<h1>${e(x.titulo)}</h1>
+<img class="ilustra" src="../img/${x.imagem}" alt="${e(x.alt)}">
+${linkVideo(x)}
+${x.resumo.map(p => `<p>${e(p)}</p>`).join('')}
+<h2>Fontes</h2>
+<ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
+${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
+${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
+<p>Achou um erro? <a href="mailto:${d.email}">Me avisa em ${d.email}</a>.</p>
+</article></main>`
+}))
+
+grava('404.html', pagina({
+  titulo: 'Página não encontrada | provavelmente', desc: d.descricao, r: '/', caminho: '404',
+  corpo: `${topo('/')}<main class="papel"><div class="largo"><h1>Essa página provavelmente não existe</h1><p><a class="botao" href="/">Voltar para o início</a></p></div></main>`
+}))
+grava('CNAME', d.dominio + '\n')
+grava('.nojekyll', '')
+grava('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${d.dominio}/sitemap.xml\n`)
+grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes', ...d.videos.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
+console.log('Site gerado:', d.videos.length, 'páginas de fontes')
