@@ -87,7 +87,7 @@ grava('index.html', pagina({
   dados: `<script type="application/ld+json">${JSON.stringify(quemSomos).replace(/</g, '\\u003c')}</script>\n`,
   corpo: `<header class="laranja capa"><div class="largo">
 <a class="marca" href="/">${ondas}provavelmente</a>
-<h1><span class="tag clara">Aprende IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
+<h1><span class="tag clara">Aprenda IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
 </div></header>
 <main>
