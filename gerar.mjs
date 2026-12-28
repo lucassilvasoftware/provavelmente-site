@@ -1,8 +1,11 @@
 // Gera o site em docs/ a partir de dados.json. Uso: node gerar.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 const raiz = new URL('.', import.meta.url)
 const d = JSON.parse(readFileSync(new URL('dados.json', raiz), 'utf8'))
 const e = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+// o endereço muda quando o arquivo muda, para o navegador não usar a cópia antiga
+const versao = nome => `/${nome}?v=${createHash('sha256').update(readFileSync(new URL('docs/' + nome, raiz))).digest('hex').slice(0, 8)}`
 const grava = (nome, txt) => writeFileSync(new URL('docs/' + nome, raiz), txt)
 mkdirSync(new URL('docs/fontes/', raiz), { recursive: true })
 
@@ -27,7 +30,7 @@ const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '' }) => `
 <link rel="icon" href="/img/icone.png">
 <link rel="apple-touch-icon" href="/img/icone.png">
 <link rel="preload" href="/letra.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="${versao('estilo.css')}">
 </head>
 <body class="${classe}">
 ${corpo}
@@ -91,7 +94,7 @@ grava('index.html', pagina({
 <p class="nota">Abre o seu e-mail. Se não abrir, escreve para ${d.email}.</p>
 </div></section>
 </main>`,
-  script: '<script src="/inicio.js"></script>'
+  script: `<script src="${versao('inicio.js')}"></script>`
 }))
 
 // ---------- fontes ----------
