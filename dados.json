@@ -20,6 +20,84 @@
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
+      "slug": "o-que-e-o-chatgpt",
+      "titulo": "O que é o ChatGPT?",
+      "curto": "O que é o ChatGPT?",
+      "titulo_na_busca": "O que é o ChatGPT? As fontes do vídeo",
+      "descricao_na_busca": "O ChatGPT calcula o que pode vir depois, um pedacinho de cada vez. Veja as fontes do vídeo.",
+      "tipo": "Reel",
+      "imagem": "o-que-e-o-chatgpt.webp",
+      "alt": "Capa do vídeo: um celular de desenho levantando peso, com o texto ChatGPT = teclado no suco",
+      "url": "https://www.instagram.com/provavelmente.ia/",
+      "botao": "Assistir no Instagram",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "O ChatGPT calcula a chance de cada pedacinho que pode vir depois, escolhe um e calcula tudo de novo.",
+        "Só que o que combina com a frase nem sempre é verdade."
+      ],
+      "usa_termos": [
+        "LLM",
+        "Token"
+      ],
+      "fontes": [
+        {
+          "o_que": "Como o ChatGPT é feito e por que ele prevê a próxima palavra",
+          "onde": "OpenAI",
+          "url": "https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/"
+        },
+        {
+          "o_que": "Como o teclado do celular sugere a próxima palavra",
+          "onde": "Google",
+          "url": "https://research.google/blog/advances-in-private-training-for-production-on-device-language-models/"
+        },
+        {
+          "o_que": "Por que a IA fala com certeza mesmo quando erra",
+          "onde": "OpenAI, 2025",
+          "url": "https://openai.com/index/why-language-models-hallucinate/"
+        }
+      ],
+      "observacao": "As porcentagens das cenas são exemplos. Não saíram de um modelo real.",
+      "fotos": [
+        {
+          "titulo": "Somebody wants a hug!",
+          "autor": "Bit Boy",
+          "url": "https://www.flickr.com/photos/bitboy/17183585931"
+        },
+        {
+          "titulo": "Img0068",
+          "autor": "Blake Patterson",
+          "url": "https://www.flickr.com/photos/blakespot/2411537648"
+        },
+        {
+          "titulo": "football",
+          "autor": "Ciara Moran",
+          "url": "https://www.flickr.com/photos/126017600@N05/14885243762"
+        },
+        {
+          "titulo": "Sydney Opera House",
+          "autor": "Flying Cloud",
+          "url": "https://www.flickr.com/photos/flying_cloud/600487871"
+        },
+        {
+          "titulo": "Gato",
+          "autor": "freakyman",
+          "url": "https://www.flickr.com/photos/freakyman/2172790883"
+        },
+        {
+          "titulo": "Wroclaw University Library digitizing rare archival texts",
+          "autor": "j_cadmus",
+          "url": "https://www.flickr.com/photos/97810305@N08/9401451269"
+        },
+        {
+          "titulo": "Solar Water Heaters",
+          "autor": "Jason Pratt",
+          "url": "https://www.flickr.com/photos/jasonpratt/3686284666"
+        }
+      ],
+      "saiu": "2026-12-29T09:00",
+      "creditos": "Áudio e foto do meme: Rodrigo Góes."
+    },
+    {
       "slug": "o-segredo-foi-a-leilao",
       "titulo": "O segredo foi a leilão",
       "curto": "O segredo foi a leilão",

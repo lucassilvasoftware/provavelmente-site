@@ -187,8 +187,9 @@ ${x.termos ? dicionario(x.termos) : ''}
 <h2>${x.termos && !x.usa_termos ? 'As histórias do vídeo' : 'Fontes'}</h2>
 <ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
 ${x.observacao ? `<p>${e(x.observacao)}</p>` : ''}
+${Array.isArray(x.fotos) ? `<h2>Créditos das fotos</h2><p>Todas do Flickr, com licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Foram recortadas e editadas para o vídeo.</p>
+<ol class="refs">${x.fotos.map(f => `<li><a href="${e(f.url)}">${e(f.autor)}</a><span>${e(f.titulo)}</span></li>`).join('')}</ol>` : x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
 ${x.creditos ? `<p class="creditos">${e(x.creditos)}</p>` : ''}
-${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas e editadas: ${e(x.fotos)}</p></details>` : ''}
 <p>Achou um erro? Me avise em <a href="mailto:${d.email}" data-copia="${d.email}" title="Copiar e-mail">${d.email}</a>.</p>
 </article></main>`
 }))
