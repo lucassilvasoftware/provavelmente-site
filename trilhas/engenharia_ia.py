@@ -15,7 +15,7 @@ MF = "https://www.martinsfontespaulista.com.br/"
 
 # chave: (nome, link, idioma, preço, o que entrega, quando vale)
 PAGOS = {
- "livro": ("Livro Engenharia de IA, de Chip Huyen", MF + "engenharia-de-ia-1200231/p", "PT", "R$ 163", "488 páginas sobre avaliação, RAG, agentes, ajuste fino e custo.", "A primeira compra. Leia a partir da etapa 2 e use como consulta."),
+ "livro": ("Livro Engenharia de IA, de Chip Huyen", MF + "engenharia-de-ia-1200231/p", "PT", "R$ 163", "488 páginas sobre avaliação, RAG, agentes, ajuste fino e custo.", "A primeira compra. Está em pré-venda, com lançamento em 15/1/2027. Leia a partir da etapa 2."),
  "python": ("Livro Curso Intensivo de Python", MF + "curso-intensivo-de-python-1046394/p", "PT", "R$ 169", "624 páginas, do zero a projetos completos.", "Se você começa do zero e aprende melhor lendo do que vendo aula."),
  "sql": ("Livro Introdução à Linguagem SQL", MF + "introducao-a-linguagem-sql-782764/p", "PT", "R$ 55", "144 páginas para sair do zero em consultas.", "Se você quer um caminho curto só para SQL."),
  "alura": ("Alura, plano Plus", AL + "carreiras/engenharia-de-ia", "PT", "12x de R$ 122", "Carreira de Engenharia de IA e cursos avulsos de FastAPI, RAG, agentes e observabilidade.", "Se você prefere aula em português e vai estudar o ano todo. O plano é anual."),
@@ -79,7 +79,7 @@ dict(nome="Busca em documentos (RAG)", horas=25, objetivo="Fazer o modelo respon
  ("Preparar documentos", "E", "Extrair o texto, limpar e cortar em trechos menores, guardando a origem de cada um. Se a resposta foi cortada ao meio nesta fase, nenhum modelo resolve depois.",
   ["Extração de texto de PDF", "Tamanho e sobreposição", "Fonte e data de cada trecho"],
   [("pt", "Microsoft: divisão em trechos", "https://learn.microsoft.com/pt-br/azure/architecture/ai-ml/guide/rag/rag-chunking-phase")], None),
- ("Embeddings e busca", "E", "Embeddings são números que representam o sentido de um texto, e textos parecidos ficam próximos. Essa busca falha com códigos e siglas, então junte a busca por palavra. Num teste da Anthropic, a combinação cortou as falhas em até 67%.",
+ ("Embeddings e busca", "E", "Embeddings são números que representam o sentido de um texto, e textos parecidos ficam próximos. Essa busca falha com códigos e siglas, então junte a busca por palavra. Num teste da Anthropic, juntar as duas e explicar o contexto de cada trecho cortou as falhas em 49%.",
   ["Comparação de cem frases", "Banco vetorial: pgvector", "União das duas buscas"],
   [("pt", "Google: embeddings", "https://developers.google.com/machine-learning/crash-course/embeddings?hl=pt-br"), ("pt", "Microsoft: pesquisa híbrida", "https://learn.microsoft.com/pt-br/azure/search/hybrid-search-overview"), ("en", "Anthropic: busca contextual", "https://www.anthropic.com/engineering/contextual-retrieval")], ("dlai", "RAG, 26 horas", "https://www.deeplearning.ai/courses/retrieval-augmented-generation")),
  ("Resposta com fonte", "E", "Peça a citação de cada trecho e aceite “não encontrei” como resposta. Meça a busca separada da resposta: se o trecho certo não chegou ao modelo, mudar o prompt não resolve.",
@@ -142,14 +142,14 @@ dict(nome="Produção", horas=30, objetivo="Colocar no ar, acompanhar e proteger
 
 # (nome, link, preço, idioma da prova, para quem, opinião)
 CERT_VALE = [
- ("Microsoft AI-103", "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/", "Varia por país. US$ 165 nos EUA", "Português", "Quem já programa em Python e quer criar aplicações e agentes no Azure.", "A nossa primeira escolha: prova em português e conteúdo próximo desta trilha."),
+ ("Microsoft AI-103", "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/", "US$ 99 no Brasil", "Português", "Quem já programa em Python e quer criar aplicações e agentes no Azure.", "A nossa primeira escolha: prova em português e conteúdo próximo desta trilha."),
  ("Databricks Generative AI Engineer Associate", "https://www.databricks.com/learn/certification/genai-engineer-associate", "US$ 200", "Português", "Quem trabalha ou quer trabalhar com Databricks. Pede seis meses de prática.", "Boa se a empresa usa a plataforma. Fora dela, perde valor. Vale por 2 anos."),
  ("AWS Generative AI Developer Professional", "https://aws.amazon.com/pt/certification/certified-generative-ai-developer-professional/", "US$ 300", "Inglês", "Quem tem dois anos de sistemas em produção e um ano de IA generativa.", "A mais exigente desta lista para esta trilha. Deixe para depois do primeiro emprego."),
- ("LangChain Certified Agent Engineer", "https://academy.langchain.com/pages/certifications-lcae", "US$ 99", "Inglês", "Quem já usa LangChain ou LangGraph.", "Custa menos e é bem específica. Vale por 2 anos."),
+ ("LangChain Certified Agent Engineer", "https://academy.langchain.com/pages/certifications-lcae", "US$ 99", "Inglês", "Quem já usa LangChain ou LangGraph.", "É bem específica. Vale por 2 anos."),
 ]
 CERT_INICIO = [
  ("AWS AI Practitioner", "https://aws.amazon.com/certification/certified-ai-practitioner", "US$ 100", "Português", "Quem está começando ou não programa. Cobra conceitos."),
- ("Microsoft AI-901", "https://learn.microsoft.com/en-us/credentials/certifications/exams/AI-901", "Varia por país", "Português", "Quem vai para o Azure e quer um primeiro passo antes da AI-103."),
+ ("Microsoft AI-901", "https://learn.microsoft.com/en-us/credentials/certifications/exams/AI-901", "US$ 59 no Brasil", "Português", "Quem vai para o Azure e quer um primeiro passo antes da AI-103."),
  ("Google Generative AI Leader", "https://cloud.google.com/learn/certification/generative-ai-leader?hl=pt-br", "US$ 99", "Português", "Gestão e negócios. Não prova que você sabe construir."),
 ]
 CERT_ESPERE = [
