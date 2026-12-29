@@ -42,7 +42,8 @@ const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '', dados 
 <meta property="og:url" content="https://${d.dominio}/${caminho}">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icone.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icone.png">
 <link rel="preload" href="/letra.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${versao('estilo.css')}">
