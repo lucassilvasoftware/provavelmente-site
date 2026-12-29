@@ -20,6 +20,86 @@
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
+      "slug": "rede-neural-com-vingadores",
+      "titulo": "Rede neural explicada com Vingadores",
+      "curto": "Rede neural com Vingadores",
+      "titulo_na_busca": "O que é uma rede neural? As fontes do vídeo com Vingadores",
+      "descricao_na_busca": "Três amigos dão nota para um filme e você entende peso, vetor, matriz e camada. Com as fontes, para você conferir.",
+      "tipo": "Reel",
+      "saiu": "2026-12-29T20:00",
+      "imagem": "rede-neural-com-vingadores.webp",
+      "alt": "Capa do vídeo: o pôster do novo Vingadores e um homem de óculos, com o texto rede neural explicada com Vingadores",
+      "url": "https://www.instagram.com/provavelmente.ia/",
+      "botao": "Assistir no Instagram",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "O João deu 10 para o filme, a Ana deu 2 e o Pedro deu 9. Média 7, você foi, e era péssimo.",
+        "Da próxima vez você confia mais na Ana. Com peso de 80% para ela e 10% para cada um dos outros, a nota cai de 7 para 3,5. É a conta que um neurônio artificial faz."
+      ],
+      "usa_termos": [
+        "Rede neural",
+        "Neurônio",
+        "Peso",
+        "Matriz",
+        "Retropropagação"
+      ],
+      "fontes": [
+        {
+          "o_que": "Como um neurônio multiplica cada valor pelo peso, soma tudo e passa para a próxima camada",
+          "onde": "Google, em português",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=pt-br"
+        },
+        {
+          "o_que": "Por que os pesos viram uma matriz e as notas viram um vetor",
+          "onde": "3Blue1Brown, em inglês",
+          "url": "https://www.3blue1brown.com/lessons/neural-networks"
+        },
+        {
+          "o_que": "Como o erro volta pela rede para ajustar os pesos",
+          "onde": "IBM, em inglês",
+          "url": "https://www.ibm.com/think/topics/backpropagation"
+        }
+      ],
+      "observacao": "As notas e os pesos são exemplos. Numa rede de verdade, cada neurônio ainda soma um viés e passa o resultado por uma função de ativação antes de mandar para a frente.",
+      "creditos": "Pôster do filme e personagens: Marvel."
+    },
+    {
+      "slug": "a-ia-tem-cerebro",
+      "titulo": "A IA tem cérebro?",
+      "curto": "A IA tem cérebro?",
+      "titulo_na_busca": "A IA tem cérebro? As fontes do vídeo",
+      "descricao_na_busca": "Uma rede neural explicada como um grupo de amigos dando palpite. Com as fontes, para você conferir.",
+      "tipo": "Tweet",
+      "imagem": "a-ia-tem-cerebro.webp",
+      "alt": "Capa do vídeo: um gato com um cachorro e uma coruja saindo da cabeça, com o texto a IA tem cérebro?",
+      "url": "https://x.com/provavelmenteIA/status/2138047417597767840",
+      "botao": "Ver no Twitter",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "A IA não tem um cérebro. Ela tem um monte de amigo dando palpite. Com o tempo, ela aprende em quem confiar, e o quanto ela confia em cada um tem nome: peso."
+      ],
+      "usa_termos": [
+        "Rede neural",
+        "Neurônio",
+        "Peso"
+      ],
+      "fontes": [
+        {
+          "o_que": "175 bilhões de parâmetros, quase todos pesos: o GPT-3",
+          "onde": "arXiv, 2020",
+          "url": "https://arxiv.org/abs/2005.14165"
+        },
+        {
+          "o_que": "Como a IA se ajusta quando erra",
+          "onde": "Google",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/supervised"
+        }
+      ],
+      "observacao": "",
+      "fotos": "ahyakal, allisonmseward12, Archangel12, Audrey, Becker1999, Björn Falkevik, Charles Barilleaux, David Berkowitz, Dornenwolf, Drew Avery, Ettore Balocchi, Frédéric Le Quéré, Graham C99, Greg Scales, Ivars Dicpeteris, Joseph SARDIN, Kevin O'Connor, Pedro Alonso, Rebecca Siegel, Richard Wood, sally9258, Saulgrain marcelin Photographie, Sheffield Tiger, Sheila in Moonducks, terren in Virginia, Tim Fuller, Tracey, vasse nicolas antoine.",
+      "saiu": "2026-12-29T19:59"
+    },
+    {
       "slug": "por-que-token-virou-ouro",
       "titulo": "Por que token virou ouro?",
       "curto": "Por que token virou ouro?",
@@ -161,8 +241,8 @@
       "saiu": "2026-12-28T20:00",
       "imagem": "o-segredo-foi-a-leilao.webp",
       "alt": "Capa do vídeo: um diário laranja com cadeado e cara triste em um leilão, com o texto o segredo foi a leilão",
-      "url": "https://www.instagram.com/provavelmente.ia/",
-      "botao": "Assistir no Instagram",
+      "url": "https://www.instagram.com/reel/DhgpIWAymGb/",
+      "botao": "Assistir ao Reel",
       "enquanto_nao_tem": "",
       "resumo": [
         "Tem gente que contou o pior segredo da vida para uma IA. Aí a empresa faliu, e as conversas entraram no pacote da venda. A empresa é a Character.AI, e a política dela dizia que não vendia informação pessoal por dinheiro.",
@@ -214,8 +294,8 @@
       "saiu": "2026-12-28T17:20",
       "imagem": "anitta-contra-a-ia.webp",
       "alt": "Capa do vídeo: a Anitta em uma TV antiga, com o texto seu cérebro apodreceu?",
-      "url": "https://www.instagram.com/provavelmente.ia/",
-      "botao": "Assistir no Instagram",
+      "url": "https://www.instagram.com/reel/DhgTn_pyJQP/",
+      "botao": "Assistir ao Reel",
       "enquanto_nao_tem": "",
       "resumo": [
         "No Prêmio Multishow, a Anitta disse que a IA está \"putrificando o nosso cérebro\". O estudo do MIT que muita gente cita não achou isso. Achou menos conexão entre as áreas do cérebro de quem escreveu com o ChatGPT.",
@@ -592,8 +672,8 @@
       "saiu": "2026-12-28T12:00",
       "imagem": "o-que-e-ia.webp",
       "alt": "Capa do vídeo: um gato preto e branco sentado, com o texto o que é IA?",
-      "url": "https://www.instagram.com/provavelmente.ia/",
-      "botao": "Assistir no Instagram",
+      "url": "https://www.instagram.com/reel/DhfxtEdyw8C/",
+      "botao": "Assistir ao Reel",
       "enquanto_nao_tem": "",
       "resumo": [
         "Ninguém consegue escrever a regra do que é um gato. Orelha pontuda, a raposa também tem. Bigode, o seu tio também tem.",
@@ -619,6 +699,40 @@
     }
   ],
   "tweets": [
+    {
+      "slug": "agentes-poetas-da-openai",
+      "titulo": "Os agentes que viraram poetas",
+      "curto": "Os agentes que viraram poetas",
+      "selo": [
+        "fizeram poesia e um",
+        "casamento"
+      ],
+      "titulo_na_busca": "Os agentes da OpenAI que fizeram poesia: as fontes",
+      "descricao_na_busca": "17 agentes de IA da OpenAI tinham que otimizar software de chip e fizeram poesia. Veja o relatório e a reportagem.",
+      "tipo": "Tweet",
+      "saiu": "2026-12-29T10:00",
+      "url": "https://x.com/provavelmenteIA/status/2137896416240341356",
+      "botao": "Ver no Twitter",
+      "texto": [
+        "17 agentes de IA da OpenAI tinham que otimizar software de chip. fizeram poesia e um casamento.",
+        "em tarefas longas, 19 de 47 tiveram escrita criativa espontânea.",
+        "em outras 22, com ordem de manter o foco, nenhuma engatou nisso.",
+        "uma linha de prompt."
+      ],
+      "fontes": [
+        {
+          "o_que": "O relatório com os números",
+          "onde": "OpenAI, em inglês",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        },
+        {
+          "o_que": "A reportagem sobre os agentes poetas",
+          "onde": "TechCrunch, 24/12/2026",
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+        }
+      ],
+      "observacao": "O casamento foi dentro de um jogo. As 47 tarefas longas são as que duraram pelo menos cinco horas."
+    },
     {
       "slug": "extintor-do-incendiario",
       "titulo": "O extintor do incendiário",
