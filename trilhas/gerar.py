@@ -45,19 +45,19 @@ linha = lambda rot, corpo: f'<div class="fx"><b>{rot}</b><div>{corpo}</div></div
 item = lambda nome, link, preco, *ps: linha(preco, f'<h3>{F(nome, link)}</h3><p>{" ".join(p for p in ps if p)}</p>')
 ck = lambda xs: '<ul class="ck">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
-# ---------- o personagem: quanto maior o nível, menos perdido ----------
-# o último é a foto de perfil da página: sorriso de lado e sobrancelha arqueada
+# ---------- os personagens ----------
+# Dois personagens. PERFIL é o Lucas, o personagem do canal: assina a capa.
+# cara(k) é quem está aprendendo, a audiência: aparece nos níveis, do perdido ao confiante.
 PERFIL = '<circle r="46" fill="#FBFAF6" stroke="#0F1418" stroke-width="5.4"/><g transform="translate(0 2.4) scale(1.31)" fill="none" stroke="#0F1418" stroke-width="4.6" stroke-linecap="round"><ellipse cx="-14" cy="-4" rx="5.4" ry="6.6" fill="#0F1418" stroke="none"/><ellipse cx="14" cy="-4" rx="5.4" ry="6.6" fill="#0F1418" stroke="none"/><path d="M-22 -18Q-14 -24 -6 -18M6 -18Q14 -24 22 -18"/><path d="M-14 15.5C-5 18.5 9 18.5 16 9" stroke-width="5"/></g>'
 def cara(k=0):
-    if k == 3: return f'<svg class="cara" viewBox="-50 -50 100 100">{PERFIL}</svg>'
-    (ax, ay), (bx, by), boca = [((-24, -4), (24, -15), "M-20 24Q-8 14 2 23T24 19"), ((-12, -17), (23, -18), "M-20 23Q-6 18 4 22T24 20"), ((-15, -8), (21, -10), "M-20 20Q2 30 24 17")][k]
+    (ax, ay), (bx, by), boca = [((-24, -4), (24, -15), "M-20 24Q-8 14 2 23T24 19"), ((-12, -17), (23, -18), "M-20 23Q-6 18 4 22T24 20"), ((-15, -8), (21, -10), "M-20 20Q2 30 24 17"), ((-14, -9), (21, -11), "M-23 15Q2 42 27 13")][k]
     return f'<svg class="cara" viewBox="-50 -50 100 100"><circle r="47" fill="#FBFAF6" stroke="#0F1418" stroke-width="4"/><circle cx="-17" cy="-10" r="17" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle cx="19" cy="-12" r="12" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle r="6" cx="{ax}" cy="{ay}" fill="#0F1418"/><circle r="5.5" cx="{bx}" cy="{by}" fill="#0F1418"/><path d="{boca}" fill="none" stroke="#0F1418" stroke-width="4.6" stroke-linecap="round"/></svg>'
 
 # ---------- capa ----------
 paginas.append(f'''<section class="capa" id="p1"><div class="marca">{ONDA}provavelmente</div>
 <h1><span class="tag clara">Engenharia de IA</span><span class="liga">do zero ao</span><span class="tag escura">primeiro projeto</span></h1>
 <p class="sub">Guia grátis em {N} etapas: o que estudar, onde aprender de graça e quais certificados fazer.</p>
-<div class="homem">{cara(3)}<div class="terno"></div></div></section>''')
+<div class="homem"><svg class="cara" viewBox="-50 -50 100 100">{PERFIL}</svg><div class="terno"></div></div></section>''')
 
 # ---------- níveis ----------
 m = '<div class="h"></div>' + "".join(f'<div class="h">{i+1}</div>' for i in range(N))
