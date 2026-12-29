@@ -79,13 +79,13 @@ const cadastroCurto = (id, titulo) => formulario ? `<form class="cadastro curto"
 <label for="${id}">${titulo}</label>
 <div class="campos"><input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="Seu e-mail">
 <button class="botao" type="submit">Quero o guia</button></div>
-<p class="nota"><b>Totalmente grátis.</b> Junto vem uma notícia de IA por semana. <a href="/privacidade">Privacidade</a></p>
+<p class="nota"><b>Totalmente grátis.</b> Você também entra na newsletter. <a href="/privacidade">Privacidade</a></p>
 </form>` : ''
 const cadastro = id => `<form class="cadastro" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
 <label for="${id}">Seu e-mail</label>
 <input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
 <button class="botao" type="submit">Quero o guia de graça</button>
-<p class="nota"><b>Totalmente grátis, sem cartão.</b> Junto vem a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
+<p class="nota"><b>Totalmente grátis, sem cartão.</b> Você também entra na minha newsletter sobre IA. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>`
 const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" width="640" height="1021" loading="lazy">`
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
@@ -95,7 +95,7 @@ const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><
 ${cadastro('email')}
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
 <h2>A newsletter ainda não existe</h2>
-<p>A ideia é uma notícia de IA por semana, explicada sem hype. Se quiser receber a primeira, me mande um e-mail e eu te aviso quando sair.</p>
+<p>Se quiser receber quando ela sair, me mande um e-mail e eu te aviso.</p>
 <a class="botao" href="mailto:${d.email}?subject=${encodeURIComponent('Quero receber a newsletter')}">Quero receber</a>
 <p class="nota">Abre o seu e-mail. Se não abrir, escreva para ${d.email}.</p>
 </div></section>`
@@ -189,7 +189,7 @@ if (formulario) {
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreva para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
-<p>O seu e-mail, para mandar o guia e uma newsletter por semana. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
+<p>O seu e-mail, para mandar o guia e a newsletter sobre IA, sem frequência fixa. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
 <p>Eu só mando porque você pediu e confirmou. Não vendo nem empresto a lista.</p>
 <h2>Onde fica</h2>
 <p>No <a href="https://kit.com/privacy">Kit</a>, o serviço que envia os e-mails. É uma empresa dos Estados Unidos, então os dados ficam fora do Brasil.</p>
