@@ -1,12 +1,14 @@
 """Gera docs/trilhas-de-carreira-em-ia.pdf. Precisa do Google Chrome.
 
 O conteúdo da trilha fica em engenharia_ia.py. Os desenhos que abrem cada etapa ficam em desenhos.py.
-Regra do visual (manual técnico): a cor diz o nível, fio preto separa, letra monoespaçada só em rótulo e número.
+A explicação e o exemplo de cada assunto ficam em explica.py.
+Regra do visual: página de livro técnico. Texto em serifa, uma cor por nível, exemplo sempre com legenda.
 """
-import math, subprocess
+import html as H_, math, subprocess
 from pathlib import Path
 import engenharia_ia as T
 from desenhos import desenhos
+from explica import X, ETAPA, TRILHAS
 
 AQUI = Path(__file__).parent
 PDF = AQUI.parent / "docs" / "trilhas-de-carreira-em-ia.pdf"
@@ -17,83 +19,83 @@ NIVEIS = [("Iniciante", "Nunca programei, ou só segui tutorial.", (0,)),
  ("Intermediário", "Já programo, mas ainda não coloquei IA num sistema.", (1, 2, 3)),
  ("Avançado", "Tenho um sistema com IA e não sei medir se ele acerta.", (4, 5)),
  ("Profissional", "Já meço a qualidade e quero abrir para outras pessoas.", (6,))]
-COR = ["#FFC83D", "#FF6B2C", "#B3224A", "#14171A"]
-TXT = ["#14171A", "#14171A", "#fff", "#fff"]
-# (nome, o que faz, quanto programa, quanta matemática), de 0 a 3
-TRILHAS = [
- ("Engenharia de IA", "Cria assistentes, buscas e agentes com modelos prontos.", 3, 1),
- ("Automação com IA", "Liga planilha, e-mail e CRM a modelos de IA.", 1, 0),
- ("Análise de dados", "Responde perguntas do negócio com dados.", 2, 1),
- ("Engenharia de dados", "Leva dados de vários sistemas a um lugar confiável.", 3, 1),
- ("Ciência de dados", "Cria modelos que preveem ou classificam.", 3, 3),
- ("IA na sua profissão", "Usa IA no trabalho que você já faz, com conferência.", 0, 0),
-]
-CURTO = ["Código", "Modelos", "API", "Busca", "Avaliação", "Agentes", "Produção"]
+COR = ["#F0B33C", "#E0793A", "#B0412F", "#4A2338"]
+CLARO = ["#FCEFD2", "#F9E1D2", "#F0D6D0", "#DDD3D8"]
+TXT = ["#0F1418", "#0F1418", "#fff", "#fff"]
 DEPOIS = {"E": "", "I": "pode ficar para depois", "O": "opcional"}
 
-# ---------- numeração: abertura da etapa, depois 2 assuntos por página (3 quando a etapa tem 3) ----------
+# ---------- numeração: abertura da etapa e uma página por assunto ----------
 E, N = T.ETAPAS, len(T.ETAPAS)
 nivel = [next(k for k, x in enumerate(NIVEIS) if i in x[2]) for i in range(N)]
-grupos = lambda a: [a] if len(a) == 3 else [a[k:k+2] for k in range(0, len(a), 2)]
-pg_etapa, n = [], 5
+P_TRILHAS, P_MAPA = 3, 6
+pg_etapa, n = [], P_MAPA + 1
 for e in E:
-    pg_etapa.append(n); n += 1 + len(grupos(e["assuntos"]))
+    pg_etapa.append(n); n += 1 + len(e["assuntos"])
 P_PAGOS, P_CERT, P_PLANO, P_FONTES = n, n + 1, n + 3, n + 4
 TOTAL = sum(len(e["assuntos"]) for e in E)
 H = [e["horas"] for e in E]
 HORAS = sum(H)
 
 paginas = []
-def pag(corpo, id="", esq="", dir='<a href="#mapa">Ver o mapa</a>', cls="", pe=""):
+def pag(corpo, id="", esq="", dir='<a href="#mapa">Ver o mapa</a>', cls="", pe="", aba=None):
     n = len(paginas) + 1
-    paginas.append(f'<section class="{cls}" id="{id or f"p{n}"}"><div class="l"><span>{esq}</span><span>{dir}</span></div>{corpo}<div class="pe"><span>{pe}</span><span>{n}</span></div></section>')
+    paginas.append(f'<section class="{cls}" id="{id or f"p{n}"}"><div class="l"><span>{esq}</span><span>{dir}</span></div>{corpo}<div class="pe"><span>{pe}</span><span>{n}</span></div>{"" if aba is None else f'<div class="aba" style="background:{COR[nivel[aba]]};color:{TXT[nivel[aba]]};top:{24+aba*27}mm">{aba+1}</div>'}</section>')
 F = lambda t, u: f'<a href="{u}">{t}</a>'
 linha = lambda rot, corpo: f'<div class="fx"><b>{rot}</b><div>{corpo}</div></div>'
 item = lambda nome, link, preco, *ps: linha(preco, f'<h3>{F(nome, link)}</h3><p>{" ".join(p for p in ps if p)}</p>')
 ck = lambda xs: '<ul class="ck">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
-# ---------- capa: a altura da barra são as horas, cada quadrado é um assunto ----------
-g = ""
-for i, e in enumerate(E):
-    x, h = i * 70, H[i] * 4.3
-    g += f'<rect x="{x}" y="{340-h}" width="58" height="{h}" fill="{COR[nivel[i]] if nivel[i] < 3 else "#fff"}"/><text x="{x}" y="{331-h}" font-size="18" fill="#fff">{H[i]}h</text><text x="{x}" y="388" font-size="11.4" fill="#c9cdd0">{CURTO[i]}</text>'
-    g += "".join(f'<rect x="{x+.8+k*14.8}" y="352" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.5"/>' for k in range(len(e["assuntos"])))
-paginas.append(f'<section class="capa" id="p1"><div class="l"><span>{ONDA}provavelmente</span><span>12/2026</span></div><h1>O que estudar para trabalhar com IA</h1><p>{TOTAL} assuntos e {N} projetos em engenharia de IA. A altura é o tempo de estudo, e cada quadrado é um assunto.</p><svg class="g" viewBox="0 0 478 392" font-family="M" font-weight="500">{g}</svg></section>')
+# ---------- o personagem: quanto maior o nível, menos perdido ----------
+def cara(k=0):
+    (ax, ay), (bx, by), boca = [((-24, -4), (24, -15), "M-20 24Q-8 14 2 23T24 19"), ((-12, -17), (23, -18), "M-20 23Q-6 18 4 22T24 20"), ((-15, -8), (21, -10), "M-20 20Q2 30 24 17"), ((-14, -9), (21, -11), "M-23 15Q2 42 27 13")][k]
+    return f'<svg class="cara" viewBox="-50 -50 100 100"><circle r="47" fill="#FBFAF6" stroke="#0F1418" stroke-width="4"/><circle cx="-17" cy="-10" r="17" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle cx="19" cy="-12" r="12" fill="#fff" stroke="#0F1418" stroke-width="3.6"/><circle r="6" cx="{ax}" cy="{ay}" fill="#0F1418"/><circle r="5.5" cx="{bx}" cy="{by}" fill="#0F1418"/><path d="{boca}" fill="none" stroke="#0F1418" stroke-width="4.6" stroke-linecap="round"/></svg>'
+
+# ---------- capa ----------
+paginas.append(f'''<section class="capa" id="p1"><div class="marca">{ONDA}provavelmente</div>
+<h1><span class="tag clara">O que estudar</span><span class="liga">pra trabalhar</span><span class="tag escura">com IA</span></h1>
+<p class="sub">Engenharia de IA em {N} etapas: fontes grátis, o que vale pagar e os melhores certificados.</p>
+<div class="homem">{cara()}<div class="terno"></div></div></section>''')
 
 # ---------- níveis ----------
-m = "".join(f'<div class="h">{i+1}</div>' for i in range(N))
+m = '<div class="h"></div>' + "".join(f'<div class="h">{i+1}</div>' for i in range(N))
 for k, (nm, frase, ets) in enumerate(NIVEIS):
-    m += f'<a class="n" href="#e{ets[0]+1}"><h2>{nm}</h2><p>“{frase}”</p><small>pág. {pg_etapa[ets[0]]}, {sum(H[ets[0]:])} h até o fim</small></a>'
-    m += "".join(f'<div class="q {"f" if nivel[i] < k else "a" if nivel[i] == k else "v"}"><u style="{f"background:{COR[k]}" if nivel[i] == k else ""}"></u></div>' for i in range(N))
-pag(f'<h1>Ache o seu nível</h1><div class="mt"><div class="h"></div>{m}</div>', id="sumario", esq="Níveis", dir="Etapas", pe='Cor: comece por aqui. Hachura: você já sabe.')
-med = lambda v: '<span class="med">' + "".join(f'<i class="{"c" if k < v else ""}"></i>' for k in range(3)) + "</span>"
-pag('<h1>As seis trilhas</h1><p class="lead">Esta edição traz a primeira completa. Se você não quer programar, olhe a 2 e a 6.</p><div class="tri"><div class="cb"><span></span><span>Programar</span><span>Matemática</span></div>' + "".join(f'<div class="{"on" if k == 0 else ""}"><span><h2>{a}</h2><p>{b}</p></span>{med(c)}{med(d)}</div>' for k, (a, b, c, d) in enumerate(TRILHAS)) + '</div>', id="trilhas", esq="Trilhas")
+    et = "Etapa 1" if ets == (0,) else f"Etapa {ets[0]+1}" if len(ets) == 1 else f"Etapas {ets[0]+1} a {ets[-1]+1}" if len(ets) > 2 else f"Etapas {ets[0]+1} e {ets[1]+1}"
+    m += f'<a class="n" href="#e{ets[0]+1}">{cara(k)}<span><h2>{nm}</h2><p>“{frase}”</p><small>{et}, página {pg_etapa[ets[0]]}</small></span></a>'
+    m += "".join(f'<div class="q"><u style="background:{"none" if nivel[i] < k else COR[k] if nivel[i] == k else CLARO[k]};{"border:.25mm solid #c9c4b8" if nivel[i] < k else ""}">{"<svg viewBox=\'0 0 10 10\'><path d=\'M1.5 5.4L4 8L8.6 2.4\'/></svg>" if nivel[i] < k else ""}</u></div>' for i in range(N))
+pag(f'<h1>Ache o seu nível</h1><p class="lead">Leia as quatro frases e fique com a que mais parece com você. A linha dela mostra em qual das sete etapas começar.</p><div class="mt">{m}</div><p class="chave"><i style="background:{COR[1]}"></i>comece aqui <i style="background:{CLARO[1]}"></i>vem depois <i class="ok"></i>você já sabe</p>', id="sumario", esq="Antes de começar")
+
+# ---------- trilhas ----------
+med = lambda v: '<span class="med">' + "".join(f'<i class="{"c" if k < v else ""}"></i>' for k in range(10)) + "</span>"
+pag('<h1>As seis trilhas</h1><p class="lead">“Trabalhar com IA” pode ser seis trabalhos bem diferentes. Antes de estudar, veja quanto cada um pede de programação e de matemática. As notas vão de 0 a 10 e são a nossa estimativa.</p><div class="tri"><div class="cb"><span></span><span>Programação</span><span>Matemática</span></div>' + "".join(f'<a href="#t{k+1}"><span><h2>{t[0]}</h2><p>{t[1]}</p></span>{med(t[2])}{med(t[3])}</a>' for k, t in enumerate(TRILHAS)) + '</div><p class="nota">Esta edição traz a primeira trilha completa. Se você não quer programar, leia primeiro sobre a 2 e a 6.</p>', id="trilhas", esq="Antes de começar")
+for p in (0, 3):
+    pag("".join(f'<article class="tr" id="t{p+k+1}"><h2><span>{p+k+1}</span>{t[0]}</h2><p>{t[4]}</p><dl><dt>No dia a dia</dt><dd>{t[5]}</dd><dt>Comece por</dt><dd>{t[6]}</dd><dt>É para quem</dt><dd>{t[7][0].lower() + t[7][1:]}</dd></dl></article>' for k, t in enumerate(TRILHAS[p:p+3])), esq="As seis trilhas", cls="trs")
+assert len(paginas) + 1 == P_MAPA
 
 # ---------- mapa ----------
-pag('<h1>O mapa</h1><div class="mapa">' + "".join(f'<div class="et"><a class="n" style="background:{COR[nivel[i]]};color:{TXT[nivel[i]]}" href="#e{i+1}">{i+1}</a><div><h2><a href="#e{i+1}">{e["nome"]}</a></h2><div class="cx">' + "".join(f'<a class="{"" if a[1] == "E" else "dep"}" href="#e{i+1}a{j+1}">{a[0]}</a>' for j, a in enumerate(e["assuntos"])) + '</div></div></div>' for i, e in enumerate(E)) + '</div>', id="mapa", esq="Mapa", dir="Toque para abrir", cls="pmapa", pe="Tracejado: pode ficar para depois.")
+pag('<h1>O mapa da trilha</h1><div class="mapa">' + "".join(f'<div class="et"><a class="n" style="background:{COR[nivel[i]]};color:{TXT[nivel[i]]}" href="#e{i+1}">{i+1}</a><div><h2><a href="#e{i+1}">{e["nome"]}</a></h2><div class="cx">' + "".join(f'<a class="{"" if a[1] == "E" else "dep"}" href="#e{i+1}a{j+1}">{a[0]}</a>' for j, a in enumerate(e["assuntos"])) + '</div></div></div>' for i, e in enumerate(E)) + '</div>', id="mapa", esq="Antes de começar", dir="Toque num assunto para abrir", cls="pmapa", pe="Tracejado: pode ficar para depois.")
 
 # ---------- etapas ----------
-def trilho(i):
-    return '<div class="trk">' + "".join(f'<i style="flex:{h};{f"background:{COR[nivel[k]]};border-color:{COR[nivel[k]]}" if k <= i else ""}{";opacity:.3" if k < i else ""}"></i>' for k, h in enumerate(H)) + '</div>'
-def pago(x):
+def fonte(x):
     if not x: return ''
     nome, link, idioma, preco, *_ = T.PAGOS[x[0]]
     if len(x) == 3: nome, link = f"{nome.split(',')[0]}: {x[1]}", x[2]
-    return linha("Pago", f'{F(nome, link)}{" (inglês)" if idioma == "EN" else ""}, {preco.replace(" ", "&nbsp;")}')
-def assunto(i, j, a):
-    nm, nv, texto, estudar, gratis, pg = a
-    dep = f'<em>{DEPOIS[nv]}</em>' if DEPOIS[nv] else ''
-    lk = '<ul class="lk">' + "".join(f"<li>{F(t, u)}" + (" <i>(inglês)</i>" if l == "en" else "") + "</li>" for l, t, u in gratis) + "</ul>"
-    return f'<article id="e{i+1}a{j+1}"><h2>{nm}{dep}</h2><p class="ds">{texto}</p>{linha("Estudar", ck(estudar))}{linha("Grátis", lk)}{pago(pg)}</article>'
+    return f'<tr><td>{F(nome, link)}</td><td>{"inglês" if idioma == "EN" else "português"}</td><td>{preco}</td></tr>'
+def exemplo(ex):
+    if isinstance(ex, str): return f'<pre>{H_.escape(ex.strip(), quote=False)}</pre>'
+    return '<table class="ex"><tr>' + "".join(f"<th>{c}</th>" for c in ex[0]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in l) + "</tr>" for l in ex[1:]) + "</table>"
+nf = 0
 for i, e in enumerate(E):
     nome, desc, reqs = e["projeto"]
-    k = nivel[i]
+    k, titulo = nivel[i], e["nome"].replace(" (RAG)", "")
+    porque, leg = ETAPA[i]
     assert len(paginas) + 1 == pg_etapa[i]
-    pag(f'{trilho(i)}<h1>{e["nome"].replace(" (RAG)", "")}</h1><p class="o">{e["objetivo"]}</p><figure style="background:{COR[k]}">{desenhos(COR[k], TXT[k])[i]}</figure><div id="e{i+1}p">{linha("Projeto", f"<h2>{nome}</h2><p>{desc}</p>")}{linha("Pronto quando", ck(reqs))}</div>', id=f"e{i+1}", esq=f"Etapa {i+1} de {N}", dir=f"{NIVEIS[k][0]}, {e['horas']} h", cls="ab")
-    j = 0
-    for gr in grupos(e["assuntos"]):
-        pag("".join(assunto(i, j + q, a) for q, a in enumerate(gr)), esq=f'<i class="qd" style="background:{COR[k]}"></i>Etapa {i+1}. {e["nome"].replace(" (RAG)", "")}', cls=f"as t{len(gr)}")
-        j += len(gr)
+    pag(f'<div class="ab"><h1><span style="color:{COR[k]}">{i+1}</span>{titulo}</h1><p class="o">{e["objetivo"]}</p><p>{porque}</p></div><figure><div style="background:{CLARO[k]}">{desenhos(CLARO[k], "#0F1418", COR[k], TXT[k])[i]}</div><figcaption><b>Figura {i+1}.</b> {leg}</figcaption></figure><div class="pj" id="e{i+1}p"><h2>Projeto: {nome[0].lower() + nome[1:]}</h2><p>{desc}</p><h3>Está pronto quando</h3>{ck(reqs)}</div>', id=f"e{i+1}", esq=f"Etapa {i+1} de {N}, nível {NIVEIS[k][0].lower()}, {e['horas']} horas", aba=i)
+    for j, (nm, nv, texto, estudar, gratis, pg) in enumerate(e["assuntos"]):
+        mais, ex, leg, exp, quando = X[nm]
+        assert len(exp) == len(estudar), nm
+        est = "".join(f"<li><b>{a}:</b> {b}</li>" for a, b in zip(estudar, exp))
+        fts = "".join(f'<tr><td>{F(t, u)}</td><td>{"inglês" if l == "en" else "português"}</td><td>grátis</td></tr>' for l, t, u in gratis) + fonte(pg)
+        pag(f'<article class="as" id="e{i+1}a{j+1}"><h1><span style="color:{COR[k] if k else "#B97F10"}">{i+1}.{j+1}</span>{nm}</h1>{f"<em>{DEPOIS[nv][0].upper() + DEPOIS[nv][1:]}</em>" if DEPOIS[nv] else ""}<p>{texto}</p><p>{mais}</p><figure>{exemplo(ex)}<figcaption><b>Exemplo {i+1}.{j+1}.</b> {leg}</figcaption></figure><h2>O que estudar</h2><ul class="ck">{est}</ul><h2>Onde estudar</h2><table class="ft">{fts}</table><p class="qd" style="border-color:{COR[k]}"><b>Siga em frente quando</b> {quando}</p></article>', esq=f"{i+1}. {titulo}", aba=i)
 
 # ---------- pagos ----------
 assert len(paginas) + 1 == P_PAGOS
@@ -122,26 +124,31 @@ pag('<h1>Fontes e método</h1>' + "".join(linha(a, f"<p>{b}</p>") for a, b in [
 assert len(paginas) == P_FONTES
 
 letra = lambda fam, arq, w: f"@font-face{{font-family:{fam};src:url(fontes/{arq}-latin-{w}-normal.woff2);font-weight:{w}}}"
-CSS = "".join(letra("S", "ibm-plex-sans-condensed", w) for w in (400, 500, 600, 700)) + letra("M", "ibm-plex-mono", 500) + '''@page{size:148mm 236mm;margin:0}
-*{box-sizing:border-box;margin:0}html{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration-thickness:.25mm;text-underline-offset:.7mm}ul{list-style:none;padding:0}i{font-style:normal}
-:root{--p:#14171A;--m:#5a6268;--f:.3mm solid #14171A}
-section{width:148mm;height:236mm;position:relative;overflow:hidden;break-after:page;padding:11mm 12mm 0;background:#F8F8F8;color:var(--p);font:400 13pt/1.42 S;display:flex;flex-direction:column}section:last-child{break-after:auto}p{text-wrap:pretty}
-.l,.pe{font:500 9pt/1 M;display:flex;justify-content:space-between}.l .onda{width:8mm;vertical-align:-1.4mm;margin-right:2mm;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}.pe{position:absolute;left:12mm;right:12mm;bottom:7.5mm}.qd{display:inline-block;width:2.6mm;height:2.6mm;margin-right:2mm;vertical-align:-.1mm}
-h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.02}h1{font-size:37pt;margin:10mm 0 5mm;text-wrap:balance}h2 a,h3 a{text-decoration:none}.lead{font-size:14.4pt;line-height:1.36;margin-bottom:6mm}
-.capa{background:var(--p);color:#fff}.capa h1{font-size:52pt;letter-spacing:-.035em;margin:12mm 0 5mm}.capa p{font-size:14.4pt;line-height:1.36;max-width:104mm;color:#c9cdd0}.g{width:100%;display:block;margin-top:auto;margin-bottom:9mm}
-.mt{display:grid;grid-template-columns:1fr repeat(7,8.6mm);gap:0 1mm;flex:1;margin-bottom:16mm;grid-template-rows:auto repeat(4,1fr)}.mt .h{font:500 9.4pt/1 M;padding-bottom:2.4mm;text-align:center}.mt .n{border-top:var(--f);padding:3.6mm 5mm 0 0;text-decoration:none}.mt h2{font-size:21pt}.mt p{font-size:12.6pt;line-height:1.3;margin-top:1.8mm}.mt small{font:500 9pt/1 M;color:var(--m);display:block;margin-top:2.8mm}.mt .q{border-top:var(--f);padding:3.6mm 0 4mm}.mt u{display:block;height:100%}.mt .f u{background:repeating-linear-gradient(135deg,#14171a45 0 .25mm,transparent .25mm 1.7mm)}.mt .v u{border:.25mm solid #14171a40}
-.tri{flex:1;display:flex;flex-direction:column;margin-bottom:16mm}.tri>div{flex:1;display:grid;grid-template-columns:1fr 20mm 20mm;gap:4mm;align-items:center;border-top:var(--f)}.tri .cb{flex:none;border:0;font:500 9pt/1 M;padding-bottom:2.4mm}.tri .on{background:#FF6B2C;margin:0 -12mm;padding:0 12mm;border:0}.tri .on+div{border:0}.tri h2{font-size:18pt;margin-bottom:1mm}.tri p{font-size:12.4pt;line-height:1.3}.med{display:flex;gap:1mm}.med i{width:5.4mm;height:5.4mm;border:.3mm solid var(--p)}.med .c{background:var(--p)}
-.pmapa h1{margin:8mm 0 5mm}.mapa{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:15mm}.et{display:grid;grid-template-columns:11mm 1fr;gap:4mm;border-top:var(--f);padding-top:2.2mm}.et .n{font:500 13pt/1 M;display:grid;place-items:center;text-decoration:none}.et h2{font-size:15.4pt;margin-bottom:1.8mm}.cx{display:grid;grid-template-columns:1fr 1fr;gap:1.1mm}.cx a{font-size:11.6pt;font-weight:500;line-height:1.1;text-decoration:none;background:#ebecec;border:.3mm solid #ebecec;padding:.9mm 2mm 1.1mm}.cx .dep{background:none;border:.3mm dashed #7d858a}
-.trk{display:flex;gap:1mm;margin-top:4mm}.trk i{height:2.6mm;border:.25mm solid #14171a55}
-.ab h1{font-size:42pt;letter-spacing:-.035em;margin:8mm 0 3.4mm}.o{font-size:14.6pt;line-height:1.34}figure{margin:auto -12mm;padding:6mm 12mm}.ab .fx{padding:2mm 0}.ab .fx:first-child{border:0}figure svg{display:block;width:100%}.ab>div:nth-last-child(2){margin-bottom:15mm}
-.fx{display:grid;grid-template-columns:28mm 1fr;gap:4mm;border-top:var(--f);padding:2.5mm 0}.fx>b{font:500 9.4pt/1.35 M;padding-top:.8mm}.fx h2{font-size:18pt;margin-bottom:1.4mm}.fx h3{font-size:14.6pt;line-height:1.12;margin-bottom:.6mm}.fx h3 a,.dest h2 a{text-decoration:underline;text-decoration-thickness:.25mm}
-.ck li{padding-left:6mm;position:relative;line-height:1.34;margin-bottom:.7mm}.ck li:before{content:"";position:absolute;left:0;top:1.05mm;width:2.8mm;height:2.8mm;border:.3mm solid var(--p)}.lk li{font-weight:600;line-height:1.34;margin-bottom:.7mm}.lk i{font-weight:400;color:var(--m)}
-.as article{flex:1 0 auto}.as article:first-of-type{margin-top:8mm}.as{padding-bottom:14mm}.as article>h2{font-size:26pt;margin-bottom:3mm}.as em{display:block;font:500 9.4pt/1 M;letter-spacing:0;color:#B3224A;margin-top:2mm}.ds{margin-bottom:4mm}.as .fx{padding:2.1mm 0}.as .fx:last-child{padding-bottom:4mm}
-.t3{font-size:12pt;line-height:1.36}.t3 article{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;align-content:start}.t3 article:first-of-type{margin-top:7mm}.t3 article>h2{font-size:21pt;margin-bottom:1.6mm}.t3 article>h2,.t3 .ds,.t3 .fx:nth-child(5){grid-column:1/3}.t3 .ds{margin-bottom:2.6mm}.t3 .fx{display:block;padding:1.6mm 0 1mm}.t3 .fx>b{display:block;padding:0 0 1mm}.t3 .fx:nth-child(5){display:grid;padding:1.4mm 0}.t3 .fx:last-child{padding-bottom:3mm}
-.dest{background:#FF6B2C;margin:0 -12mm 3mm;padding:5mm 12mm 5.4mm;display:grid;grid-template-columns:28mm 1fr;gap:4mm}.dest b{font:500 12pt/1.3 M;padding-top:.6mm}.dest h2{font-size:20pt;margin-bottom:1.6mm}.dest+.fx{border:0}.tab p{font-size:12.6pt;line-height:1.36}.tab .lead{font-size:14.4pt}.tab strong{font-weight:600}.tab p+p{margin-top:.8mm}
-.pg h1{margin:8mm 0 3mm}.pg .lead{margin-bottom:4mm}.pg .dest,.pg .fx{grid-template-columns:26mm 1fr;gap:3mm}.pg .fx{padding:1.8mm 0}.pg .dest{padding:4mm 12mm;margin-bottom:1.6mm}.pg .dest h2{font-size:17.4pt;white-space:nowrap}.pg p:not(.lead){font-size:11.9pt;line-height:1.3}
-.c2 h1{font-size:29pt}.c2 h2{font-size:16pt;margin:4mm 0 2.4mm}.c2 h1{margin-bottom:2mm}.c2 .fx{padding:1.35mm 0}.c2 .fx p{font-size:12pt;line-height:1.3}.c2 .fx h3{font-size:13.6pt}
-.leg{font:500 9.4pt/1 M!important;margin-bottom:3.4mm}.leg i{display:inline-block;width:3mm;height:3mm;margin:0 1.6mm 0 0;vertical-align:-.3mm}.leg i+i{margin-left:5mm}.br{display:flex;align-items:center;gap:2mm}.br u{height:5mm;flex:none;max-width:72%}.br+.br{margin-top:1mm}.br b{font:500 9pt/1 M;white-space:nowrap}
+CSS = "".join(letra("S", "ibm-plex-sans-condensed", w) for w in (400, 500, 600, 700)) + letra("M", "ibm-plex-mono", 500) + letra("R", "ibm-plex-serif", 400) + letra("R", "ibm-plex-serif", 600) + '''@font-face{font-family:B;src:url(../docs/letra.woff2);font-weight:200 800}@font-face{font-family:L;src:url(leitura.woff2);font-weight:200 800}@page{size:148mm 236mm;margin:0}
+*{box-sizing:border-box;margin:0}html{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration-thickness:.2mm;text-underline-offset:.8mm}ul{list-style:none;padding:0}i{font-style:normal}table{border-collapse:collapse;width:100%}
+:root{--p:#0F1418;--m:#5d6469;--f:.2mm solid #b9b4a8;--g:.35mm solid #0F1418}
+section{width:148mm;height:236mm;position:relative;overflow:hidden;break-after:page;padding:9mm 13mm 14mm;background:#FBFAF6;color:var(--p);font:400 11.7pt/1.45 R;display:flex;flex-direction:column}section:last-child{break-after:auto}p{text-wrap:pretty}
+.l,.pe{font:400 9.6pt/1 S;color:var(--m);display:flex;justify-content:space-between}.l{border-bottom:var(--f);padding-bottom:2.2mm;margin-bottom:6.5mm}.pe{position:absolute;left:13mm;right:13mm;bottom:6.5mm}.pe span:last-child{font:600 10.5pt/1 S;color:var(--p)}
+.aba{position:absolute;right:0;width:6mm;height:13mm;font:600 11pt/13mm S;text-align:center}
+h1,h2,h3{font-family:S;font-weight:600;letter-spacing:-.012em;line-height:1.12}h1{font-size:27pt;margin-bottom:4.5mm}h2{font-size:14pt}h3{font-size:11.6pt}.lead{margin-bottom:7mm}
+.capa{padding:13mm 13mm 0;background:linear-gradient(#ffffff24 .25mm,transparent .25mm) 0 0/9.25mm 9.25mm,linear-gradient(90deg,#ffffff24 .25mm,transparent .25mm) 0 0/9.25mm 9.25mm,#E0793A;font-family:B}.capa .tag{display:block;width:max-content;font-weight:800;letter-spacing:-.05em;line-height:1;padding:1.6mm 4mm 3mm;border-radius:1.8mm;position:relative}.clara{background:#FBFAF6;rotate:-2.5deg;z-index:1}.escura{background:var(--p);color:#FBFAF6;rotate:1.5deg;margin:1.2mm 0 0 5mm}.marca{display:flex;align-items:center;gap:2.4mm;font-weight:800;font-size:16pt;letter-spacing:-.03em}.onda{width:10mm;fill:none;stroke:var(--p);stroke-width:5;stroke-linecap:round}.capa h1{font-family:B;font-size:50pt;margin:13mm 0 0;letter-spacing:-.04em;line-height:1}.liga{display:block;font-size:31pt;font-weight:700;padding:3.5mm 0 3mm 3mm}.sub{font:550 16pt/1.32 L;max-width:112mm;margin-top:8mm}.homem{position:absolute;width:84mm;right:9mm;bottom:.2mm}.terno{height:72mm;background:url(terno.png) top/100% auto no-repeat}.homem .cara{display:block;width:47mm;margin:0 auto -6.5mm;position:relative;z-index:1;rotate:-7deg}
+.mt{display:grid;grid-template-columns:1fr repeat(7,6mm);column-gap:.7mm;grid-template-rows:auto repeat(4,1fr);flex:1}.mt .h{font:500 10pt/1 S;color:var(--m);text-align:center;padding-bottom:2mm}.mt .n{display:grid;grid-template-columns:18mm 1fr;gap:4.5mm;align-items:center;border-top:var(--f);text-decoration:none;padding-right:4mm}.mt .q{border-top:var(--f);padding:3mm 0}.mt u{display:grid;place-items:center;height:100%;text-decoration:none}.mt u svg{width:3.6mm;fill:none;stroke:#8d897e;stroke-width:1.3}.mt h2{font-size:17pt}.mt p{font-size:11.2pt;line-height:1.36;margin:.8mm 0 1.4mm}.mt small{font:500 10.4pt/1.2 S}
+.chave{font:400 10.6pt/1 S;border-top:var(--f);padding-top:4mm}.chave i{display:inline-block;width:3.6mm;height:3.6mm;margin:0 1.4mm 0 5mm;vertical-align:-.6mm}.chave i:first-child{margin-left:0}.ok{border:.25mm solid #a9a497}
+.tri{display:grid;flex:1;margin-bottom:5mm}.tri>*{display:grid;grid-template-columns:1fr 32mm 32mm;gap:5mm;align-items:center;border-top:var(--f);text-decoration:none}.tri .cb{border:0;font:500 10.4pt/1 S;color:var(--m);padding-bottom:2mm;align-self:end}.tri h2{font-size:14.6pt}.tri p{font:400 11.4pt/1.3 S;color:var(--m)}.med{display:grid;grid-template-columns:repeat(10,1fr);gap:.5mm}.med i{height:5mm;background:#e6e1d5}.med .c{background:#E0793A}.med+.med .c{background:#4A2338}.nota{border-top:var(--f);padding-top:4mm}
+.trs{justify-content:space-between}.trs .l{margin-bottom:0}.trs{padding-bottom:15mm}.trs dl{font-size:11.2pt;line-height:1.3}.trs article{line-height:1.4}.trs dt,.trs dd{padding:1mm 0}.trs article:first-of-type{margin-top:5mm}.tr h2{font-size:18pt;margin-bottom:2mm}.tr h2 span{color:#E0793A;margin-right:3mm}dl{display:grid;grid-template-columns:25mm 1fr;margin-top:2.6mm;font:400 11.6pt/1.36 S}dt,dd{margin:0;border-top:var(--f);padding:1.3mm 0}dt{font-weight:600}
+.pmapa h1{margin-bottom:4mm}.pmapa .l{margin-bottom:6mm}.mapa{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:4mm}.et{display:grid;grid-template-columns:10mm 1fr;gap:4mm}.et .n{font:600 14pt/1 S;display:grid;place-items:center;text-decoration:none}.et h2{font-size:13.6pt;margin-bottom:1.4mm}.cx{display:grid;grid-template-columns:1fr 1fr;gap:1.1mm}.cx a{font:500 11.2pt/1.1 S;text-decoration:none;background:#efebe1;border:.25mm solid #efebe1;padding:1mm 2mm 1.2mm}.cx .dep{background:none;border:.25mm dashed #8d897e}
+.ab h1{font-size:32pt;line-height:1.02;margin-bottom:4mm;display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:center;text-wrap:balance}.ab h1 span{font-size:66pt;line-height:.86}.ab p+p{margin-top:2.4mm}.o{font-weight:600}
+figure{margin:0}figure>div{padding:5mm 6mm}figure svg{display:block;width:100%}figcaption{font:400 10.4pt/1.35 S;color:var(--m);margin-top:2mm}figcaption b{color:var(--p)}
+.ab+figure{margin:auto 0}.ab+figure>div{padding:5mm 12mm}.pj{border-top:var(--g);padding-top:3.4mm}.pj h2{margin-bottom:1.4mm}.pj h3{margin:2.6mm 0 1.4mm}
+.ck{font:400 11.4pt/1.33 S}.ck li{padding-left:5.4mm;position:relative;margin-bottom:.8mm}.ck li:before{content:"";position:absolute;left:0;top:1.1mm;width:2.8mm;height:2.8mm;border:.25mm solid var(--p)}
+.as{flex:1;display:flex;flex-direction:column}.as h1{font-size:24pt;margin-bottom:3.6mm;display:flex;gap:4mm}.as h1 span{font-weight:500}.as em{font:500 10.6pt/1 S;color:var(--m);margin:-1.6mm 0 3.4mm}.as p+p{margin-top:2mm}.as figure{margin:auto 0;padding:3mm 0}.as h2{font-size:12.4pt;margin-bottom:1.4mm}.as .ck+h2{margin-top:1.6mm}.as .ck{margin-bottom:auto}
+pre{font:500 9.2pt/1.42 M;background:#f1ede3;padding:2.6mm 4mm;white-space:pre}.ex{font:400 11.2pt/1.32 S;border-top:var(--g);border-bottom:var(--g)}.ex th{text-align:left;font-weight:600;padding:1.4mm 3mm 1.4mm 0;border-bottom:var(--f);vertical-align:bottom}.ex td{padding:1.4mm 3mm 1.4mm 0;vertical-align:top}.ex tr+tr+tr td{border-top:var(--f)}
+.ft{font:400 11.4pt/1.3 S;margin-bottom:auto}.ft td{border-top:var(--f);padding:1mm 3mm 1mm 0;vertical-align:top}.ft td:first-child{font-weight:500}.ft td+td{color:var(--m);width:18mm}.ft td:last-child{width:25mm;white-space:nowrap;text-align:right;padding-right:0}
+.as .qd{border-left:1.2mm solid;padding:.4mm 0 .4mm 4mm;margin-top:3mm}
+.tab{font:400 11.8pt/1.38 S}.tab .lead{font:400 11.8pt/1.48 R;margin-bottom:5mm}.fx{display:grid;grid-template-columns:27mm 1fr;gap:4mm;border-top:var(--f);padding:2mm 0}.fx>b{font-weight:500;color:var(--m)}.fx h3{font-size:12.6pt}.fx h3 a,.dest h2 a{text-decoration:underline;text-decoration-thickness:.2mm}.tab p+p{margin-top:.8mm}
+.dest{display:grid;grid-template-columns:27mm 1fr;gap:4mm;border-top:var(--g);border-bottom:var(--g);background:#F9E1D2;margin-bottom:3mm;padding:3.4mm 0 3.8mm}.dest>b{padding-left:3mm;font-weight:600}.dest>div{padding-right:4mm}.dest h2{margin-bottom:1mm}.dest+.fx{border:0}
+.c2 h2{margin:4mm 0 2mm}.c2 h1+h2{margin-top:0}.c2 .fx{padding:1.5mm 0}
+.leg{font-weight:500;margin-bottom:3mm}.leg i{display:inline-block;width:3.4mm;height:3.4mm;margin:0 1.6mm 0 0;vertical-align:-.4mm}.leg i+i{margin-left:5mm}.br{display:flex;align-items:center;gap:2mm}.br u{height:4.4mm;flex:none}.br+.br{margin-top:1mm}.br b{font-weight:500;white-space:nowrap;line-height:1}
 b,strong{font-weight:600}'''
 html = f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O que estudar para trabalhar com IA</title><style>{CSS}</style></head><body>{"".join(paginas)}</body></html>'
 (AQUI / "trilhas.html").write_text(html, encoding="utf-8")
