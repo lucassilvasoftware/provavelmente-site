@@ -97,8 +97,8 @@ const previa = formulario ? `<section class="papel previa"><div class="largo">
 </div></section>` : ''
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
 <div><h2>Quer trabalhar com IA e não sabe o que estudar?</h2>
-<p>Eu montei um guia em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
-<p><a href="/guia">Descobrir por onde começar</a></p></div>
+<p>Eu montei um guia de Engenharia de IA em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
+<p><a href="/guia">Ver as 7 etapas</a></p></div>
 ${cadastro('email')}
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
 <h2>A newsletter ainda não existe</h2>
@@ -125,7 +125,7 @@ grava('index.html', pagina({
 <a class="marca" href="/">${ondas}provavelmente</a>
 <h1><span class="tag clara">Aprenda IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
-${cadastroCurto('email-topo', 'Do zero ao seu primeiro projeto de IA.', 'Um mapa com 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.')}
+${cadastroCurto('email-topo', 'Guia grátis de Engenharia de IA', 'Do zero ao seu primeiro projeto de IA. Um mapa com 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.')}
 </div></header>
 <main>
 ${previa}
@@ -185,10 +185,10 @@ ${x.fotos ? `<details><summary>Créditos das fotos</summary><p>Flickr, licença 
 
 if (formulario) {
   const simples = (caminho, titulo, desc, corpo) => grava(caminho + '.html', pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: caminho === 'privacidade' ? '' : '<meta name="robots" content="noindex">\n' }))
-  simples('confere-seu-email', 'Confira seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Falta um clique</h1>
+  simples('confere-seu-email', 'Confira seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Confirme seu e-mail para abrir o guia de Engenharia de IA</h1>
 <p>Mandei um e-mail para você. Clique no botão que está nele e o guia abre na hora.</p>
 <p>Não chegou em alguns minutos? Olhe no spam e na aba Promoções. Se estiver lá, marque como “não é spam”, para os próximos chegarem.</p>`)
-  simples('seu-guia', 'Seu guia', 'O guia em PDF e o projeto para praticar.', `<h1>O guia é seu</h1>
+  simples('seu-guia', 'Seu guia', 'O guia em PDF e o projeto para praticar.', `<h1>Seu guia de Engenharia de IA</h1>
 <p>Abra na página 2 e toque na frase que mais parece com você. O menu no topo de cada página leva para qualquer etapa.</p>
 <p class="baixar"><a class="botao" href="/trilhas-de-carreira-em-ia.pdf">Abrir o guia (PDF)</a></p>
 <h2>Para o projeto da etapa 3</h2>
@@ -211,12 +211,12 @@ if (formulario) {
 // ---------- por onde começar ----------
 const guia = JSON.parse(readFileSync(new URL('guia.json', raiz), 'utf8'))
 grava('guia.html', pagina({
-  titulo: 'Por onde começar em IA | provavelmente', desc: 'Faça o teste grátis e descubra o que estudar primeiro para trabalhar com IA. Totalmente grátis.', caminho: 'guia', classe: 'guia',
+  titulo: 'Guia grátis de Engenharia de IA: do zero ao primeiro projeto | provavelmente', desc: 'O que estudar para trabalhar com IA, do zero ao primeiro projeto: 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.', caminho: 'guia', classe: 'guia',
   corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
 <main>
 <section class="laranja abre"><div class="largo">
-<div class="chamada"><h1>Quer trabalhar com IA? Descubra por onde começar.</h1>${formulario ? '' : '<p class="gratis">Totalmente grátis</p>'}${cara}</div>
-${cadastroCurto('email-topo', 'Receba o guia completo em PDF')}
+<div class="chamada"><h1>Guia grátis de Engenharia de&nbsp;IA: do&nbsp;zero ao primeiro&nbsp;projeto</h1>${formulario ? '' : '<p class="gratis">Totalmente grátis</p>'}${cara}</div>
+${cadastroCurto('email-topo', 'Receba o PDF completo no seu e-mail', 'O que estudar para criar programas com IA: 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.')}
 <div class="comeco" id="comeco"><h2>As sete etapas estão logo abaixo</h2><p>Nunca programou? Comece pela primeira. Já programa? Vá para a segunda.</p></div>
 </div></section>
 <section class="papel"><div class="largo">
@@ -230,7 +230,7 @@ ${cadastroCurto('email-topo', 'Receba o guia completo em PDF')}
 <label hidden><input type="checkbox"> Já sei fazer isso</label></div></details>`).join('')}</div>
 </div></section>
 ${formulario ? `<section class="laranja" id="receber"><div class="largo dupla">
-<div><h2>Leve o caminho completo</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 26 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
+<div><h2>Leve o guia completo de Engenharia de IA</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 26 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
 <div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
 </div></section>` : secaoNewsletter}
 </main>`,
