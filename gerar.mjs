@@ -75,8 +75,8 @@ const cartaoFontes = v => `<li class="${[v.termos && !v.usa_termos ? 'deitada' :
 // Sem o número do formulário do Kit em dados.json, o cadastro não aparece e as páginas dele não existem.
 const formulario = d.newsletter.formulario_kit
 // versão curta, para a primeira tela
-const cadastroCurto = (id, titulo) => formulario ? `<form class="cadastro curto" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
-<label for="${id}">${titulo}</label>
+const cadastroCurto = (id, titulo, texto = '') => formulario ? `<form class="cadastro curto" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
+<label for="${id}">${titulo}</label>${texto ? `<p class="promessa">${texto}</p>` : ''}
 <div class="campos"><input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="Seu e-mail">
 <button class="botao" type="submit">Quero o guia</button></div>
 <p class="nota"><b>Totalmente grátis.</b> Você também entra na newsletter. <a href="/privacidade">Privacidade</a></p>
@@ -88,6 +88,13 @@ const cadastro = id => `<form class="cadastro" action="https://app.kit.com/forms
 <p class="nota"><b>Totalmente grátis, sem cartão.</b> Você também entra na minha newsletter sobre IA. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>`
 const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" width="640" height="1021" loading="lazy">`
+// três páginas do PDF, geradas por trilhas/previa.sh
+const paginasDoGuia = [['niveis', 'Você acha o seu nível'], ['mapa', 'Vê o caminho inteiro'], ['assunto', 'E estuda cada assunto com exemplo e fonte']]
+const previa = formulario ? `<section class="papel previa"><div class="largo">
+<h2>Por dentro do guia</h2><p>São 44 páginas em PDF. Toque em uma destas três para ler.</p>
+<ul>${paginasDoGuia.map(([n, t]) => `<li><a href="/img/previa-${n}.webp"><img src="/img/previa-${n}.webp" alt="Página do guia: ${t.toLowerCase()}" width="1000" height="1595" loading="lazy"><b>${t}</b></a></li>`).join('')}</ul>
+<p class="todas"><a class="botao" href="#email-topo">Quero o guia</a></p>
+</div></section>` : ''
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
 <div><h2>Quer trabalhar com IA e não sabe o que estudar?</h2>
 <p>Eu montei um guia em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
@@ -118,9 +125,10 @@ grava('index.html', pagina({
 <a class="marca" href="/">${ondas}provavelmente</a>
 <h1><span class="tag clara">Aprenda IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
-${cadastroCurto('email-topo', 'Guia grátis: o que estudar para trabalhar com IA')}
+${cadastroCurto('email-topo', 'Do zero ao seu primeiro projeto de IA.', 'Um mapa com 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.')}
 </div></header>
 <main>
+${previa}
 <section class="papel"><div class="largo dupla estreia">
 <div class="video">${v.url ? `<a href="${e(v.url)}">${capa}<svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 20l20 12-20 12z"/></svg></a>` : capa}</div>
 <div class="texto"><h2>${e(v.titulo)}</h2>${linkVideo(v)}<p><a href="/fontes/${v.slug}">${v.termos ? 'Ver as palavras e as fontes do vídeo' : 'Ver as fontes do vídeo'}</a></p></div>

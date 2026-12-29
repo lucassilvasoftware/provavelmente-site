@@ -248,3 +248,17 @@ summary:hover{translate:6px 0}
 .com-cadastro .curto{position:relative;z-index:2;width:min(540px,56%);padding:20px}
 .guia .curto{padding:20px 40px}
 }
+
+/* prévia do guia na página inicial */
+.curto label{text-wrap:balance}.promessa{text-wrap:pretty;margin:0;font-size:16px;line-height:1.35}
+.previa{padding-bottom:0!important}
+.previa ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.previa li a{display:block;color:inherit;text-decoration:none}
+.previa img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px #0f14181f,0 10px 24px #0f141826}
+.previa b{display:block;margin-top:14px;line-height:1.25}
+@media(max-width:759px){
+.previa ul{display:flex;gap:14px;margin-inline:-20px;padding:2px 20px 26px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}
+.previa ul::-webkit-scrollbar{display:none}
+.previa li{flex:0 0 min(74vw,320px);scroll-snap-align:start}
+.previa .todas{margin-top:0}
+}
