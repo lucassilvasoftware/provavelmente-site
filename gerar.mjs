@@ -6,6 +6,11 @@ const d = JSON.parse(readFileSync(new URL('dados.json', raiz), 'utf8'))
 // um vídeo curto pode usar as palavras já explicadas no dicionário do vídeo longo
 const palavras = d.videos.flatMap(x => x.termos || [])
 for (const x of d.videos) if (x.usa_termos) x.termos = x.usa_termos.map(n => palavras.find(t => t.termo === n) ?? (() => { throw new Error('palavra sem definição: ' + n) })())
+// tudo o que tem página de fontes, do mais novo para o mais antigo
+const tudo = [...d.videos, ...d.tweets].sort((a, b) => b.saiu.localeCompare(a.saiu))
+d.videos.sort((a, b) => b.saiu.localeCompare(a.saiu))
+const grupos = [['reels', 'Reels', 'Reel'], ['youtube', 'YouTube', 'Vídeo longo'], ['twitter', 'Twitter', 'Tweet']]
+const grupo = v => grupos.find(g => g[2] === v.tipo)?.[0] ?? (() => { throw new Error('tipo sem grupo no filtro: ' + v.tipo) })()
 const e = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 // o endereço muda quando o arquivo muda, para o navegador não usar a cópia antiga
 const versao = nome => `/${nome}?v=${createHash('sha256').update(readFileSync(new URL('docs/' + nome, raiz))).digest('hex').slice(0, 8)}`
@@ -70,7 +75,7 @@ const ancora = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 const dicionario = ts => `<h2>As palavras do vídeo</h2>
 <dl class="termos">${ts.map(t => `<div id="${ancora(t.termo)}"><dt>${e(t.termo)}</dt><dd>${e(t.definicao)}</dd><dd class="fonte">Fonte: ${t.fontes.map(f => `<a href="${e(f.url)}">${e(f.nome)}</a>`).join(' e ')}</dd></div>`).join('')}</dl>`
 
-const cartaoFontes = v => `<li class="${[v.termos && !v.usa_termos ? 'deitada' : '', v.slug === d.video_em_destaque ? 'destaque' : ''].join(' ').trim()}"><a href="/fontes/${v.slug}"><img src="/img/${v.imagem}" alt="" loading="lazy"><span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
+const cartaoFontes = v => `<li class="${[v.termos && !v.usa_termos ? 'deitada' : '', v.slug === d.video_em_destaque ? 'destaque' : ''].join(' ').trim()}" data-grupo="${grupo(v)}"><a href="/fontes/${v.slug}">${v.imagem ? `<img src="/img/${v.imagem}" alt="" loading="lazy">` : `<span class="selo" aria-hidden="true"><i>${e(v.selo[0])}</i><b>${e(v.selo[1])}</b></span>`}<span><small>${e(v.tipo)}</small><b>${e(v.curto)}</b><span>${totalFontes(v)} ${totalFontes(v) === 1 ? 'fonte' : 'fontes'}</span></span></a></li>`
 
 // ---------- newsletter ----------
 // Sem o número do formulário do Kit em dados.json, o cadastro não aparece e as páginas dele não existem.
@@ -161,19 +166,23 @@ ${secaoNewsletter}
 // ---------- fontes ----------
 const topo = `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>`
 const listaFontes = pagina({
-  titulo: 'Fontes dos vídeos | provavelmente', desc: 'As fontes e os créditos de cada vídeo da provavelmente.', caminho: 'fontes/',
-  corpo: `${topo}<main class="papel"><div class="largo"><h1>Fontes dos vídeos</h1><ul class="lista">${d.videos.map(cartaoFontes).join('')}</ul></div></main>`
+  titulo: 'Fontes dos vídeos e tweets | provavelmente', desc: 'As fontes de cada vídeo e de cada tweet da provavelmente, para você conferir.', caminho: 'fontes/',
+  corpo: `${topo}<main class="papel"><div class="largo"><h1>Fontes</h1>
+<div class="filtro" role="group" aria-label="Filtrar as fontes" hidden>${[['', 'Tudo', tudo.length], ...grupos.map(([id, nome]) => [id, nome, tudo.filter(x => grupo(x) === id).length])].map(([id, nome, n]) => `<button type="button" data-filtro="${id}" aria-pressed="${!id}">${nome} <span>${n}</span></button>`).join('')}</div>
+<ul class="lista">${tudo.map(cartaoFontes).join('')}</ul></div></main>`,
+  script: `<script src="${versao('filtro.js')}"></script>`
 })
 grava('fontes/index.html', listaFontes)
 grava('fontes.html', listaFontes) // endereço antigo
-for (const x of d.videos) grava(`fontes/${x.slug}.html`, pagina({
+const dia = s => s.slice(0, 10).split('-').reverse().join('/')
+for (const x of tudo) grava(`fontes/${x.slug}.html`, pagina({
   titulo: `${x.titulo_na_busca} | provavelmente`, desc: x.descricao_na_busca, caminho: 'fontes/' + x.slug,
   corpo: `${topo}<main class="papel"><article class="largo artigo">
 <p><a href="/fontes/">Todas as fontes</a></p>
 <h1>${e(x.titulo)}</h1>
-<img class="ilustra" src="/img/${x.imagem}" alt="${e(x.alt)}">
+${x.texto ? `<blockquote class="tweet">${logos.twitter}${x.texto.map(p => `<p>${e(p)}</p>`).join('')}<footer>${e(d.twitter.nome)}, ${dia(x.saiu)}</footer></blockquote>` : `<img class="ilustra" src="/img/${x.imagem}" alt="${e(x.alt)}">`}
 ${linkVideo(x)}
-${x.resumo.map(p => `<p>${e(p)}</p>`).join('')}
+${(x.resumo || []).map(p => `<p>${e(p)}</p>`).join('')}
 ${x.termos ? dicionario(x.termos) : ''}
 <h2>${x.termos && !x.usa_termos ? 'As histórias do vídeo' : 'Fontes'}</h2>
 <ol class="refs">${x.fontes.map(f => `<li><a href="${e(f.url)}">${e(f.o_que)}</a><span>${e(f.onde)}</span></li>`).join('')}</ol>
@@ -246,5 +255,5 @@ grava('404.html', pagina({
 grava('CNAME', d.dominio + '\n')
 grava('.nojekyll', '')
 grava('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${d.dominio}/sitemap.xml\n`)
-grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', 'guia', ...(formulario ? ['privacidade'] : []), ...d.videos.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
+grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', 'guia', ...(formulario ? ['privacidade'] : []), ...tudo.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('Site gerado:', d.videos.length, 'páginas de fontes')

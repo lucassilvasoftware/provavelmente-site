@@ -93,6 +93,22 @@ details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;d
 .redes a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px}
 .redes .logo{width:23px;height:23px}
 
+.lista li[hidden],.filtro[hidden]{display:none}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filtro button{min-height:46px;padding:8px 16px 10px;border:0;border-radius:12px;background:#fff;color:var(--preto);font:800 17px/1.2 Bricolage,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s,color .2s}
+.filtro button span{font-weight:500;opacity:.65}
+.filtro button[aria-pressed=true]{background:var(--preto);color:#fff}
+@media(hover:hover){.filtro button[aria-pressed=false]:hover{background:var(--laranja)}}
+/* tweet não tem capa: a frase dele vira etiqueta, como nas capas dos vídeos */
+.lista .selo{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:10px;background:var(--preto);line-height:1.05}
+.selo i,.lista .selo b{font-style:normal;font-weight:800;letter-spacing:-.03em;width:fit-content;border-radius:3px;padding:.12em .35em .22em}
+.selo i{background:var(--claro);color:var(--preto);font-size:13px;rotate:-3deg}
+.lista .selo b{background:var(--laranja);color:var(--preto);font-size:20px;rotate:2deg;margin-top:-1px}
+.tweet{position:relative;margin:24px 0;padding:24px 24px 20px;background:#fff;border-radius:14px;font-size:20px;line-height:1.4}
+.tweet .logo{position:absolute;right:20px;top:20px;width:22px;height:22px}
+.tweet p:first-of-type{padding-right:36px}
+.tweet footer{font-size:15px}
+
 /* ---------- celular ---------- */
 /* ---------- por onde começar ---------- */
 .guia .topo{padding-block:0}
@@ -165,6 +181,9 @@ main.papel{padding-top:20px}
 /* capas inteiras, sem cortar o texto delas */
 .lista a{grid-template-columns:100px 1fr}
 .lista img{height:auto;min-height:0;aspect-ratio:4/5;object-position:50% 0}
+.lista .selo{padding:6px}.selo i{font-size:11px}.lista .selo b{font-size:16px}
+.filtro{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.filtro button{padding-inline:4px;font-size:clamp(14px,4.1vw,17px)}
+.tweet{margin:18px 0;padding:20px;font-size:19px}
 .deitada img{object-position:86% 50%}
 .fila{display:flex;gap:12px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}
 .fila::-webkit-scrollbar{display:none}

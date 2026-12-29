@@ -1,5 +1,7 @@
 {
-  "newsletter": { "formulario_kit": "10396997" },
+  "newsletter": {
+    "formulario_kit": "10396997"
+  },
   "dominio": "provavelmente.com",
   "email": "contato@provavelmente.com",
   "descricao": "Aprenda IA pra não ficar com cara de idiota. Explicada por um engenheiro de software, sem hype.",
@@ -24,6 +26,7 @@
       "titulo_na_busca": "A venda da Character.AI com as conversas: as fontes",
       "descricao_na_busca": "A Character.AI faliu e as conversas dos usuários entraram no pacote da venda. Veja as fontes e o que ainda dá para fazer.",
       "tipo": "Reel",
+      "saiu": "2026-12-28T20:00",
       "imagem": "o-segredo-foi-a-leilao.webp",
       "alt": "Capa do vídeo: um diário laranja com cadeado e cara triste em um leilão, com o texto o segredo foi a leilão",
       "url": "https://www.instagram.com/provavelmente.ia/",
@@ -76,6 +79,7 @@
       "titulo_na_busca": "Anitta e a IA que \"putrifica o cérebro\": as fontes",
       "descricao_na_busca": "O que a Anitta disse no Prêmio Multishow, o que o estudo do MIT achou de verdade e o teste de Harvard com um professor de IA.",
       "tipo": "Reel",
+      "saiu": "2026-12-28T17:20",
       "imagem": "anitta-contra-a-ia.webp",
       "alt": "Capa do vídeo: a Anitta em uma TV antiga, com o texto seu cérebro apodreceu?",
       "url": "https://www.instagram.com/provavelmente.ia/",
@@ -122,7 +126,8 @@
       "curto": "O padre é de IA",
       "titulo_na_busca": "O padre é de IA: as fontes da notícia",
       "descricao_na_busca": "As fontes da notícia sobre a live de missa que seria feita por inteligência artificial, para você conferir.",
-      "tipo": "Notícia",
+      "tipo": "Tweet",
+      "saiu": "2026-12-28T16:00",
       "imagem": "padre-de-ia.webp",
       "alt": "Capa da notícia: um padre com o rosto feito de números e o texto o padre é de IA",
       "url": "https://x.com/provavelmenteIA/status/2137624633784598633",
@@ -184,6 +189,7 @@
       "titulo_na_busca": "Dicionário de IA: token, LLM, embedding e mais",
       "descricao_na_busca": "O que é token, LLM, embedding, temperatura e alucinação? 21 palavras de inteligência artificial, cada uma com uma definição curta e a sua fonte.",
       "tipo": "Vídeo longo",
+      "saiu": "2026-12-28T14:00",
       "imagem": "do-zero-ao-chatgpt.webp",
       "alt": "Capa do vídeo: um gato preto e branco na frente de uma parede de números, com o texto por dentro da IA",
       "url": "https://youtu.be/SxqDg4NhDsQ",
@@ -451,6 +457,7 @@
       "titulo_na_busca": "O que é IA? As fontes do vídeo",
       "descricao_na_busca": "Por que ninguém consegue escrever a regra do que é um gato, e como o computador aprende mesmo assim. Com as fontes, para você conferir.",
       "tipo": "Reel",
+      "saiu": "2026-12-28T12:00",
       "imagem": "o-que-e-ia.webp",
       "alt": "Capa do vídeo: um gato preto e branco sentado, com o texto o que é IA?",
       "url": "https://www.instagram.com/provavelmente.ia/",
@@ -477,6 +484,176 @@
       ],
       "observacao": "",
       "fotos": "9Bubblé, Adam Jenkins, Alan Turkus, Alisha Vargas, Ann, Anthony Quintano, Bonio, Chrismatos, David Blackwell, Dluogs, Domenico Salvagnin, Enrique Vera, Frankzed, Jem Stone, Keith McDuffee, koorosh B, LaClairette, M^K, Manu Praba, Michelle Yao, Nikita Kravchuk, Richard Wood, Rod Cater, Ronnie Scotch Finger, sam.romilly, sighmanb, Steve Childs, Thomas's Pics, Tomi Tapio K, Viet H. Nguyen, Will Brown. Bigode: Pexels."
+    }
+  ],
+  "tweets": [
+    {
+      "slug": "extintor-do-incendiario",
+      "titulo": "O extintor do incendiário",
+      "curto": "O extintor do incendiário",
+      "selo": [
+        "ele também vende",
+        "fósforo"
+      ],
+      "titulo_na_busca": "O CEO da Microsoft e o \"extintor do incendiário\": as fontes",
+      "descricao_na_busca": "De onde veio a frase citada pelo CEO da Microsoft e o peso da OpenAI na carteira da empresa.",
+      "tipo": "Tweet",
+      "saiu": "2026-12-28T22:00",
+      "url": "https://x.com/provavelmenteIA/status/2137715236220105082",
+      "botao": "Ver no Twitter",
+      "texto": [
+        "o CEO da Microsoft citou essa: pagar laboratório de IA pra se defender de hacker é \"comprar extintor do incendiário\".",
+        "detalhe: a OpenAI era uns 45% da carteira de contratos da Microsoft no fim de 2025.",
+        "ele também vende fósforo."
+      ],
+      "fontes": [
+        {
+          "o_que": "A frase e os 45% da carteira de contratos",
+          "onde": "TechCrunch, 21/12/2026",
+          "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+        }
+      ],
+      "observacao": "A comparação é do Jamie Dimon, do banco JPMorgan. O CEO da Microsoft, Satya Nadella, citou a frase."
+    },
+    {
+      "slug": "agentes-e-o-controle-da-anthropic",
+      "titulo": "861 tentativas de burlar o controle",
+      "curto": "861 tentativas de burlar o controle",
+      "selo": [
+        "passaram",
+        "85%"
+      ],
+      "titulo_na_busca": "Agentes de IA burlando o controle da Anthropic: as fontes",
+      "descricao_na_busca": "O teste da METR com 861 tentativas de burlar o controle da Anthropic. Veja o relatório e a reportagem.",
+      "tipo": "Tweet",
+      "saiu": "2026-12-28T20:30",
+      "url": "https://x.com/provavelmenteIA/status/2137692573191791044",
+      "botao": "Ver no Twitter",
+      "texto": [
+        "a METR simulou 861 tentativas de agentes de IA burlarem o controle da Anthropic.",
+        "85% passaram pelo bloqueio.",
+        "tem um segundo alarme, mas ele leva umas 19 horas pra avisar.",
+        "quem testou já conhecia as falhas. e agente também sabe procurar."
+      ],
+      "fontes": [
+        {
+          "o_que": "O relatório do teste",
+          "onde": "METR, 22/12/2026",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        },
+        {
+          "o_que": "A reportagem sobre os agentes dentro da Anthropic",
+          "onde": "TechCrunch, 23/12/2026",
+          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+        }
+      ],
+      "observacao": "As tentativas foram criadas pela METR e colocadas no sistema de controle da Anthropic. As 19 horas são uma estimativa: em metade dos casos o aviso chega antes, e na outra metade, depois."
+    },
+    {
+      "slug": "a-vaga-aberta",
+      "titulo": "A IA só encontrou a vaga aberta",
+      "curto": "A IA só encontrou a vaga aberta",
+      "selo": [
+        "a IA só encontrou",
+        "a vaga aberta"
+      ],
+      "titulo_na_busca": "A fala da Anitta sobre IA no tweet: as fontes",
+      "descricao_na_busca": "A fala da Anitta no Prêmio Multishow sobre a inteligência artificial, com as fontes.",
+      "tipo": "Tweet",
+      "saiu": "2026-12-28T17:41",
+      "url": "https://x.com/provavelmenteIA/status/2137650058791399624",
+      "botao": "Ver no Twitter",
+      "texto": [
+        "a Anitta foi aplaudida por dizer que a IA tá \"putrificando o nosso cérebro\".",
+        "o brasileiro já repassava áudio sem ouvir e brigava por manchete sem abrir a notícia muito antes do ChatGPT.",
+        "a IA não apodreceu nada. só encontrou a vaga aberta."
+      ],
+      "fontes": [
+        {
+          "o_que": "A fala da Anitta, 9/12/2026",
+          "onde": "Metrópoles",
+          "url": "https://www.metropoles.com/colunas/deixa-baixo/premio-multishow-anitta-faz-alerta-sobre-ia-putrificando-nosso-cerebro"
+        },
+        {
+          "o_que": "O discurso e os aplausos",
+          "onde": "Antihype",
+          "url": "https://antihype.com.br/c/cultura-digital/anitta-critica-ia-premio-multishow-discurso/"
+        }
+      ],
+      "observacao": "O Antihype conta que os aplausos vieram no mesmo discurso, quando ela disse que quem faz arte é o ser humano. A parte sobre o brasileiro é opinião minha."
+    },
+    {
+      "slug": "quem-treina-o-junior",
+      "titulo": "Quem vai treinar o júnior?",
+      "curto": "Quem vai treinar o júnior?",
+      "selo": [
+        "de onde vai sair",
+        "o sênior?"
+      ],
+      "titulo_na_busca": "Elon Musk e o engenheiro júnior: as fontes",
+      "descricao_na_busca": "O que o Elon Musk escreveu sobre contratar engenheiro júnior, com o post original.",
+      "tipo": "Tweet",
+      "saiu": "2026-12-28T17:30",
+      "url": "https://x.com/provavelmenteIA/status/2137647274650190191",
+      "botao": "Ver no Twitter",
+      "texto": [
+        "o Elon Musk diz que \"ainda\" contrata engenheiro júnior, se tiver habilidade excepcional.",
+        "repara no \"ainda\".",
+        "júnior era quem entrava pra aprender. agora tem que chegar excepcional.",
+        "se ninguém treina o júnior, de onde vai sair o sênior?"
+      ],
+      "fontes": [
+        {
+          "o_que": "O post do Elon Musk",
+          "onde": "X",
+          "url": "https://x.com/elonmusk/status/2136883838664200474"
+        },
+        {
+          "o_que": "O texto do post, para ler sem conta no X",
+          "onde": "Digg",
+          "url": "https://digg.com/ai/jhn9gq50"
+        }
+      ],
+      "observacao": ""
+    },
+    {
+      "slug": "benchmark-sem-fonte",
+      "titulo": "Benchmark sem fonte é fanfic",
+      "curto": "Benchmark sem fonte é fanfic",
+      "selo": [
+        "benchmark sem fonte é",
+        "fanfic"
+      ],
+      "titulo_na_busca": "Gemini 4 Neon 2 e o post do Elon Musk: as fontes",
+      "descricao_na_busca": "A tabela do \"Gemini 4 Neon 2\" que o Elon Musk comentou não tem medição por trás. Veja as fontes.",
+      "tipo": "Tweet",
+      "saiu": "2026-12-28T11:00",
+      "url": "https://x.com/provavelmenteIA/status/2137549140796248222",
+      "botao": "Ver no Twitter",
+      "texto": [
+        "o Elon Musk calculou o que o Grok precisa pra alcançar o \"Gemini 4 Neon 2\".",
+        "só que, segundo a nota da comunidade, esse modelo não existe. a tabela foi inventada por IA.",
+        "ele até avisou: \"se os números estiverem certos\".",
+        "benchmark sem fonte é fanfic."
+      ],
+      "fontes": [
+        {
+          "o_que": "O post do Elon Musk",
+          "onde": "X",
+          "url": "https://x.com/elonmusk/status/2137043760143814680"
+        },
+        {
+          "o_que": "Os números do \"Neon 2\" são projeções, e o Google não anunciou o modelo",
+          "onde": "Pasquale Pillitteri",
+          "url": "https://pasqualepillitteri.it/en/news/48292/gemini-4-neon-2-benchmarks-only-projections"
+        },
+        {
+          "o_que": "Por que o gráfico é falso",
+          "onde": "Proje Defteri",
+          "url": "https://projedefteri.com/en/blog/gemini-4-neon-2-release-date/"
+        }
+      ],
+      "observacao": ""
     }
   ]
 }
