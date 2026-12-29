@@ -24,7 +24,7 @@ PAGOS = {
 }
 
 ETAPAS = [
-dict(nome="Base de programação", horas=70, objetivo="Escrever, guardar e testar um programa pequeno sem copiar de um tutorial. Se você já trabalha com desenvolvimento, confira as listas e siga para a etapa 2.",
+dict(nome="Base de programação", horas=70, objetivo="Escrever, guardar e testar um programa pequeno sem copiar de um tutorial.",
  projeto=("Consulta com histórico", "Um programa de terminal que consulta uma API pública, como a BrasilAPI, e guarda cada resposta num banco SQLite.",
   ["Trata CEP inválido, falta de internet e resposta vazia", "Mostra o histórico com uma consulta em SQL", "Tem pelo menos cinco testes automatizados e está no GitHub"]),
  assuntos=[

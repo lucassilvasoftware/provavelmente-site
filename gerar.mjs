@@ -87,7 +87,7 @@ const cadastro = id => `<form class="cadastro" action="https://app.kit.com/forms
 <button class="botao" type="submit">Quero o guia de graça</button>
 <p class="nota"><b>Totalmente grátis, sem cartão.</b> Junto vem a newsletter: uma notícia de IA por semana, explicada sem hype. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>`
-const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" width="640" height="908" loading="lazy">`
+const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" width="640" height="1021" loading="lazy">`
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
 <div><h2>Quer trabalhar com IA e não sabe o que estudar?</h2>
 <p>Eu montei um guia em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
