@@ -15,6 +15,8 @@ const e = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 // o endereço muda quando o arquivo muda, para o navegador não usar a cópia antiga
 const versao = nome => `/${nome}?v=${createHash('sha256').update(readFileSync(new URL('docs/' + nome, raiz))).digest('hex').slice(0, 8)}`
 const grava = (nome, txt) => writeFileSync(new URL('docs/' + nome, raiz), txt)
+// grava /nome e /nome/, para o endereço com barra no fim também abrir
+const gravaDois = (nome, txt) => { mkdirSync(new URL(`docs/${nome}/`, raiz), { recursive: true }); grava(nome + '.html', txt); grava(nome + '/index.html', txt) }
 mkdirSync(new URL('docs/fontes/', raiz), { recursive: true })
 
 const ondas = `<svg viewBox="0 0 48 32" class="ondas" aria-hidden="true"><path d="M3 11C8 7.6 11 6 15 6C23 6 27 16 35 16C39 16 42 14.4 45 11"/><path d="M3 23C8 19.6 11 18 15 18C23 18 27 28 35 28C39 28 42 26.4 45 23"/></svg>`
@@ -97,13 +99,13 @@ const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" wid
 // três páginas do PDF, geradas por trilhas/previa.sh
 const paginasDoGuia = [['niveis', 'Você acha o seu nível'], ['mapa', 'Vê o caminho inteiro'], ['assunto', 'E estuda cada assunto com exemplo e fonte']]
 const previa = formulario ? `<section class="papel previa"><div class="largo">
-<h2>Por dentro do guia</h2><p>São 44 páginas em PDF. Toque em uma destas três para ler.</p>
+<h2>Por dentro do guia</h2><p>São 67 páginas em PDF. Toque em uma destas três para ler.</p>
 <ul>${paginasDoGuia.map(([n, t]) => `<li><a href="/img/previa-${n}.webp"><img src="/img/previa-${n}.webp" alt="Página do guia: ${t.toLowerCase()}" width="1000" height="1595" loading="lazy"><b>${t}</b></a></li>`).join('')}</ul>
 <p class="todas"><a class="botao" href="#email-topo">Quero o guia</a></p>
 </div></section>` : ''
 const secaoNewsletter = formulario ? `<section class="laranja" id="newsletter"><div class="largo dupla">
 <div><h2>Quer trabalhar com IA e não sabe o que estudar?</h2>
-<p>Eu montei um guia de Engenharia de IA em PDF, totalmente grátis, com a ordem dos assuntos, onde estudar de graça, o que vale pagar e quais certificados fazer.</p>
+<p>Eu montei um guia de Engenharia de IA em PDF, totalmente grátis. Tem uma leitura de 25 minutos para quem é curioso e, para quem quer a carreira, a ordem dos assuntos, onde estudar de graça e o que vale pagar.</p>
 <p><a href="/guia">Ver as 7 etapas</a></p></div>
 ${cadastro('email')}
 </div></section>` : `<section class="laranja" id="newsletter"><div class="largo">
@@ -131,7 +133,7 @@ grava('index.html', pagina({
 <a class="marca" href="/">${ondas}provavelmente</a>
 <h1><span class="tag clara">Aprenda IA</span> <span class="liga">pra não ficar com</span> <span class="tag escura">cara de idiota</span></h1>
 <div class="homem">${cara}<img src="/img/terno.webp" alt="" width="845" height="900"></div>
-${cadastroCurto('email-topo', 'Guia grátis de Engenharia de IA', 'Do zero ao seu primeiro projeto de IA. Um mapa com 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.')}
+${cadastroCurto('email-topo', 'Guia grátis de Engenharia de IA', 'Como se tornar um engenheiro de IA: 7 etapas, 28 assuntos e fontes gratuitas.')}
 </div></header>
 <main>
 ${previa}
@@ -195,16 +197,17 @@ ${x.creditos ? `<p class="creditos">${e(x.creditos)}</p>` : ''}
 }))
 
 if (formulario) {
-  const simples = (caminho, titulo, desc, corpo) => grava(caminho + '.html', pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: caminho === 'privacidade' ? '' : '<meta name="robots" content="noindex">\n' }))
+  const simples = (caminho, titulo, desc, corpo) => gravaDois(caminho, pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: ['privacidade', 'precos', 'versoes'].includes(caminho) ? '' : '<meta name="robots" content="noindex">\n' }))
   simples('confere-seu-email', 'Confira seu e-mail', 'Falta confirmar o seu e-mail.', `<h1>Confirme seu e-mail para abrir o guia de Engenharia de IA</h1>
 <p>Mandei um e-mail para você. Clique no botão que está nele e o guia abre na hora.</p>
 <p>Não chegou em alguns minutos? Olhe no spam e na aba Promoções. Se estiver lá, marque como “não é spam”, para os próximos chegarem.</p>`)
-  simples('seu-guia', 'Seu guia', 'O guia em PDF e o projeto para praticar.', `<h1>Seu guia de Engenharia de IA</h1>
-<p>Abra na página 2 e toque na frase que mais parece com você. O menu no topo de cada página leva para qualquer etapa.</p>
-<p class="baixar"><a class="botao" href="/trilhas-de-carreira-em-ia.pdf">Abrir o guia (PDF)</a></p>
-<h2>Para o projeto da etapa 3</h2>
-<p>São 50 mensagens de cliente inventadas, a resposta certa de cada uma e o código que mostra onde a IA erra. Precisa de um computador com Python.</p>
-<p class="baixar"><a class="botao" href="/leitor-de-pedidos.zip" download>Baixar o projeto (ZIP)</a></p>`)
+  simples('seu-guia', 'Seu guia', 'O guia em PDF.', `<h1>Seu guia de Engenharia de IA</h1>
+<p>Como se tornar um engenheiro de IA, em 67 páginas. Você não precisa ler tudo.</p>
+<p class="baixar"><a class="botao" href="${versao('trilhas-de-carreira-em-ia.pdf')}">Abrir o guia (PDF)</a></p>
+<p>Só quer entender IA? Comece na página 4. São 25 minutos, sem programar.</p>
+<p>Quer a carreira? Abra na página 9 e ache o seu nível.</p>`)
+  simples('precos', 'Preços e certificados do guia', 'Quanto custam os livros, cursos e certificados do guia de engenharia de IA.', readFileSync(new URL('paginas/precos.html', raiz), 'utf8'))
+  simples('versoes', 'Versões do guia', 'O que mudou em cada versão do guia de engenharia de IA.', readFileSync(new URL('paginas/versoes.html', raiz), 'utf8'))
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreva para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
@@ -221,13 +224,13 @@ if (formulario) {
 
 // ---------- por onde começar ----------
 const guia = JSON.parse(readFileSync(new URL('guia.json', raiz), 'utf8'))
-grava('guia.html', pagina({
-  titulo: 'Guia grátis de Engenharia de IA: do zero ao primeiro projeto | provavelmente', desc: 'O que estudar para trabalhar com IA, do zero ao primeiro projeto: 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.', caminho: 'guia', classe: 'guia',
+gravaDois('guia', pagina({
+  titulo: 'Como se tornar um engenheiro de IA: guia grátis | provavelmente', desc: 'O que estudar para trabalhar com IA, dos fundamentos à engenharia de IA: 7 etapas, 28 assuntos e fontes gratuitas.', caminho: 'guia', classe: 'guia',
   corpo: `<header class="laranja topo"><div class="largo"><a class="marca" href="/">${ondas}provavelmente</a></div></header>
 <main>
 <section class="laranja abre"><div class="largo">
-<div class="chamada"><h1>Guia grátis de Engenharia de&nbsp;IA: do&nbsp;zero ao primeiro&nbsp;projeto</h1>${formulario ? '' : '<p class="gratis">Totalmente grátis</p>'}${cara}</div>
-${cadastroCurto('email-topo', 'Receba o PDF completo no seu e-mail', 'O que estudar para criar programas com IA: 7 etapas, 26 assuntos, projetos práticos e fontes gratuitas.')}
+<div class="chamada"><h1>Como se tornar um engenheiro de&nbsp;IA: guia&nbsp;grátis</h1>${formulario ? '' : '<p class="gratis">Totalmente grátis</p>'}${cara}</div>
+${cadastroCurto('email-topo', 'Receba o PDF completo no seu e-mail', 'Um guia de estudos e carreira: 7 etapas, 28 assuntos e fontes gratuitas.')}
 <div class="comeco" id="comeco"><h2>As sete etapas estão logo abaixo</h2><p>Nunca programou? Comece pela primeira. Já programa? Vá para a segunda.</p></div>
 </div></section>
 <section class="papel"><div class="largo">
@@ -241,7 +244,7 @@ ${cadastroCurto('email-topo', 'Receba o PDF completo no seu e-mail', 'O que estu
 <label hidden><input type="checkbox"> Já sei fazer isso</label></div></details>`).join('')}</div>
 </div></section>
 ${formulario ? `<section class="laranja" id="receber"><div class="largo dupla">
-<div><h2>Leve o guia completo de Engenharia de IA</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 26 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
+<div><h2>Leve o guia completo de Engenharia de IA</h2><p>Aqui está só o começo de cada etapa. O PDF tem os 28 assuntos, os links para estudar, o que vale pagar e quais certificados fazer.</p>${cadastro('email')}</div>
 <div class="leque" aria-hidden="true">${folha('certificados', '')}${folha('diagrama', '')}${folha('capa', '')}</div>
 </div></section>` : secaoNewsletter}
 </main>`,
@@ -256,5 +259,5 @@ grava('404.html', pagina({
 grava('CNAME', d.dominio + '\n')
 grava('.nojekyll', '')
 grava('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${d.dominio}/sitemap.xml\n`)
-grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', 'guia', ...(formulario ? ['privacidade'] : []), ...tudo.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
+grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'fontes/', 'guia', ...(formulario ? ['privacidade', 'precos', 'versoes'] : []), ...tudo.map(x => 'fontes/' + x.slug)].map(u => `<url><loc>https://${d.dominio}/${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('Site gerado:', d.videos.length, 'páginas de fontes')

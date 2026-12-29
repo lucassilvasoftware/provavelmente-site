@@ -34,38 +34,6 @@
       ]
     },
     {
-      "nome": "Entender por que a IA erra e quanto custa",
-      "tema": "Tokens, contexto e escolha do modelo",
-      "horas": 12,
-      "sabe": "Explicar por que ela inventa coisas e calcular o preço de usar.",
-      "tarefa": "Faça a mesma pergunta para uma IA em três conversas novas. Anote o que mudou de uma resposta para outra. Depois leia o material e tente explicar.",
-      "certo": "Você consegue contar para um amigo, em um minuto, por que as respostas mudaram.",
-      "fonte": "Google: introdução aos modelos de linguagem",
-      "sobre": "Em português, 45 minutos.",
-      "url": "https://developers.google.com/machine-learning/crash-course/llm?hl=pt-br",
-      "projeto": "Uma comparação de três modelos, com acerto, custo e tempo.",
-      "teste": [
-        {
-          "p": "Você fez a mesma pergunta duas vezes para uma IA e vieram respostas diferentes. Por quê?",
-          "opcoes": [
-            "Ela sorteia entre as palavras prováveis",
-            "Ela aprendeu com a primeira pergunta",
-            "Ela buscou em outro site"
-          ],
-          "porque": "A cada passo o modelo escolhe entre as continuações mais prováveis. Por isso o texto varia."
-        },
-        {
-          "p": "O modelo cobra US$ 1 por milhão de tokens de entrada. Cada pergunta leva um documento de 50 mil tokens. Quanto custa a entrada de mil perguntas?",
-          "opcoes": [
-            "US$ 50",
-            "US$ 5",
-            "US$ 0,05"
-          ],
-          "porque": "São 50 mil vezes mil, ou 50 milhões de tokens. É por isso que mandar o documento inteiro sai caro."
-        }
-      ]
-    },
-    {
       "nome": "Colocar IA dentro de um programa seu",
       "tema": "API, prompt e resposta em campos",
       "horas": 30,
@@ -75,7 +43,7 @@
       "fonte": "Google: primeira chamada à API do Gemini",
       "sobre": "Em inglês, com o código pronto para copiar. No plano grátis o Google pode usar o que você envia, então invente os dados.",
       "url": "https://ai.google.dev/gemini-api/docs/quickstart",
-      "projeto": "Um leitor que transforma mensagem de cliente em pedido.",
+      "projeto": "Um resumo de contrato em PDF que mostra a frase que prova cada valor.",
       "teste": [
         {
           "p": "O sistema espera a quantidade em número, mas às vezes a IA devolve “duas”. O que resolve melhor?",
@@ -94,6 +62,38 @@
             "Trocar a chave de acesso"
           ],
           "porque": "O 429 avisa que você passou do limite de chamadas. Insistir sem esperar piora."
+        }
+      ]
+    },
+    {
+      "nome": "Entender por que a IA erra e quanto custa",
+      "tema": "Tokens, custo e como um GPT aprende",
+      "horas": 20,
+      "sabe": "Explicar por que ela inventa coisas e calcular o preço de usar.",
+      "tarefa": "Faça a mesma pergunta para uma IA em três conversas novas. Anote o que mudou de uma resposta para outra. Depois leia o material e tente explicar.",
+      "certo": "Você consegue contar para um amigo, em um minuto, por que as respostas mudaram.",
+      "fonte": "Google: introdução aos modelos de linguagem",
+      "sobre": "Em português, 45 minutos.",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm?hl=pt-br",
+      "projeto": "Um GPT pequeno, treinado do zero com livros em domínio público.",
+      "teste": [
+        {
+          "p": "Você fez a mesma pergunta duas vezes para uma IA e vieram respostas diferentes. Por quê?",
+          "opcoes": [
+            "Ela sorteia entre as palavras prováveis",
+            "Ela aprendeu com a primeira pergunta",
+            "Ela buscou em outro site"
+          ],
+          "porque": "A cada passo o modelo escolhe entre as continuações mais prováveis. Por isso o texto varia."
+        },
+        {
+          "p": "O modelo cobra US$ 1 por milhão de tokens de entrada. Cada pergunta leva um documento de 50 mil tokens. Quanto custa a entrada de mil perguntas?",
+          "opcoes": [
+            "US$ 50",
+            "US$ 5",
+            "US$ 0,05"
+          ],
+          "porque": "São 50 mil vezes mil, ou 50 milhões de tokens. É por isso que mandar o documento inteiro sai caro."
         }
       ]
     },
@@ -125,7 +125,7 @@
             "Usar trechos maiores",
             "Usar um modelo que escreve melhor"
           ],
-          "porque": "A busca por sentido vai mal com códigos e siglas. A busca por palavra acerta esses casos."
+          "porque": "A busca por sentido pode ir mal com códigos e siglas. A busca por palavra costuma acertar esses casos."
         }
       ]
     },
@@ -139,7 +139,7 @@
       "fonte": "Hamel Husain: por que avaliar",
       "sobre": "Em inglês. O tradutor do navegador ajuda.",
       "url": "https://hamel.dev/blog/posts/evals/",
-      "projeto": "Um relatório de antes e depois, com 50 perguntas.",
+      "projeto": "Um teste com 30 perguntas comuns e 20 ataques contra o seu assistente.",
       "teste": [
         {
           "p": "Você mudou as instruções e cinco respostas melhoraram. Já dá para publicar?",
@@ -196,7 +196,7 @@
     {
       "nome": "Colocar no ar sem susto",
       "tema": "Nuvem, custo e segurança",
-      "horas": 30,
+      "horas": 35,
       "sabe": "Publicar o que você fez e saber quando algo dá errado.",
       "tarefa": "Peça para alguém tentar enganar o seu sistema com cinco mensagens maliciosas. Anote quais funcionaram.",
       "certo": "Você corrigiu pelo menos uma falha e testou de novo.",
