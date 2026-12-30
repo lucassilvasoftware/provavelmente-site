@@ -109,6 +109,9 @@ details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;d
 .tweet p:first-of-type{padding-right:36px}
 .tweet footer{font-size:15px}
 
+.junto{white-space:nowrap}
+.opcional{margin-top:36px;padding:22px 24px 8px;background:#fff;border-radius:14px}.opcional h2{margin-top:0}
+
 /* ---------- celular ---------- */
 /* ---------- por onde começar ---------- */
 .guia .topo{padding-block:0}
