@@ -14,7 +14,9 @@
   const sugestao = dominio => {
     if (existem.includes(dominio)) return ''
     const [perto] = comuns.map(c => [distancia(dominio, c), c]).sort((a, b) => a[0] - b[0])
-    return perto[0] <= (perto[1].length > 8 ? 2 : 1) ? perto[1] : ''
+    if (perto[0] <= (perto[1].length > 8 ? 2 : 1)) return perto[1]
+    const final = dominio.replace(/\.(con|cim|vom|comm|cpm|ocm|xom)$/, '.com').replace(/\.combr$/, '.com.br')
+    return final === dominio ? '' : final
   }
   const valido = /^[^\s@,;:<>()"]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i
   for (const f of document.querySelectorAll('form.cadastro')) {
