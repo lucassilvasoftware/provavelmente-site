@@ -27,9 +27,9 @@
       "descricao_na_busca": "Resumo de PDF, GPT pequeno, RAG sem LangChain, agente do zero e teste de ataque. Veja onde aprender cada um.",
       "tipo": "Reel",
       "imagem": "cinco-projetos-de-ia.webp",
-      "alt": "Capa do vídeo: Lucas na frente de um mural de fotos de computadores e bancadas, com o texto 5 projetos pra aprender IA sem cursinho",
-      "url": "https://www.instagram.com/lucasprovavelmente/",
-      "botao": "Assistir no Instagram",
+      "alt": "Capa do vídeo: Lucas na frente de um mural de fotos de computadores e bancadas, com o texto 5 projetos pra aprender IA",
+      "url": "https://www.instagram.com/reel/Dhk7SAhST9j/",
+      "botao": "Assistir ao Reel",
       "enquanto_nao_tem": "",
       "resumo": [
         "Cinco projetos em ordem: resumir um PDF com uma API, treinar um GPT pequeno, montar um RAG sem LangChain, fazer um agente com limite de passos e, no fim, tentar quebrar tudo.",
@@ -59,7 +59,7 @@
       ],
       "observacao": "Se no vídeo aparecer 3 de 20 ataques, vale o número daqui: foram 4.",
       "fotos": "",
-      "saiu": "2026-12-30T12:07"
+      "saiu": "2026-12-30T12:02"
     },
     {
       "slug": "rede-neural-com-vingadores",
