@@ -66,11 +66,5 @@
       b.textContent = email
       para.prepend('Mandei para ', b, '. ')
     }
-    const gmail = document.getElementById('gmail')
-    // no iPhone não há um link que abra o app com segurança; no Android, este abre o app e, sem ele, o site
-    if (/@gmail\.com$/i.test(email) && !/iPhone|iPad/.test(navigator.userAgent)) {
-      if (/Android/.test(navigator.userAgent)) gmail.firstChild.href = 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;S.browser_fallback_url=https%3A%2F%2Fmail.google.com%2F;end'
-      gmail.hidden = false
-    }
   }
 }

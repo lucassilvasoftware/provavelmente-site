@@ -201,7 +201,6 @@ if (formulario) {
   // Para onde o Kit manda quem acabou de se cadastrar. O PDF só abre pelo botão do e-mail, que prova que o endereço existe.
   simples('confere-seu-email', 'Seu guia foi enviado', 'O guia está no seu e-mail.', `<h1>Seu guia está no seu <span class="junto">e-mail</span></h1>
 <p id="para">Abra a mensagem que eu mandei e toque em <b>Confirmar e baixar o guia</b>. O PDF abre na hora.</p>
-<p class="baixar" id="gmail" hidden><a class="botao" href="https://mail.google.com/">Abrir o Gmail</a></p>
 <p>Não chegou em alguns minutos? Olhe no spam e na aba Promoções. Se estiver lá, marque como “não é spam”.</p>
 <p>Digitou errado? <a href="/guia">Coloque o <span class="junto">e-mail</span> de novo</a>.</p>`, `<script src="${versao('cadastro.js')}"></script>`)
   // página de quem confirmou pelos e-mails antigos

@@ -111,7 +111,7 @@ details{margin:0 0 24px}summary{cursor:pointer;font-weight:800;min-height:44px;d
 
 .junto{white-space:nowrap}.endereco{overflow-wrap:anywhere}
 .cadastro .aviso{margin:0;padding:10px 14px;border-radius:10px;background:#fff;border:2px solid var(--laranja);font-size:16px;line-height:1.35;overflow-wrap:anywhere}
-.cadastro .aviso[hidden],#gmail[hidden]{display:none!important}
+.cadastro .aviso[hidden]{display:none!important}
 .cadastro .aviso button{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 
 /* ---------- celular ---------- */
