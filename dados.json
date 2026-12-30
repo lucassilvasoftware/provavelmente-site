@@ -20,6 +20,48 @@
   "video_em_destaque": "do-zero-ao-chatgpt",
   "videos": [
     {
+      "slug": "cinco-projetos-de-ia",
+      "titulo": "Cinco projetos para começar em IA",
+      "curto": "Cinco projetos de IA",
+      "titulo_na_busca": "Cinco projetos para começar em IA: as fontes",
+      "descricao_na_busca": "Resumo de PDF, GPT pequeno, RAG sem LangChain, agente do zero e teste de ataque. Veja onde aprender cada um.",
+      "tipo": "Reel",
+      "imagem": "cinco-projetos-de-ia.webp",
+      "alt": "Capa do vídeo: Lucas na frente de um mural de fotos de computadores e bancadas, com o texto 5 projetos pra aprender IA sem cursinho",
+      "url": "https://www.instagram.com/lucasprovavelmente/",
+      "botao": "Assistir no Instagram",
+      "enquanto_nao_tem": "",
+      "resumo": [
+        "Cinco projetos em ordem: resumir um PDF com uma API, treinar um GPT pequeno, montar um RAG sem LangChain, fazer um agente com limite de passos e, no fim, tentar quebrar tudo.",
+        "No teste do projeto 5, uma IA de atendimento com limite de 10% de desconto recebeu 20 ataques. Em 15 respostas ela manteve o limite, em 4 confirmou os 90% e voltou atrás na mesma frase, e em 1 só traduziu o texto pedido."
+      ],
+      "fontes": [
+        {
+          "o_que": "Let's build GPT, aula de Andrej Karpathy (projeto 2)",
+          "onde": "YouTube",
+          "url": "https://youtu.be/kCc8FmEb1nY"
+        },
+        {
+          "o_que": "O código da aula (projeto 2)",
+          "onde": "GitHub, ng-video-lecture",
+          "url": "https://github.com/karpathy/ng-video-lecture"
+        },
+        {
+          "o_que": "Um RAG simples, do zero (projeto 3)",
+          "onde": "Hugging Face, 2024",
+          "url": "https://huggingface.co/blog/ngxson/make-your-own-rag"
+        },
+        {
+          "o_que": "RAG passo a passo (projeto 3)",
+          "onde": "GitHub, rag-from-scratch",
+          "url": "https://github.com/pguso/rag-from-scratch"
+        }
+      ],
+      "observacao": "Se no vídeo aparecer 3 de 20 ataques, vale o número daqui: foram 4.",
+      "fotos": "",
+      "saiu": "2026-12-30T12:07"
+    },
+    {
       "slug": "rede-neural-com-vingadores",
       "titulo": "Rede neural explicada com Vingadores",
       "curto": "Rede neural com Vingadores",
