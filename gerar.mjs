@@ -120,7 +120,7 @@ ${cadastro('email')}
 const quemSomos = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: 'provavelmente', alternateName: ['provavelmente.ia', d.dominio], url: `https://${d.dominio}/`, inLanguage: 'pt-BR' },
+    { '@type': 'WebSite', name: 'provavelmente', alternateName: ['lucasprovavelmente', d.dominio], url: `https://${d.dominio}/`, inLanguage: 'pt-BR' },
     { '@type': 'Organization', name: 'provavelmente', url: `https://${d.dominio}/`, logo: `https://${d.dominio}/img/icone.png`, description: d.descricao, email: d.email, sameAs: [d.instagram.url, d.youtube.url, d.twitter.url] }
   ]
 }
