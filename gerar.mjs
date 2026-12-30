@@ -87,13 +87,13 @@ const cadastroCurto = (id, titulo, texto = '') => formulario ? `<form class="cad
 <label for="${id}">${titulo}</label>${texto ? `<p class="promessa">${texto}</p>` : ''}
 <div class="campos"><input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="Seu e-mail">
 <button class="botao" type="submit">Quero o guia</button></div>
-<p class="nota"><b>Totalmente grátis.</b> O PDF abre na hora. <a href="/privacidade">Privacidade</a></p>
+<p class="nota"><b>Totalmente grátis.</b> Você também entra na newsletter. <a href="/privacidade">Privacidade</a></p>
 </form>` : ''
 const cadastro = id => `<form class="cadastro" action="https://app.kit.com/forms/${e(formulario)}/subscriptions" method="post">
 <label for="${id}">Seu e-mail</label>
 <input id="${id}" name="email_address" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
 <button class="botao" type="submit">Quero o guia de graça</button>
-<p class="nota"><b>Totalmente grátis, sem cartão.</b> O PDF abre na hora. A minha newsletter sobre IA é opcional: você só entra se confirmar pelo e-mail. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
+<p class="nota"><b>Totalmente grátis, sem cartão.</b> Você também entra na minha newsletter sobre IA. Para sair, é um clique. <a href="/privacidade">Como eu cuido do seu e-mail</a>.</p>
 </form>`
 const folha = (nome, alt) => `<img src="/img/guia-${nome}.webp" alt="${alt}" width="640" height="1021" loading="lazy">`
 // três páginas do PDF, geradas por trilhas/previa.sh
@@ -162,7 +162,7 @@ ${d.videos.length > 4 ? '<p class="todas"><a class="botao" href="/fontes/">Ver t
 </div></section>
 ${secaoNewsletter}
 </main>`,
-  script: `<script src="${versao('inicio.js')}"></script>`
+  script: `<script src="${versao('inicio.js')}"></script>${formulario ? `<script src="${versao('cadastro.js')}"></script>` : ''}`
 }))
 
 // ---------- fontes ----------
@@ -197,33 +197,29 @@ ${x.creditos ? `<p class="creditos">${e(x.creditos)}</p>` : ''}
 }))
 
 if (formulario) {
-  const simples = (caminho, titulo, desc, corpo) => gravaDois(caminho, pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, dados: ['privacidade', 'precos', 'versoes'].includes(caminho) ? '' : '<meta name="robots" content="noindex">\n' }))
-  // Para onde o Kit manda quem acabou de se cadastrar. A confirmação da newsletter não é condição para o guia.
-  const pdf = versao('trilhas-de-carreira-em-ia.pdf')
-  const pronto = `<h1>Seu guia está pronto!</h1>
+  const simples = (caminho, titulo, desc, corpo, script = '') => gravaDois(caminho, pagina({ titulo: titulo + ' | provavelmente', desc, caminho, corpo: `${topo}<main class="papel"><div class="largo artigo">${corpo}</div></main>`, script, dados: ['privacidade', 'precos', 'versoes'].includes(caminho) ? '' : '<meta name="robots" content="noindex">\n' }))
+  // Para onde o Kit manda quem acabou de se cadastrar. O PDF só abre pelo botão do e-mail, que prova que o endereço existe.
+  simples('confere-seu-email', 'Seu guia foi enviado', 'O guia está no seu e-mail.', `<h1>Seu guia está no seu <span class="junto">e-mail</span></h1>
+<p id="para">Abra a mensagem que eu mandei e toque em <b>Confirmar e baixar o guia</b>. O PDF abre na hora.</p>
+<p class="baixar" id="gmail" hidden><a class="botao" href="https://mail.google.com/">Abrir o Gmail</a></p>
+<p>Não chegou em alguns minutos? Olhe no spam e na aba Promoções. Se estiver lá, marque como “não é spam”.</p>
+<p>Digitou errado? <a href="/guia">Coloque o <span class="junto">e-mail</span> de novo</a>.</p>`, `<script src="${versao('cadastro.js')}"></script>`)
+  // página de quem confirmou pelos e-mails antigos
+  simples('seu-guia', 'Seu guia', 'O guia em PDF.', `<h1>Seu guia está pronto!</h1>
 <p>67 páginas para aprender IA no seu ritmo.</p>
-<p class="baixar"><a class="botao" href="${pdf}" download="guia-engenheiro-de-ia-provavelmente.pdf">Baixar o guia (PDF)</a></p>
-<p>Não baixou? <a href="${pdf}">Abra o guia por aqui</a>.</p>
-<p>Comece pela página 3 e escolha o caminho que combina com você.</p>
-<p>Enviamos também um link para o seu <span class="junto">e-mail.</span> Se não chegar, olhe no spam e na aba Promoções.</p>
-<section class="opcional"><h2>Quer a newsletter também?</h2>
-<p>É opcional, e o guia já é seu de qualquer jeito. Para receber os meus <span class="junto">e-mails</span> sobre IA, toque no botão de confirmar que está no <span class="junto">e-mail</span> que enviamos.</p></section>`
-  simples('seu-guia', 'Seu guia', 'O guia em PDF.', pronto)
-  simples('confere-seu-email', 'Seu guia', 'O guia em PDF.', pronto) // endereço antigo
-  simples('newsletter-confirmada', 'Newsletter confirmada', 'Sua inscrição na newsletter está confirmada.', `<h1>Pronto, você está na newsletter</h1>
-<p>Quando eu escrever sobre IA, chega no seu e-mail. Para sair, é um clique no fim de qualquer mensagem.</p>
-<p class="baixar"><a class="botao" href="/seu-guia">Abrir o guia</a></p>`)
+<p class="baixar"><a class="botao" href="${versao('trilhas-de-carreira-em-ia.pdf')}">Abrir o guia (PDF)</a></p>
+<p>Comece pela página 3 e escolha o caminho que combina com você.</p>`)
   simples('precos', 'Preços e certificados do guia', 'Quanto custam os livros, cursos e certificados do guia de engenharia de IA.', readFileSync(new URL('paginas/precos.html', raiz), 'utf8'))
   simples('versoes', 'Versões do guia', 'O que mudou em cada versão do guia de engenharia de IA.', readFileSync(new URL('paginas/versoes.html', raiz), 'utf8'))
   simples('privacidade', 'Privacidade', 'O que a provavelmente faz com o seu e-mail.', `<h1>Como eu cuido do seu e-mail</h1>
 <p>Quem cuida dos dados é a provavelmente. Para qualquer pedido, escreva para <a href="mailto:${d.email}">${d.email}</a>.</p>
 <h2>O que eu guardo e para quê</h2>
-<p>O seu e-mail, para mandar o link do guia. Se você confirmar a inscrição, ele serve também para a newsletter sobre IA, sem frequência fixa. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
-<p>O guia não depende da newsletter. Quem não confirma pelo e-mail não recebe a newsletter. Não vendo nem empresto a lista.</p>
+<p>O seu e-mail, para mandar o guia e a newsletter sobre IA, sem frequência fixa. Também ficam registrados a data do cadastro, a confirmação e dados de uso dos e-mails, como abertura e clique.</p>
+<p>O botão do e-mail abre o guia e confirma a sua inscrição na newsletter. Quem não confirma não recebe a newsletter. Não vendo nem empresto a lista.</p>
 <h2>Onde fica</h2>
 <p>No <a href="https://kit.com/privacy">Kit</a>, o serviço que envia os e-mails. É uma empresa dos Estados Unidos, então os dados ficam fora do Brasil.</p>
 <h2>Por quanto tempo</h2>
-<p>Enquanto você estiver na lista. Todo e-mail tem um link para sair. Se você não confirmar a newsletter, o seu e-mail continua registrado no Kit até você pedir para apagar.</p>
+<p>Enquanto você estiver na lista. Todo e-mail tem um link para sair. Se você não confirmar, o seu e-mail continua registrado no Kit até você pedir para apagar.</p>
 <h2>Seus direitos</h2>
 <p>Você pode pedir para ver, corrigir ou apagar os seus dados e desistir quando quiser, de graça. Se achar que eu não resolvi, pode reclamar com a <a href="https://www.gov.br/anpd/">ANPD</a>.</p>
 <p>O cadastro não é para crianças.</p>`)
@@ -237,7 +233,7 @@ gravaDois('guia', pagina({
 <main>
 <section class="laranja abre"><div class="largo">
 <div class="chamada"><h1>Como se tornar um engenheiro de&nbsp;IA: guia&nbsp;grátis</h1>${formulario ? '' : '<p class="gratis">Totalmente grátis</p>'}${cara}</div>
-${cadastroCurto('email-topo', 'Baixe o PDF completo agora', 'Um guia de estudos e carreira: 7 etapas, 28 assuntos e fontes gratuitas.')}
+${cadastroCurto('email-topo', 'Receba o PDF completo no seu e-mail', 'Um guia de estudos e carreira: 7 etapas, 28 assuntos e fontes gratuitas.')}
 <div class="comeco" id="comeco"><h2>As sete etapas estão logo abaixo</h2><p>Nunca programou? Comece pela primeira. Já programa? Vá para a segunda.</p></div>
 </div></section>
 <section class="papel"><div class="largo">
@@ -256,7 +252,7 @@ ${formulario ? `<section class="laranja" id="receber"><div class="largo dupla">
 </div></section>` : secaoNewsletter}
 </main>`,
   script: `<script type="application/json" id="dados-guia">${JSON.stringify(guia).replace(/</g, '\\u003c')}</script>
-<script src="${versao('inicio.js')}"></script><script src="${versao('guia.js')}"></script>`
+<script src="${versao('inicio.js')}"></script><script src="${versao('guia.js')}"></script>${formulario ? `<script src="${versao('cadastro.js')}"></script>` : ''}`
 }))
 
 grava('404.html', pagina({
