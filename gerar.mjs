@@ -43,7 +43,9 @@ const pagina = ({ titulo, desc, caminho, corpo, classe = '', script = '', dados 
 <link rel="canonical" href="https://${d.dominio}/${caminho}">
 <meta property="og:title" content="${e(titulo)}">
 <meta property="og:description" content="${e(desc)}">
-<meta property="og:image" content="https://${d.dominio}${versao('img/compartilhar.jpg')}">
+<meta property="og:image" content="https://${d.dominio}${versao(['', 'guia'].includes(caminho) ? 'img/previa-guia.jpg' : 'img/compartilhar.jpg')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:site_name" content="provavelmente">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://${d.dominio}/${caminho}">
